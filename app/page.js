@@ -3,6 +3,7 @@ import Image from "next/image";
 import IntroCard from "./components/Intro/IntroCard";
 import ProblemVS from "./components/ProblemVS";
 import Focus from "./components/Foucus";
+import HowWeDo from "./components/HowWeDo";
 
 export default function Home() {
   return (
@@ -10,6 +11,7 @@ export default function Home() {
       <IntroCard />
       <ProblemVS />
       <Focus />
+      <HowWeDo />
     </div>
   );
 }
