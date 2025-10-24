@@ -3,8 +3,8 @@ import React from "react";
 
 export default function IntroCard() {
   return (
-    <div className=" w-full h-screen bg-[#111B22] max-aboveIpad:p-10 pt-40 ">
-      <div className="aboveIpad:max-w-312 mx-auto aboveIpad:p-10">
+    <div className=" w-full h-screen bg-[#111B22] max-aboveIpad:p-10 pt-40 overflow-hidden ">
+      <div className="aboveIpad:max-w-312 mx-auto aboveIpad:p-10 relative">
         <div className=" p-4 py-2 border-l-2 border-[#324CEA] text-lg">
           what we are not
         </div>
@@ -12,7 +12,7 @@ export default function IntroCard() {
         {/* Carousel Content  */}
         <div className=" w-full flex justify-between mt-20">
           {/* Text Content  */}
-          <div>
+          <div className=" w-[50%]">
             {/* Title  */}
             <div className=" text-white text-4xl font-semibold ">
               We are not a <span className=" text-[#00CE67]">Casino</span>{" "}
@@ -41,10 +41,15 @@ export default function IntroCard() {
               <div className=" flex gap-2 items-center  cursor-pointer">
                 <div>Know More</div>
                 <div>
-                    <ArrowRight color="white" size={20}/>
+                  <ArrowRight color="white" size={20} />
                 </div>
               </div>
             </div>
+          </div>
+
+          {/* Image  */}
+          <div className=" w-[50%] shrink-0 flex justify-center items-center overflow-hidden border- h-100 absolute top-10 right-0">
+            <img src="/assets/introCard/img1.png" className=" w-200 h-110 object-contain rotate-[-20deg] border- absolute top-0" />
           </div>
         </div>
       </div>
