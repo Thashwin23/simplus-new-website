@@ -69,7 +69,7 @@ export default function IntroCard() {
   };
 
   return (
-    <div className=" w-full h-screen bg-[#111B22] max-aboveIpad:p-10 pt-40 overflow-hidden ">
+    <div className=" w-full h-screen bg-[#111B22] max-aboveIpad:p-10 pt-40 overflow-hidden relative border- ">
       <div className="aboveIpad:max-w-312 mx-auto aboveIpad:p-10 relative">
         <div className=" p-4 py-2 border-l-2 border-[#324CEA] text-lg">
           We are clear what not to do
@@ -78,7 +78,7 @@ export default function IntroCard() {
         {/* Carousel Content */}
         <div className=" w-full flex justify-between mt-20 relative border-">
           {/* Text Content */}
-          <div className=" w-[50%] min-h-38">
+          <div className=" w-[50%] ">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeData} // important for re-animation
@@ -86,6 +86,7 @@ export default function IntroCard() {
                 initial="initial"
                 animate="animate"
                 exit="exit"
+                className="min-h-38"
               >
                 {/* Title */}
                 {Data[activeData].title}
@@ -120,6 +121,30 @@ export default function IntroCard() {
               className="w-200 h-110 object-contain rotate-[-20deg] border-"
             />
           </AnimatePresence>
+        </div>
+      </div>
+      <div className=" w-full absolute bottom-0 h-fit">
+        <div className="aboveIpad:max-w-312 mx-auto aboveIpad:p-10 flex justify-center items-center gap-2 ">
+          {/* Dot 1  */}
+          <div
+            className={`w-2 h-2 rounded-full shrink-0  ${
+              activeData == 0 ? "bg-themeGreen" : " bg-[#32323E]"
+            }`}
+          />
+
+          {/* Dot 2  */}
+          <div
+            className={`w-2 h-2 rounded-full shrink-0  ${
+              activeData == 1 ? "bg-themeGreen" : " bg-[#32323E]"
+            }`}
+          />
+
+          {/* Dot 3  */}
+          <div
+            className={`w-2 h-2 rounded-full shrink-0  ${
+              activeData == 2 ? "bg-themeGreen" : " bg-[#32323E]"
+            }`}
+          />
         </div>
       </div>
     </div>
