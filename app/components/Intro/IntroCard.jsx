@@ -69,7 +69,7 @@ export default function IntroCard() {
   };
 
   return (
-    <div className=" w-full h-screen bg-[#111B22] max-aboveIpad:p-10 pt-40 overflow-hidden relative border- ">
+    <div className=" w-full h-screen bg-[#111B22] max-aboveIpad:p-10 pt-40 overflow-hidden relative border- z-10 ">
       <div className="aboveIpad:max-w-312 mx-auto aboveIpad:p-10 relative">
         <div className=" p-4 py-2 border-l-2 border-[#324CEA] text-lg">
           We are clear what not to do
