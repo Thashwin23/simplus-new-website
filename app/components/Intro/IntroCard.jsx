@@ -1,56 +1,125 @@
-import { ArrowRight, ArrowRight2 } from "iconsax-react";
-import React from "react";
+import { ArrowRight } from "iconsax-react";
+import React, { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 
 export default function IntroCard() {
+  const Data = [
+    {
+      title: (
+        <div className=" text-white text-4xl font-semibold ">
+          We are not a <span className=" text-[#00CE67]">Casino</span>{" "}
+        </div>
+      ),
+      description: (
+        <div className=" text-lg mt-5">
+          We do NOT want to provide you with costly entertainment & excitement
+          but we NEVER take risk to your capital investment.
+        </div>
+      ),
+      imglink: "/assets/introCard/img1.png",
+    },
+    {
+      title: (
+        <div className=" text-white text-4xl font-semibold ">
+          We are not a <span className=" text-[#00CE67]">Magician</span>{" "}
+        </div>
+      ),
+      description: (
+        <div className=" text-lg mt-5">
+          We can NOT make you rich over a night, but our focus is to earn
+          Optimum Return (above average return with below average risk)
+        </div>
+      ),
+      imglink: "/assets/introCard/img2.png",
+    },
+    {
+      title: (
+        <div className=" text-white text-4xl font-semibold ">
+          We are not a <span className=" text-[#00CE67]">Astrologer</span>{" "}
+        </div>
+      ),
+      description: (
+        <div className=" text-lg mt-5">
+          We can NOT predict stock market movements in the short term (in fact,
+          nobody can!) but stock market always going up in the long term is an
+          open secret.
+        </div>
+      ),
+      imglink: "/assets/introCard/img3.png",
+    },
+  ];
+
+  const [activeData, setActiveData] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveData((prev) => (prev === 2 ? 0 : prev + 1));
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const fadeVariants = {
+    initial: { opacity: 0, y: 10 },
+    animate: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.6, ease: "easeOut" },
+    },
+    exit: { opacity: 0, y: -10, transition: { duration: 0.4, ease: "easeIn" } },
+  };
+
   return (
     <div className=" w-full h-screen bg-[#111B22] max-aboveIpad:p-10 pt-40 overflow-hidden ">
       <div className="aboveIpad:max-w-312 mx-auto aboveIpad:p-10 relative">
         <div className=" p-4 py-2 border-l-2 border-[#324CEA] text-lg">
-          what we are not
+          We are clear what not to do
         </div>
 
-        {/* Carousel Content  */}
-        <div className=" w-full flex justify-between mt-20">
-          {/* Text Content  */}
-          <div className=" w-[50%]">
-            {/* Title  */}
-            <div className=" text-white text-4xl font-semibold ">
-              We are not a <span className=" text-[#00CE67]">Casino</span>{" "}
-            </div>
+        {/* Carousel Content */}
+        <div className=" w-full flex justify-between mt-20 relative border-">
+          {/* Text Content */}
+          <div className=" w-[50%] min-h-38">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeData} // important for re-animation
+                variants={fadeVariants}
+                initial="initial"
+                animate="animate"
+                exit="exit"
+              >
+                {/* Title */}
+                {Data[activeData].title}
 
-            {/* Description  */}
-            <div className=" text-lg mt-5">
-              Your business isn’t a game of dice, and we don’t treat it like
-              one. At Simplus, we don’t leave things to chance or play with
-              probabilities.{" "}
-              <span className=" text-[#00CE67]">
-                Every move we make is deliberate, data-driven, and designed to
-                maximize outcomes
-              </span>{" "}
-              with clarity and control.
-            </div>
+                {/* Description */}
+                {Data[activeData].description}
+              </motion.div>
+            </AnimatePresence>
 
-            {/* Buttons  */}
+            {/* Buttons */}
             <div className=" flex gap-6 items-center mt-10">
-              {/* Sign Up  */}
               <div className=" bg-[#00CE67] text-black font-semibold rounded-lg p-3 px-4 cursor-pointer">
                 Sign Up
               </div>
-
-              {/* Know More  */}
-              <div className=" flex gap-2 items-center  cursor-pointer">
+              <div className=" flex gap-2 items-center cursor-pointer text-white">
                 <div>Know More</div>
-                <div>
-                  <ArrowRight color="white" size={20} />
-                </div>
+                <ArrowRight color="white" size={20} />
               </div>
             </div>
           </div>
-
-          {/* Image  */}
-          <div className=" w-[50%] shrink-0 flex justify-center items-center overflow-hidden border- h-100 absolute top-10 right-0">
-            <img src="/assets/introCard/img1.png" className=" w-200 h-110 object-contain rotate-[-20deg] border- absolute top-0" />
-          </div>
+        </div>
+        {/* Image */}
+        <div className=" w-[50%] shrink-0 flex justify-center items-center overflow-hidden absolute top-10 right-0 h-100 border-">
+          <AnimatePresence mode="wait">
+            <motion.img
+              key={Data[activeData].imglink}
+              src={Data[activeData].imglink}
+              variants={fadeVariants}
+              initial="initial"
+              animate="animate"
+              exit="exit"
+              className="w-200 h-110 object-contain rotate-[-20deg] border-"
+            />
+          </AnimatePresence>
         </div>
       </div>
     </div>
