@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+@theme {
+  /* --color-*: initial; */
+  /* Now define only the colors you need */
+  --color-primary: #4caf50;
+  --color-secondary: #ff9800;
+  --color-myBlue: #345252;
+  --color-mint-500: oklch(0.72 0.11 178);
+  --breakpoint-custom: 30rem;
+  --breakpoint-ipadMini-land: 1024px;
+  --breakpoint-ipadMini-Max-land: 1179px;
+  --breakpoint-ipad-landscape: 1023px;
+  --breakpoint-ipadPro-landscape: 1365px;
+  --breakpoint-aboveIpad: 1367px;
+  --breakpoint-2xl: 100rem;
+  --breakpoint-3xl: 120rem;
+  --color-themeBlue: #1494e3;
+}
+
+@theme inline {
+  --color-myBlue: #345252;
+  --color-themeBlue: #1494e3;
+  --color-mint-500: oklch(0.72 0.11 178);
+}
+:root {
+  --background: #eee;
+  --foreground: #171717;
+}
+.testing {
+  border: dashed 1px red;
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-themeBlue: #1494e3;
+  --color-red-400: #ff6467;
+  --color-red-500: #fb2c36;
+  --color-red-600: #e7000b;
+  --color-custom: #e7000b;
+  --color-orange-400: #ff8904;
+  --color-amber-300: #ffd230;
+  --color-amber-400: #ffb900;
+  --color-yellow-400: #fdc700;
+  --color-green-500: #00c950;
+  --color-green-600: #00a63e;
+  --color-blue-500: #2b7fff;
+  --color-blue-600: #155dfc;
+  --color-purple-600: #9810fa;
+  --color-slate-600: #45556c;
+  --color-slate-800: #1d293d;
+  --color-slate-900: #0f172b;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5dc;
+  --color-gray-400: #99a1af;
+  --color-gray-500: #6a7282;
+  --color-gray-600: #4a5565;
+  --color-gray-700: #364153;
+  --color-gray-800: #1e2939;
+  --color-gray-900: #101828;
+  --color-black: #000;
+  --color-white: #fff;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #eee;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--background);
+  font-family: var( --font-sans)
+}
+
+.testing {
+  border: dashed 2px #f005 !important;
+}
+.test-b {
+  border: dashed 2px blue !important;
+}
+
+.test-g {
+  border: dashed 2px green !important;
+}
+
+/* Antd drop down  */
+.ant-dropdown-menu-item {
+  padding: 0px !important;
+}
+
+.ant-dropdown-menu.ant-dropdown-menu-root.ant-dropdown-menu-vertical.ant-dropdown-menu-light {
+  box-shadow: none !important;
+}
+
+
+
+.text-gradient {
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.custom-marker {
+  line-height: 1.2;
+}
+
+/* Ribbon Badge  */
+.ant-ribbon.ant-ribbon-placement-end {
+  top: 2px !important;
+}
+
+/* Tree Icon  */
+.anticon.anticon-caret-down.ant-tree-switcher-icon {
+  font-size: 15px !important;
+}
+
+.hide-scrollbar {
+  overflow: auto; /* or scroll */
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE & Edge */
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari & Opera */
+}
+
+/* Scroll bar width and color  */
+/* Define a CSS class to reduce scrollbar width */
+.custom-scrollbar::-webkit-scrollbar {
+  /* width: 5px;  */
+  height: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #f1f1f1; /* Track color */
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #9f9d9d; /* Thumb color */
+  border-radius: 5px; /* Rounded corners for the thumb */
+}
+
+/* related to collpase  */
+
+.help-desk .ant-collapse-content-active {
+  background: #edf7fd !important;
+}
+
+.help-desk .ant-collapse-item-active .ant-collapse-header-text {
+  color: #4aace9 !important;
+}
+
+.help-desk .ant-collapse-item-active .collapse-num {
+  color: #4aace9 !important;
+}
+
+.help-desk .ant-collapse-header-text {
+  color: #170f49;
+}
+
+.help-desk .collapse-num {
+  color: #a0a3bd;
+  font-weight: 600;
+}
+
+.help-desk .ant-collapse-content {
+  padding-left: 2.3rem;
+}
+
+.ant-tree-node-content-wrapper.ant-tree-node-content-wrapper-normal.ant-tree-node-selected {
+  border: 1px solid #8dcbf1;
+}
+
+.ant-tree-node-content-wrapper.ant-tree-node-content-wrapper-normal.ant-tree-node-selected:hover {
+  color: #1494e3 !important;
+}
+
+.table-controlled-width{
+  width: 100% !important;
+}
+
+.overviewTable .ant-table-cell{
+  padding: 8px 2px !important;
+}
