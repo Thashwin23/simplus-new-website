@@ -6,6 +6,7 @@ import Focus from "./components/Foucus";
 import HowWeDo from "./components/HowWeDo";
 import Count from "./components/Count";
 import Footer from "./components/Footer";
+import Process from "./components/Process";
 
 export default function Home() {
   return (
@@ -14,7 +15,8 @@ export default function Home() {
       <ProblemVS />
       <Focus />
       <HowWeDo />
-      {/* <Count /> */}
+      <Process />
+      <Count />
       <Footer />
     </div>
   );

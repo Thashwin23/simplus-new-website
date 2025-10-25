@@ -1,11 +1,5 @@
 import React from "react";
-import { Input, Button } from "antd";
-import {
-  ArrowRight,
-  MessageQuestion,
-  BrifecaseTick,
-  Call,
-} from "iconsax-react"; // Placeholder icons, adjust as needed
+import { Input } from "antd";
 import { CiMail } from "react-icons/ci";
 
 const Footer = () => {
