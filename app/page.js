@@ -8,6 +8,7 @@ import Count from "./components/Count";
 import Footer from "./components/Footer";
 import Process from "./components/Process";
 import DetailedProcess from "./components/DetailedProcess";
+import ExpectedReturns from "./components/ExpectedReturn";
 
 export default function Home() {
   return (
@@ -19,6 +20,7 @@ export default function Home() {
       <Process />
       <Count />
       <DetailedProcess />
+      <ExpectedReturns />
       <Footer />
     </div>
   );
