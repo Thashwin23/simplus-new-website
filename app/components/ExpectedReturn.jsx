@@ -5,7 +5,7 @@ import { motion } from "framer-motion"; // Import motion for animation
 
 export default function ExpectedReturns() {
   return (
-    <div className=" w-full min-h-screen bg-[#F6F7F8] pt- overflow-hidden relative border- z-10 py-10 md:py-2">
+    <div className=" w-full min-h-screen bg-[#F6F7F8] pt- overflow-hidden relative border- z-10 py-10 md:py-2 md:pb-20">
       <div className="aboveIpad:max-w-312 mx-auto md:p-10 relative">
         <div className="p-4 py-2 border-l-2 border-[#324CEA] text-lg text-[#111B22] mt-10 mx-4 md:mx-0">
           Expected Returns
