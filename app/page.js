@@ -7,6 +7,7 @@ import HowWeDo from "./components/HowWeDo";
 import Count from "./components/Count";
 import Footer from "./components/Footer";
 import Process from "./components/Process";
+import DetailedProcess from "./components/DetailedProcess";
 
 export default function Home() {
   return (
@@ -17,6 +18,7 @@ export default function Home() {
       <HowWeDo />
       <Process />
       <Count />
+      <DetailedProcess />
       <Footer />
     </div>
   );

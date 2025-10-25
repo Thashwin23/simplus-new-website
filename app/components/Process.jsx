@@ -42,7 +42,7 @@ export default function Process() {
     <div className=" w-full h-auto bg-black max-aboveIpad:p-10 pt- border- z-10 relative py-30 ">
       <div className="aboveIpad:max-w-312 mx-auto aboveIpad:p-10 relative grid grid-cols-24  gap-10">
         {/* Screen shots  */}
-        <div className=" col-span-10 rounded-2xl w-[90%] h-120 bg-linear-to-br from-red-500 to-blue-500 sticky top-36 left-0 p-5">
+        <div className=" col-span-10 rounded-2xl w-[90%] h-130 bg-linear-to-br from-red-500 to-blue-500 sticky top-36 left-0 p-5">
           <img
             src={Images[activeStep - 1]}
             className=" w-full h-full objext-cover rounded-2xl"
@@ -123,7 +123,7 @@ export default function Process() {
           </div>
 
           {/* Step 2 Card */}
-          <div className=" text-gray-300  min-h-90">
+          <div className=" text-gray-300  min-h-90 border-">
             <div className=" bg-clip-text bg-linear-to-br from-gray-600 via-white to-gray-600 text-lg ">
               Payments Processed Instantly
             </div>
@@ -140,7 +140,7 @@ export default function Process() {
           </div>
 
           {/* Step 3 Card */}
-          <div className=" text-gray-300 min-h-90">
+          <div className=" text-gray-300 min-h-90 mt-35">
             <div className=" bg-clip-text bg-linear-to-br from-gray-600 via-white to-gray-600 text-lg ">
               The pricing makes budgeting easy
             </div>
