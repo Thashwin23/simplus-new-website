@@ -7,7 +7,7 @@ export default function IntroCard() {
     {
       title: (
         <div className=" text-white text-4xl font-semibold ">
-          We are not a <span className=" text-[#00CE67]">Casino</span>{" "}
+          <span className=" text-[#00CE67]">Casino</span>{" "}
         </div>
       ),
       description: (
@@ -21,7 +21,7 @@ export default function IntroCard() {
     {
       title: (
         <div className=" text-white text-4xl font-semibold ">
-          We are not a <span className=" text-[#00CE67]">Magician</span>{" "}
+          <span className=" text-[#00CE67]">Magician</span>{" "}
         </div>
       ),
       description: (
@@ -35,7 +35,7 @@ export default function IntroCard() {
     {
       title: (
         <div className=" text-white text-4xl font-semibold ">
-          We are not a <span className=" text-[#00CE67]">Astrologer</span>{" "}
+          <span className=" text-[#00CE67]">Astrologer</span>{" "}
         </div>
       ),
       description: (
@@ -80,20 +80,25 @@ export default function IntroCard() {
           {/* Text Content */}
           <div className=" w-[50%] ">
             <AnimatePresence mode="wait">
-              <motion.div
-                key={activeData} // important for re-animation
-                variants={fadeVariants}
-                initial="initial"
-                animate="animate"
-                exit="exit"
-                className="min-h-38"
-              >
+              <div className="min-h-38 border-">
                 {/* Title */}
-                {Data[activeData].title}
+                <div className=" flex gap-3 text-white text-4xl font-semibold">
+                  We are not a
+                  <motion.div
+                    key={activeData} // important for re-animation
+                    variants={fadeVariants}
+                    initial="initial"
+                    animate="animate"
+                    exit="exit"
+                    className=""
+                  >
+                    {Data[activeData].title}
+                  </motion.div>
+                </div>
 
                 {/* Description */}
                 {Data[activeData].description}
-              </motion.div>
+              </div>
             </AnimatePresence>
 
             {/* Buttons */}

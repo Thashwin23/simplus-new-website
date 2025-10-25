@@ -154,6 +154,9 @@ export default function Process() {
             <div className=" text-lg text-white mt-4 capitalize">
               predictable pricing <br /> makes budgeting easier
             </div>
+
+            {/* Button  */}
+            <div className=" bg-linear-to-br from-blue-600 to-red-600 text-white rounded-xl cursor-pointer mt-10 w-fit p-3 px-4">Go to App</div>
           </div>
         </div>
       </div>
