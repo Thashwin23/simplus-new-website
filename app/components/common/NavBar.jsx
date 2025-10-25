@@ -1,26 +1,89 @@
-import React from "react";
+"use client"; // Required for useState and onClick events
+
+import React, { useState } from "react";
+import { CloseCircle, CloseSquare, HambergerMenu } from "iconsax-react";
 
 export default function NavBar() {
+  // State to manage whether the mobile menu is open or not
+  const [isOpen, setIsOpen] = useState(false);
+
+  // Array of navigation links for easier mapping
+  const navLinks = [
+    { title: "About", href: "#about" },
+    { title: "Philosophy", href: "#philosophy" },
+    { title: "Brokerage Structure", href: "#brokerage" },
+    { title: "Disclosures", href: "#disclosures" },
+  ];
+
   return (
-    <div className=" bg-white p-2  px-6 flex justify-between items-center fixed top-0 left-0 w-full z-200 ">
-      {/* Logo  */}
-      <div className=" w-50 h-20 relative border- shrink-0 cursor-pointer  ">
+    <nav className="bg-white p-2 px-6 flex justify-between items-center fixed top-0 left-0 w-full z-50 shadow-md">
+      {/* Logo */}
+      <div className="w-40 md:w-50 h-16 md:h-20 relative border- shrink-0 cursor-pointer">
         <img
           src={"/assets/common/logo.png"}
+          alt="Company Logo"
           className="object-contain w-full h-full"
+          onError={(e) => {
+            // Fallback placeholder
+            e.currentTarget.src =
+              "https://placehold.co/200x80/cccccc/111B22?text=Logo";
+          }}
         />
       </div>
 
-      {/* Nav Bar  */}
-      <div className=" w-fit h-full flex gap-15 items-center">
-        <div className=" text-[#111B22] text-md cursor-pointer">About</div>
-        <div className=" text-[#111B22] text-md cursor-pointer">Philosophy</div>
-        <div className=" text-[#111B22] text-md cursor-pointer">Brokerage Structure</div>
-        <div className=" text-[#111B22] text-md cursor-pointer">Disclosures</div>
-        <div className=" text-white font-medium bg-[#111B22] p-3 rounded-lg cursor-pointer px-6">
+      {/* Desktop Nav Bar */}
+      <div className="hidden md:flex w-fit h-full gap-8 lg:gap-15 items-center">
+        {navLinks.map((link) => (
+          <a
+            key={link.title}
+            href={link.href}
+            className="text-[#111B22] text-md cursor-pointer hover:text-[#324CEA] transition-colors"
+          >
+            {link.title}
+          </a>
+        ))}
+        <a
+          href="#login"
+          className="text-white font-medium bg-[#111B22] p-3 rounded-lg cursor-pointer px-6 hover:bg-gray-800 transition-colors"
+        >
           Member Login
-        </div>
+        </a>
       </div>
-    </div>
+
+      {/* Mobile Menu Button */}
+      <div className="md:hidden">
+        <button
+          onClick={() => setIsOpen(!isOpen)}
+          className="text-[#111B22] p-2 rounded-md focus:!outline-none "
+        >
+          {isOpen ? <CloseCircle size={35} color="black" /> : <HambergerMenu size={35} color="black" />}
+        </button>
+      </div>
+
+      {/* Mobile Menu (Dropdown) */}
+      {isOpen && (
+        <div className="md:hidden absolute top-full left-0 w-full bg-white shadow-lg py-4">
+          <div className="flex flex-col items-center gap-4">
+            {navLinks.map((link) => (
+              <a
+                key={link.title}
+                href={link.href}
+                className="text-[#111B22] text-lg cursor-pointer hover:bg-gray-100 w-full text-center py-2"
+                onClick={() => setIsOpen(false)} // Close menu on click
+              >
+                {link.title}
+              </a>
+            ))}
+            <a
+              href="#login"
+              className="text-white font-medium bg-[#111B22] p-3 rounded-lg cursor-pointer px-6 mt-2 w-11/12 text-center"
+              onClick={() => setIsOpen(false)} // Close menu on click
+            >
+              Member Login
+            </a>
+          </div>
+        </div>
+      )}
+    </nav>
   );
 }
