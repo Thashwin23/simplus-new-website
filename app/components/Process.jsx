@@ -1,50 +1,110 @@
-import React from "react";
+"use client";
+
+// 1. Import useState, useMotionValueEvent
+import React, { useRef, useState } from "react";
+import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 
 export default function Process() {
+  // 2. Create the state variable
+  const [activeStep, setActiveStep] = useState(1);
+  const ref = useRef(null);
+
+  // This useScroll hook is correct. It tracks the scroll progress
+  // of the text container (the 'ref' element).
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start center", "end center"],
+  });
+
+  const Images = [
+    "https://cdn.prod.website-files.com/66d6a25ba3bc1b022680b482/673c8c15c1c5f4360d91f348_Group%201000001864%20(1)%20(2).webp",
+    "https://cdn.prod.website-files.com/66d6a25ba3bc1b022680b482/675011fdb28eb4eb17e26990_Group%201000001864-p-800.webp",
+    "https://cdn.prod.website-files.com/66d6a25ba3bc1b022680b482/675011f90a98c4f3e63dac23_Group%201009002492.webp",
+  ];
+
+  // 3. Use the useMotionValueEvent hook
+  // This listens for changes to scrollYProgress
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    // 'latest' is the current progress from 0 to 1
+    if (latest < 0.33) {
+      // We are in the first 1/3 of the scroll
+      setActiveStep(1);
+    } else if (latest < 0.66) {
+      // We are in the second 1/3 of the scroll
+      setActiveStep(2);
+    } else {
+      // We are in the final 1/3 of the scroll
+      setActiveStep(3);
+    }
+  });
+
   return (
     <div className=" w-full h-auto bg-black max-aboveIpad:p-10 pt- border- z-10 relative py-30 ">
-      <div className="aboveIpad:max-w-312 mx-auto aboveIpad:p-10 relative grid grid-cols-24  gap-10">
-        {/* Screen shots  */}
+      <div className="aboveIpad:max-w-312 mx-auto aboveIpad:p-10 relative grid grid-cols-24  gap-10">
+        {/* Screen shots  */}
         <div className=" col-span-10 rounded-2xl w-[90%] h-120 bg-linear-to-br from-red-500 to-blue-500 sticky top-36 left-0 p-5">
           <img
-            src="https://cdn.prod.website-files.com/66d6a25ba3bc1b022680b482/675011f90a98c4f3e63dac23_Group%201009002492.webp"
+            src={Images[activeStep - 1]}
             className=" w-full h-full objext-cover rounded-2xl"
           />
         </div>
 
-        {/* Steps Indicator  */}
+        {/* Steps Indicator  */}
         <div className="border- col-span-2 flex justify-center items-center relative">
-          {/* line  */}
-          {/* here  */}
-          <div className=" w-[1.3px] h-full bg-gray-500"></div>
+          {/* line  */}
+          <div className=" w-[1.3px] h-full bg-gray-500 relative overflow-hidden">
+            {/* here - Scroll indicator */}
+            <motion.div
+              className="w-full h-full bg-white"
+              style={{ scaleY: scrollYProgress, transformOrigin: "top" }}
+            />
+          </div>
 
-          {/* Steps Number  */}
+          {/* Steps Number 
+              4. This visual feedback logic stays the same
+          */}
           <div className=" absolute w-full h-full">
-            {/* Card 1  */}
+            {/* Card 1  */}
             <div className=" h-90 w-full">
-              <div className=" p-3 text-white bg-black w-full text-center pt-1">
+              <div
+                className={`p-3 bg-black w-full text-center pt-1 transition-colors ${
+                  activeStep === 1 ? "text-white" : "text-gray-600"
+                }`}
+              >
                 01
               </div>
             </div>
 
-            {/* Card -2  */}
+            {/* Card -2  */}
             <div className=" h-90 w-full">
-              <div className=" p-3 text-white bg-black w-full text-center pt-1">
+              <div
+                className={`p-3 bg-black w-full text-center pt-1 transition-colors ${
+                  activeStep === 2 ? "text-white" : "text-gray-600"
+                }`}
+              >
                 02
               </div>
             </div>
 
-            {/* Card 3  */}
+            {/* Card 3  */}
             <div className=" h-90 w-full">
-              <div className=" p-3 text-white bg-black w-full text-center pt-1">
+              <div
+                className={`p-3 bg-black w-full text-center pt-1 transition-colors ${
+                  activeStep === 3 ? "text-white" : "text-gray-600"
+                }`}
+              >
                 03
               </div>
             </div>
           </div>
         </div>
 
-        {/* Steps Details  */}
-        <div className=" w-full border- col-span-12">
+        {/* Steps Details 
+            5. Attach the ref here (as before)
+        */}
+        <div ref={ref} className=" w-full border- col-span-12">
+          {/* 6. These are now regular divs. No motion props needed. */}
+
           {/* Step 1 Card */}
           <div className=" text-gray-300 min-h-90 border-">
             <div className=" bg-clip-text bg-linear-to-br from-gray-600 via-white to-gray-600 text-lg ">
@@ -63,7 +123,7 @@ export default function Process() {
           </div>
 
           {/* Step 2 Card */}
-          <div className=" text-gray-300  min-h-90">
+          <div className=" text-gray-300  min-h-90">
             <div className=" bg-clip-text bg-linear-to-br from-gray-600 via-white to-gray-600 text-lg ">
               Payments Processed Instantly
             </div>
