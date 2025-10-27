@@ -1,8 +1,14 @@
+"use client";
 import React from "react";
 import { Input } from "antd";
 import { CiMail } from "react-icons/ci";
+import { useRouter } from "next/navigation";
 
 const Footer = () => {
+  const router = useRouter();
+  const send = (link) => {
+    router.push(link);
+  };
   return (
     <>
       <footer className="bg-themeDarkGray text-gray-300 py-16 px-4 sm:px-8 lg:px-16 z-10 relative">
@@ -104,19 +110,28 @@ const Footer = () => {
                   </h4>
                   <ul className="space-y-2 text-sm">
                     <li>
-                      <a href="#" className="text-gray-400 hover:text-white">
+                      <div
+                        onClick={() => send("/")}
+                        className="text-gray-400 hover:text-white cursor-pointer"
+                      >
                         Home
-                      </a>
+                      </div>
                     </li>
                     <li>
-                      <a href="#" className="text-gray-400 hover:text-white">
+                      <div
+                        onClick={() => send("/about")}
+                        className="text-gray-400 hover:text-white cursor-pointer"
+                      >
                         About Us
-                      </a>
+                      </div>
                     </li>
                     <li>
-                      <a href="#" className="text-gray-400 hover:text-white">
+                      <div
+                        onClick={() => send("/philosophy")}
+                        className="text-gray-400 hover:text-white cursor-pointer"
+                      >
                         Our Philosophy
-                      </a>
+                      </div>
                     </li>
                     <li>
                       <a href="#" className="text-gray-400 hover:text-white">
