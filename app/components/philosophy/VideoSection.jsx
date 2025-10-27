@@ -41,15 +41,6 @@ export default function VideoSection() {
             Your browser does not support the video tag.
           </video>
 
-          {/* Thumbnail  */}
-          <div className=" absolute w-full h-full inset-0 z-9">
-            <img
-              src="https://images.pexels.com/photos/91227/pexels-photo-91227.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
-              className=" w-full h-full object-cover"
-              alt="Poster"
-            />
-          </div>
-
           {/* Custom Play Button Overlay */}
           {/* This renders only when isPlaying is false */}
           {!isPlaying && (
