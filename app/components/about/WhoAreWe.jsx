@@ -3,7 +3,7 @@ import Image from "next/image"; // Make sure to import Image from next/image
 
 export default function WhoAreWe() {
   return (
-    <div className=" w-full min-h-screen bg-[#F6F7F8] max-aboveIpad:p-10 pt- overflow-hidden relative border- z-10 ">
+    <div className=" w-full min-h-screen bg-[white] max-aboveIpad:p-10 pt- overflow-hidden relative border- z-10 ">
       <div className="aboveIpad:max-w-312 mx-auto aboveIpad:p-10 relative">
         <div className=" p-4 py-2 border-l-2 border-[#324CEA] text-lg text-[#111B22] mt-10">
           Who are we?

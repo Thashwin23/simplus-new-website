@@ -11,7 +11,7 @@ export default function NavBar() {
   // Array of navigation links for easier mapping
   const navLinks = [
     { title: "About", href: "/about" },
-    { title: "Philosophy", href: "#philosophy" },
+    { title: "Philosophy", href: "/philosophy" },
     { title: "Brokerage Structure", href: "#brokerage" },
     { title: "Disclosures", href: "#disclosures" },
   ];

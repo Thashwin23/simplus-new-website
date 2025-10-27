@@ -21,7 +21,6 @@ export default function Home() {
       <Count />
       <DetailedProcess />
       <ExpectedReturns />
-      <Footer />
     </div>
   );
 }
