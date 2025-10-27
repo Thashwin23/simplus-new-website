@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { CloseCircle, CloseSquare, HambergerMenu } from "iconsax-react";
+import { useRouter } from "next/navigation";
 
 export default function NavBar() {
   // State to manage whether the mobile menu is open or not
@@ -9,16 +10,21 @@ export default function NavBar() {
 
   // Array of navigation links for easier mapping
   const navLinks = [
-    { title: "About", href: "#about" },
+    { title: "About", href: "/about" },
     { title: "Philosophy", href: "#philosophy" },
     { title: "Brokerage Structure", href: "#brokerage" },
     { title: "Disclosures", href: "#disclosures" },
   ];
 
+  const router = useRouter();
+
   return (
     <nav className="bg-white p-2 px-6 flex justify-between items-center fixed top-0 left-0 w-full z-50 shadow-md">
       {/* Logo */}
-      <div className="w-40 md:w-50 h-16 md:h-20 relative border- shrink-0 cursor-pointer">
+      <div
+        className="w-40 md:w-50 h-16 md:h-20 relative border- shrink-0 cursor-pointer"
+        onClick={() => router.push("/")}
+      >
         <img
           src={"/assets/common/logo.png"}
           alt="Company Logo"
@@ -34,13 +40,13 @@ export default function NavBar() {
       {/* Desktop Nav Bar */}
       <div className="hidden md:flex w-fit h-full gap-8 lg:gap-15 items-center">
         {navLinks.map((link) => (
-          <a
+          <div
             key={link.title}
-            href={link.href}
+            onClick={() => router.push(link.href)}
             className="text-[#111B22] text-md cursor-pointer hover:text-[#324CEA] transition-colors"
           >
             {link.title}
-          </a>
+          </div>
         ))}
         <a
           href="#login"
@@ -56,7 +62,11 @@ export default function NavBar() {
           onClick={() => setIsOpen(!isOpen)}
           className="text-[#111B22] p-2 rounded-md focus:!outline-none "
         >
-          {isOpen ? <CloseCircle size={35} color="black" /> : <HambergerMenu size={35} color="black" />}
+          {isOpen ? (
+            <CloseCircle size={35} color="black" />
+          ) : (
+            <HambergerMenu size={35} color="black" />
+          )}
         </button>
       </div>
 
