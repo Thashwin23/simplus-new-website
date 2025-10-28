@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import Image from "next/image"; // Make sure to import Image from next/image
+// Removed unused 'next/image' import for this component
+// import Image from "next/image"; 
 
 // Mock data for the FAQs
 const faqData = [
@@ -30,12 +31,13 @@ const faqData = [
  */
 const FaqItem = ({ item, isOpen, onToggle }) => {
   return (
-    <div className="mb-3 w-full">
-      {/* Clickable Header */}
-      <button
-        onClick={onToggle}
-        className="w-full bg-[#D9D9D9] p-6 rounded-lg flex justify-between items-center text-left transition-all duration-300 cursor-pointer"
-      >
+    // This is now the main clickable container, replacing the <button>
+    <div
+      onClick={onToggle}
+      className="mb-3 w-full bg-[#D9D9D9] p-6 rounded-lg transition-all duration-300 cursor-pointer"
+    >
+      {/* Header (Question + Icon) */}
+      <div className="w-full flex justify-between items-center text-left">
         <span className="text-gray-800 font-medium">{item.q}</span>
         {/* Icon with rotation transition */}
         <span
@@ -58,9 +60,9 @@ const FaqItem = ({ item, isOpen, onToggle }) => {
             />
           </svg>
         </span>
-      </button>
+      </div>
 
-      {/* Expandable Content - Using grid-rows for smooth transition */}
+      {/* Expandable Content (Answer) - Now INSIDE the gray box */}
       <div
         className={`grid overflow-hidden transition-all duration-300 ease-in-out ${
           isOpen
@@ -69,7 +71,8 @@ const FaqItem = ({ item, isOpen, onToggle }) => {
         }`}
       >
         <div className="overflow-hidden">
-          <div className="p-4 mt- bg-gray-50 rounded-lg">
+          {/* Answer text with a top border and padding for separation */}
+          <div className="pt-4 mt-4 border-t border-gray-500/50">
             <p className="text-gray-700">{item.a}</p>
           </div>
         </div>
