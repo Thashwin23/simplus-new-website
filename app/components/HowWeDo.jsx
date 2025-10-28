@@ -128,7 +128,7 @@ export default function HowWeDo() {
                     {/* Problem Card */}
                     <div className="bg-[#EBEBEB] p-6 text-[#111B22] relative flex-1 overflow-hidden">
                       <div className="font-semibold text-xl">Problem</div>
-                      <div className="mt-3 w-full max-w-[70%] text-base">
+                      <div className="mt-3 w-full max-w-[70%] text-base text-gray-600 font-normal">
                         Today, the world’s personal financial services industry suffers
                         from a frightening complexity, dangerous lack of ethics,
                         high-pressure selling and grave disregard for investor interest.
@@ -145,7 +145,7 @@ export default function HowWeDo() {
                     {/* Solution Card */}
                     <div className="bg-[#111B22] p-6 text-[#EBEBEB] relative flex-1 overflow-hidden">
                       <div className="font-semibold text-xl">Solution</div>
-                      <div className="mt-3 w-full max-w-[70%] text-base">
+                      <div className="mt-3 w-full max-w-[70%] text-base font-normal">
                         Common investors require ethical quality investment advice that is
                         simple, effective, easily understood and easily remembered.
                       </div>
@@ -171,7 +171,7 @@ export default function HowWeDo() {
                     }}
                   >
                     <span
-                      className="transition-opacity duration-300 delay-150 text- w-full "
+                      className="transition-opacity duration-300 delay-150  w-full "
                       style={{
                         opacity: isActive ? 1 : 0,
                         whiteSpace: "nowrap",
