@@ -6,12 +6,12 @@ export default function IntroCard() {
   const Data = [
     {
       title: (
-        <div className=" text-white text-4xl font-semibold ">
+        <div className=" text-white text-2xl font-semibold ">
           <span className=" text-[#00CE67]">Casino</span>{" "}
         </div>
       ),
       description: (
-        <div className=" text-lg mt-5">
+        <div className=" text- mt-5">
           We do NOT want to provide you with costly entertainment & excitement
           but we NEVER take risk to your capital investment.
         </div>
@@ -20,12 +20,12 @@ export default function IntroCard() {
     },
     {
       title: (
-        <div className=" text-white text-4xl font-semibold ">
+        <div className=" text-white text-2xl font-semibold ">
           <span className=" text-[#00CE67]">Magician</span>{" "}
         </div>
       ),
       description: (
-        <div className=" text-lg mt-5">
+        <div className=" text- mt-5">
           We can NOT make you rich over a night, but our focus is to earn
           Optimum Return (above average return with below average risk)
         </div>
@@ -34,12 +34,12 @@ export default function IntroCard() {
     },
     {
       title: (
-        <div className=" text-white text-4xl font-semibold ">
+        <div className=" text-white text-2xl font-semibold ">
           <span className=" text-[#00CE67]">Astrologer</span>{" "}
         </div>
       ),
       description: (
-        <div className=" text-lg mt-5">
+        <div className=" text- mt-5">
           We can NOT predict stock market movements in the short term (in fact,
           nobody can!) but stock market always going up in the long term is an
           open secret.
@@ -69,20 +69,20 @@ export default function IntroCard() {
   };
 
   return (
-    <div className=" w-full h-screen bg-[#111B22] max-aboveIpad:p-10 pt-40 overflow-hidden relative border- z-10 ">
+    <div className=" w-full h-[63vh] bg-[#111B22] max-aboveIpad:p-10 pt-20 overflow-hidden relative border- z-10 ">
       <div className="aboveIpad:max-w-312 mx-auto aboveIpad:p-10 relative">
-        <div className=" p-4 py-2 border-l-2 border-[#324CEA] text-lg">
+        <div className=" p-4 py-2 border-l-2 border-[#324CEA] text-">
           We are clear what not to do
         </div>
 
         {/* Carousel Content */}
-        <div className=" w-full flex justify-between mt-20 relative border-">
+        <div className=" w-full flex justify-between mt-5 relative border-">
           {/* Text Content */}
           <div className=" w-[50%] ">
             <AnimatePresence mode="wait">
               <div className="min-h-38 border-">
                 {/* Title */}
-                <div className=" flex gap-3 text-white text-4xl font-semibold">
+                <div className=" flex gap-2 text-white text-2xl font-semibold">
                   We are not a
                   <motion.div
                     key={activeData} // important for re-animation
@@ -102,8 +102,8 @@ export default function IntroCard() {
             </AnimatePresence>
 
             {/* Buttons */}
-            <div className=" flex gap-6 items-center mt-10">
-              <div className=" bg-[#00CE67] text-black font-semibold rounded-lg p-3 px-4 cursor-pointer">
+            <div className=" flex gap-6 items-center mt- relative z-3">
+              <div className=" bg-[#00CE67] text-black font-semibold rounded-lg p-2 px-3 cursor-pointer">
                 Sign Up
               </div>
               <div className=" flex gap-2 items-center cursor-pointer text-white">
@@ -114,7 +114,7 @@ export default function IntroCard() {
           </div>
         </div>
         {/* Image */}
-        <div className=" w-[50%] shrink-0 flex justify-center items-center overflow-hidden absolute top-10 right-0 h-100 border-">
+        <div className=" w-[50%] shrink-0 flex justify-start items-center overflow-hidden absolute top-15 right-0 h-50 border-">
           <AnimatePresence mode="wait">
             <motion.img
               key={Data[activeData].imglink}
@@ -123,11 +123,13 @@ export default function IntroCard() {
               initial="initial"
               animate="animate"
               exit="exit"
-              className="w-200 h-110 object-contain rotate-[-20deg] border-"
+              className="w-100 h-60 object-contain rotate-[-20deg] border-"
             />
           </AnimatePresence>
         </div>
       </div>
+
+      {/* Dots  */}
       <div className=" w-full absolute bottom-0 h-fit">
         <div className="aboveIpad:max-w-312 mx-auto aboveIpad:p-10 flex justify-center items-center gap-2 ">
           {/* Dot 1  */}
