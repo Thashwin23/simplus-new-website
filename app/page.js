@@ -14,13 +14,13 @@ export default function Home() {
   return (
     <div className="">
       <IntroCard />
-      <ProblemVS />
-      <Focus />
+      {/* <ProblemVS /> */}
+      {/* <Focus /> */}
       <HowWeDo />
-      <Process />
       <Count />
-      <DetailedProcess />
-      <ExpectedReturns />
+      <Process />
+      {/* <DetailedProcess /> */}
+      {/* <ExpectedReturns /> */}
     </div>
   );
 }
