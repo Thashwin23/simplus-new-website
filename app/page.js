@@ -19,8 +19,8 @@ export default function Home() {
       <HowWeDo />
       <Count />
       <Process />
-      {/* <DetailedProcess /> */}
-      {/* <ExpectedReturns /> */}
+      <DetailedProcess />
+      <ExpectedReturns />
     </div>
   );
 }

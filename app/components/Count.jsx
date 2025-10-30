@@ -19,7 +19,7 @@ export default function Count() {
         </div>
 
         {/* Average Returns  */}
-        <div className=" flex justify-center items-center flex-col text-[#D9D9D9]">
+        {/* <div className=" flex justify-center items-center flex-col text-[#D9D9D9]">
           <div className="font-bold text-4xl shrink-0">
             <CountUp start={6} end={14} className=" " enableScrollSpy={true} />
             .6%
@@ -28,7 +28,7 @@ export default function Count() {
           <div className=" text-2xl mt-3 font-medium shrink-0">
             Average Returns
           </div>
-        </div>
+        </div> */}
 
         {/* Wealth Managed  */}
         <div className=" flex justify-center items-center flex-col text-[#D9D9D9]">

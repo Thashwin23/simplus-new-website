@@ -1,28 +1,11 @@
 import "./globals.css";
-import localFont from "next/font/local";
 import Footer from "./components/Footer";
 import NavBar from "./components/common/NavBar";
 // Import Poppins here
-import { Geist, Geist_Mono, Poppins } from "next/font/google";
-
-const gilroy = localFont({
-  src: "./fonts/Gilroy-Black.woff",
-  variable: "--font-gilroy",
-  weight: "700",
-});
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import { DM_Sans } from "next/font/google";
 
 // 1. Instantiate Poppins with weights and a CSS variable
-const poppins = Poppins({
+const dm_sans = DM_Sans({
   subsets: ["latin"],
   weight: ["400", "700"], // Add weights you need (e.g., 400=regular, 700=bold)
   variable: "--font-poppins",
@@ -38,7 +21,7 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body
         // 2. Add the poppins variable to the className
-        className={` ${poppins.className}  antialiased `}
+        className={` ${dm_sans.className}  antialiased `}
       >
         <NavBar />
         {children}
