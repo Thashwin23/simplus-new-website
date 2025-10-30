@@ -134,12 +134,12 @@ const Footer = () => {
                       </div>
                     </li>
                     <li>
-                      <a href="#" className="text-gray-400 hover:text-white">
+                      <a href="/brokerage" className="text-gray-400 hover:text-white">
                         Brokerage Structure
                       </a>
                     </li>
                     <li>
-                      <a href="#" className="text-gray-400 hover:text-white">
+                      <a href="/disclosures" className="text-gray-400 hover:text-white">
                         Disclosures
                       </a>
                     </li>
