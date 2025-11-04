@@ -3,7 +3,7 @@ import Image from "next/image"; // Make sure to import Image from next/image
 
 export default function WhoAreWe() {
   return (
-    <div className=" w-full min-h-screen bg-[white] max-aboveIpad:p-10 pt- overflow-hidden relative border- z-10 ">
+    <div className=" w-full min-h-screen bg-[white] max-md:p-4 max-aboveIpad:p-10  aboveIpad:p-10 pt- overflow-hidden relative border- border-black z-10 ">
       <div className="aboveIpad:max-w-312 mx-auto aboveIpad:p-10 relative">
         <div className=" p-4 py-2 border-l-2 border-[#324CEA] text-lg text-[#111B22] mt-10">
           Who are we?
@@ -17,10 +17,10 @@ export default function WhoAreWe() {
         </div>
 
         {/* Description and Image  */}
-        <div className=" w-full grid grid-cols-12 gap-10 mt-10">
+        <div className=" border- border-black w-full grid grid-cols-12 gap-10 mt-10">
           {/* Description  */}
           <div className="col-span-12 aboveIpad:col-span-7 flex flex-col">
-            <ul className="list-disc pl-5 space-y-6 text-gray-700 text-lg">
+            <ul className=" max-md:w-[80%] list-disc max-md:pl-4 pl-5 space-y-6 text-gray-700 text-lg">
               <li>
                 Empower you to understand, identify and plan to fulfill your
                 financial goals. It's your money and you should take an active

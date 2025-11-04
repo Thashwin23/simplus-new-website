@@ -4,14 +4,14 @@ import Image from "next/image"; // Make sure to import Image from next/image
 export default function OurPhilosophy() {
   return (
     // I've adjusted the height based on your previous feedback, removing min-h-screen
-    <div className=" w-full bg-white max-aboveIpad:p-10 py-16 overflow-hidden relative z-10 ">
+    <div className=" w-full bg-white max-md:p-4 max-aboveIpad:p-10  py-16 overflow-hidden relative z-10 ">
       <div className="aboveIpad:max-w-312 mx-auto aboveIpad:p-10 relative">
         <div className=" p-4 py-2 border-l-2 border-[#324CEA] text-lg text-[#111B22] mt-10">
           Our Business Philosopy
         </div>
 
         {/* Card Container */}
-        <div className=" w-full bg-white p-8 rounded-xl overflow-hidden mt-10 grid grid-cols-12 gap-8 ">
+        <div className=" w-full bg-white max-md:p-0 border- max-md:pb-4 border-black p-8 rounded-xl overflow-hidden mt-10 grid grid-cols-12 gap-8 ">
           {/* Image (Left Column) */}
           <div className="col-span-12 md:col-span-5 flex items-center max-h-120">
             <img
@@ -23,15 +23,15 @@ export default function OurPhilosophy() {
           </div>
 
           {/* Details (Right Column) */}
-          <div className="col-span-12 md:col-span-7 flex flex-col justify-centers h-fit">
+          <div className="col-span-12 border- border-black md:col-span-7 flex flex-col justify-centers h-fit">
             {/* Title */}
-            <h2 className="text-3xl font-semibold text-gray-900 leading-tight">
+            <h2 className="text-3xl font-semibold text-gray-900 leading-tight max-md:w-[90%]">
               We Simplify The Way You Pay. Our Platform Offers Fast, Secure, And
               Convenient Payment Solutions, Allowing.
             </h2>
 
             {/* Paragraphs */}
-            <div className="mt-6 space-y-4 text-gray-700">
+            <div className="mt-6 space-y-4 text-gray-700 max-md:max-w-[90%]">
               <p>
                 Lorem ipsum dolor sit amet consectetur Amet ullamorcorp atsitos
                 erus risus eget tristique diam imperdiet. Eleifend et porttitor

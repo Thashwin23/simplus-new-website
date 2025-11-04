@@ -77,7 +77,7 @@ function TruncatedContent({ children, clampedHeight = "max-h-60" }) {
 
 export default function OurPolicies() {
   return (
-    <div className=" w-full bg-white max-aboveIpad:p-10 py-16 overflow-hidden relative z-10 ">
+    <div className=" w-full bg-white max-md:p-4 max-aboveIpad:p-10  py-16 overflow-hidden relative z-10 ">
       <div className="aboveIpad:max-w-312 mx-auto aboveIpad:p-10 relative">
         <div className=" p-4 py-2 border-l-2 border-[#324CEA] text-lg text-[#111B22] mt-10">
           Our Policies
@@ -85,7 +85,6 @@ export default function OurPolicies() {
 
         {/* Policies Grid Container */}
         <div className="w-full mt-16 grid grid-cols-1 lg:grid-cols-12 gap-8">
-          
           {/* Card 1: Risk Management (Left Column) */}
           <div className="col-span-1 lg:col-span-5 bg-[#D9D9D9] rounded-xl p-6 h-full">
             <h3 className="text-xl font-bold text-gray-900 mb-4">
@@ -110,12 +109,12 @@ export default function OurPolicies() {
                   clients who fit our client profile. We do not hesitate to
                   terminate business relationships with clients who do not fit
                   our client profile. What we look for are long-term,
-                  self-disciplined investors. We do not entertain speculators
-                  of any sort.
+                  self-disciplined investors. We do not entertain speculators of
+                  any sort.
                 </p>
                 <p>
-                  A customer can make a complaint either orally or in writing
-                  or by email, or by any other mode the customer chooses.
+                  A customer can make a complaint either orally or in writing or
+                  by email, or by any other mode the customer chooses.
                 </p>
               </div>
             </TruncatedContent>
@@ -123,7 +122,6 @@ export default function OurPolicies() {
 
           {/* Right Column Container */}
           <div className="col-span-1 lg:col-span-7 flex flex-col gap-8">
-            
             {/* Card 2: Guidance Policy */}
             <div className="w-full bg-[#D9D9D9] rounded-xl p-6">
               <h3 className="text-xl font-bold text-gray-900 mb-4">
@@ -134,10 +132,10 @@ export default function OurPolicies() {
                 <p className="text-gray-700">
                   Simplus serves only retail clients and not institutional
                   businesses *. Our primary service is guidance. We provide
-                  plans and solutions to help you meet your financial goals,
-                  and do not charge for it. Our execution services are
-                  limited to liquidating a bad debt, or any other assistance
-                  that may be required.
+                  plans and solutions to help you meet your financial goals, and
+                  do not charge for it. Our execution services are limited to
+                  liquidating a bad debt, or any other assistance that may be
+                  required.
                 </p>
               </TruncatedContent>
             </div>
@@ -150,13 +148,12 @@ export default function OurPolicies() {
               {/* Adjust "max-h-24" to control the clamped height */}
               <TruncatedContent clampedHeight="max-h-24">
                 <p className="text-gray-700">
-                  We have no sales team. We have never had one. We will
-                  never have one. We do not solicit business. There never
-                  have been and never will be pesky calls from our office to
-                  anyone, much less unknown individuals, begging for
-                  business. We get references from our existing clients. We
-                  will not hesitate to terminate a business relationship if
-                  it is not working out.
+                  We have no sales team. We have never had one. We will never
+                  have one. We do not solicit business. There never have been
+                  and never will be pesky calls from our office to anyone, much
+                  less unknown individuals, begging for business. We get
+                  references from our existing clients. We will not hesitate to
+                  terminate a business relationship if it is not working out.
                 </p>
               </TruncatedContent>
             </div>

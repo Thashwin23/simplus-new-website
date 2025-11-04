@@ -21,7 +21,7 @@ export default function VideoSection() {
 
   return (
     // 1. Removed min-h-screen, using padding for height
-    <div className=" w-full bg-[#F6F7F8] max-aboveIpad:p-10 py-16 overflow-hidden relative z-10 ">
+    <div className=" w-full bg-[#F6F7F8] max-md:p-4 max-aboveIpad:p-10  py-16 overflow-hidden relative z-10 ">
       <div className="aboveIpad:max-w-312 mx-auto aboveIpad:px-10 relative">
         {/* --- Video Player Container --- */}
         {/* Removed mt-16 */}
