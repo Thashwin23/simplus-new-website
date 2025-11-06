@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 
 // Data for our cards
 const cardData = [
@@ -41,100 +41,77 @@ const cardData = [
 ];
 
 /**
- * Reusable Card Component
+ * Reusable Card Component for the Bento Grid
  * @param {object} card - The card data object
- * @param {boolean} isActive - Whether this card is the currently active one
- * @param {function} onHover - Function to call when this card is hovered
+ * @param {string} className - Additional classes for grid layout (e.g., col-span, row-span)
  */
-function Card({ card, isActive, onHover }) {
+function Card({ card, className = "" }) {
   const { title, content } = card;
 
   return (
+    // The card now fills the height of its grid cell
+    // and applies hover animations locally.
     <div
-      onMouseEnter={onHover}
       className={`
-        bg-[#C5C6C6] p-6 text-black rounded-xl relative overflow-hidden 
+        bg-[#C5C6C6] p-6 text-black rounded-xl 
         cursor-pointer
-        transition-all duration-500 ease-in-out
-        min-w-0 /* <--- FIX 1: Allows card to shrink and wrap text */
-        ${isActive ? "flex-grow-[3]" : "flex-grow-[1]"}
+        transition-all duration-300 ease-in-out
+        hover:scale-[1.02] hover:shadow-xl
+        flex flex-col gap-3 h-full
+        ${className} 
       `}
-      // Set a min-height for the active card, but let inactive card be auto
-      style={{ minHeight: isActive ? "15rem" : "auto" }}
     >
       {/* Title (always visible) */}
       <h3 className="text-xl font-semibold">{title}</h3>
 
-      {/* Content (conditionally visible) */}
-      <div
-        // We add 'break-words' to help with wrapping if needed
-        className={`
-          text-base transition-all duration-300 ease-in-out break-words
-          ${isActive ? "max-h-96 opacity-100 mt-4" : "max-h-0 opacity-0"}
-        `}
-      >
-        {content}
-      </div>
+      {/* Content (always visible) */}
+      <p className="text-base">{content}</p>
     </div>
   );
 }
 
 export default function HowWeDo() {
-  const [activeIndex, setActiveIndex] = useState(0);
+  // We no longer need activeIndex, as the bento grid is static
+  // and hover effects are handled by each card.
 
   return (
-    <div className="w-full min-h-screen bg-[#F6F7F8] max-md:p-4 max-aboveIpad:p-10  pt-10 overflow-hidden relative z-10">
+    <div className="w-full min-h-screen bg-[#F6F7F8] max-md:p-4 max-aboveIpad:p-10 pt-10 overflow-hidden relative z-10">
       {/* This container has the max-width. */}
       <div className="aboveIpad:max-w-312 mx-auto aboveIpad:p-10 relative">
         <div className="p-4 py-2 border-l-2 border-[#324CEA] text-lg text-[#111B22] mt-10">
           How we do it?
         </div>
 
-        <div className="w-full mt-20 flex flex-col gap-4">
-          {/* --------------Row 1---------------- */}
-          {/* FIX 2: Added 'items-start' to the row */}
-          <div className="flex w-full gap-4 items-start">
-            <Card
-              card={cardData[0]}
-              isActive={activeIndex === 0}
-              onHover={() => setActiveIndex(0)}
-            />
-            <Card
-              card={cardData[1]}
-              isActive={activeIndex === 1}
-              onHover={() => setActiveIndex(1)}
-            />
-          </div>
+        {/* This is now a CSS Grid container.
+          - 'grid-cols-3' creates a 3-column grid
+          - 'gap-4' adds space between all grid items
+          - We'll use 'grid-auto-rows' to let content define height,
+            but 'row-span' will make some cells taller than others.
+        */}
+        <div className="w-full mt-20 grid max-lg:grid-cols-1 grid-cols-12 grid-auto-rows-min gap-4">
+          {/* Here is the new 3-column bento layout:
+            C0 C0 C1
+            C2 C3 C3
+            C4 C4 C5
+          */}
 
-          {/* --------------Row 2---------------- */}
-          {/* FIX 2: Added 'items-start' to the row */}
-          <div className="flex w-full gap-4 items-start">
-            <Card
-              card={cardData[2]}
-              isActive={activeIndex === 2}
-              onHover={() => setActiveIndex(2)}
-            />
-            <Card
-              card={cardData[3]}
-              isActive={activeIndex === 3}
-              onHover={() => setActiveIndex(3)}
-            />
-          </div>
+          {/* Card 0: Wide card, 2x1 grid cells */}
+          <Card card={cardData[0]} className=" max-lg:col-span-1 col-span-8" />
 
-          {/* --------------Row 3---------------- */}
-          {/* FIX 2: Added 'items-start' to the row */}
-          <div className="flex w-full gap-4 items-start">
-            <Card
-              card={cardData[4]}
-              isActive={activeIndex === 4}
-              onHover={() => setActiveIndex(4)}
-            />
-            <Card
-              card={cardData[5]}
-              isActive={activeIndex === 5}
-              onHover={() => setActiveIndex(5)}
-            />
-          </div>
+          {/* Card 1: Small card, 1x1 grid cell */}
+          <Card card={cardData[1]} className=" max-lg:col-span-1 col-span-4" />
+
+          {/* Card 2: Small card, 1x1 grid cell */}
+          <Card card={cardData[2]} className=" max-lg:col-span-1 col-span-5" />
+
+          {/* Card 3: Wide card, 2x1 grid cells */}
+          <Card card={cardData[3]} className=" max-lg:col-span-1 col-span-7" />
+
+          {/* Card 4: Wide card, 2x1 grid cells */}
+          <Card card={cardData[4]} className=" max-lg:col-span-1 col-span-4" />
+
+          {/* Card 5: Small card, 1x1 grid cell */}
+          <Card card={cardData[5]} className=" max-lg:col-span-1 col-span-8" />
         </div>
       </div>
     </div>
