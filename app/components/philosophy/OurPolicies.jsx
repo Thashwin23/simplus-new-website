@@ -10,17 +10,24 @@ import {
 
 /**
  * A helper component to avoid repeating the card JSX.
+ * 4. Added 'fillHeight' prop to conditionally grow the card's content.
  */
-const PhilosophyCard = ({ slug, title, Component }) => (
-  <div
-    key={slug}
-    className="bg-[#D9D9D9] rounded-xl p-6 h-full flex flex-col"
-  >
+const PhilosophyCard = ({
+  slug,
+  title,
+  Component,
+  fillHeight = false,
+  className,
+}) => (
+  <div key={slug} className="bg-[#D9D9D9] rounded-xl p-6 h-full flex flex-col">
     <h3 className="text-xl font-bold text-gray-900 mb-4">{title}</h3>
     <TruncatedContent
-      // 👇 *** THIS IS THE FIX ***
-      // Changed from max-h-50 to a larger value to fill more space
-      clampedHeight="max-h-96"
+      // 5. Conditionally add classes to make TruncatedContent grow
+      //    This assumes TruncatedContent is built to be a flex container
+      //    internally, which will push its "Read More" to the bottom.
+      className={fillHeight ? "flex-grow flex flex-col" : ""}
+      // 3. Changed height back to 'max-h-50' as requested
+      clampedHeight={className ? className : "max-h-50"}
       href={`/philosophy/${slug}`} // Link to the dynamic page
     >
       {/* Render the content component inside */}
@@ -58,10 +65,7 @@ export default function OurPhilosophyPage() {
 
         {/* --- Philosophy Grid Container --- */}
         <div className="w-full mt-16">
-          {/* 1. MOBILE LAYOUT (Default)
-              - A simple 1-column stack.
-              - `md:hidden` hides this on medium screens and up.
-            */}
+          {/* 1. MOBILE LAYOUT (Default) */}
           <div className="grid grid-cols-1 gap-8 md:hidden">
             <PhilosophyCard
               slug={card1Slug}
@@ -80,16 +84,13 @@ export default function OurPhilosophyPage() {
             />
           </div>
 
-          {/* 2. TABLET LAYOUT (md:grid-cols-2)
-              - `hidden md:grid` shows this from `md` up.
-              - `lg:hidden` hides this on `lg` screens (so the LG layout can take over).
-              - This creates the 2-column wrap: [1] [2], [3] []
-            */}
+          {/* 2. TABLET LAYOUT (md:grid-cols-2) */}
           <div className="hidden md:grid md:grid-cols-2 gap-8 lg:hidden">
             <PhilosophyCard
               slug={card1Slug}
               title={card1Data.title}
               Component={card1Data.Component}
+              className="max-h-100"
             />
             <PhilosophyCard
               slug={card2Slug}
@@ -103,12 +104,7 @@ export default function OurPhilosophyPage() {
             />
           </div>
 
-          {/* 3. LARGE LAYOUT (Your new 1-column + 2-column request)
-              - `hidden lg:grid` shows this only on `lg` screens and up.
-              - We create a 2-column grid.
-              - We manually put Card 1 in the first column.
-              - We put Cards 2 & 3 in the second column, wrapped in a flex container.
-            */}
+          {/* 3. LARGE LAYOUT (Your new 1-column + 2-column request) */}
           <div className="hidden lg:grid lg:grid-cols-2 gap-8">
             {/* Column 1 */}
             <div>
@@ -116,6 +112,9 @@ export default function OurPhilosophyPage() {
                 slug={card1Slug}
                 title={card1Data.title}
                 Component={card1Data.Component}
+                // 6. Pass 'fillHeight={true}' ONLY to the first card
+                fillHeight={true}
+                className="max-h-150"
               />
             </div>
 
@@ -125,11 +124,13 @@ export default function OurPhilosophyPage() {
                 slug={card2Slug}
                 title={card2Data.title}
                 Component={card2Data.Component}
+                // (fillHeight defaults to false)
               />
               <PhilosophyCard
                 slug={card3Slug}
                 title={card3Data.title}
                 Component={card3Data.Component}
+                // (fillHeight defaults to false)
               />
             </div>
           </div>

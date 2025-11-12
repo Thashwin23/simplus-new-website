@@ -25,7 +25,7 @@ const Footer = () => {
                   by the readable content of a page when looking.
                 </p>
               </div>
-              <div className="lg:w-1/2 lg:pl-8">
+              {/* <div className="lg:w-1/2 lg:pl-8">
                 <h3 className="text-xl font-semibold text-white mb-4">
                   Stay Up To Date
                 </h3>
@@ -47,7 +47,7 @@ const Footer = () => {
                 <p className="mt-4 text-gray-400">
                   Join our newsletter to get the latest updates & resources
                 </p>
-              </div>
+              </div> */}
             </div>
 
             {/* Bottom Section */}
