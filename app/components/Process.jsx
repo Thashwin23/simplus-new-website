@@ -39,10 +39,10 @@ export default function Process() {
   });
 
   return (
-    <div className=" w-full h-auto bg-black max-aboveIpad:p-10 pt- border- z-10 relative py-30 ">
+    <div className=" w-full h-auto bg-black max-md:p-4 max-aboveIpad:p-10  pt- border- z-10 relative py-30 ">
       <div className="aboveIpad:max-w-312 mx-auto aboveIpad:p-10 relative grid grid-cols-24  gap-10">
         {/* Screen shots  */}
-        <div className=" col-span-10 rounded-2xl w-[90%] h-130 bg-linear-to-br from-red-500 to-blue-500 sticky top-36 left-0 p-5">
+        <div className=" col-span-10 rounded-2xl w-[90%] h-130 bg-gradient-to-r from-[#3A41C8] via-[#8E2DE2] to-[#42F5B0] sticky top-36 left-0 p-5">
           <img
             src={Images[activeStep - 1]}
             className=" w-full h-full objext-cover rounded-2xl"
@@ -156,7 +156,7 @@ export default function Process() {
             </div>
 
             {/* Button  */}
-            <div className=" bg-linear-to-br from-blue-600 to-red-600 text-white rounded-xl cursor-pointer mt-10 w-fit p-3 px-4">Go to App</div>
+            <div className="bg-gradient-to-br from-[#3A41C8] via-[#8E2DE2] to-[#42F5B0] text-white rounded-xl cursor-pointer mt-10 w-fit p-3 px-4">Go to App</div>
           </div>
         </div>
       </div>

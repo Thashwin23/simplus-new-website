@@ -92,7 +92,7 @@ export default function FAQ() {
   };
 
   return (
-    <div className=" w-full min-h-screen bg-[white] max-aboveIpad:p-10 pt- overflow-hidden relative border- z-10 ">
+    <div className=" w-full min-h-screen bg-[white] max-md:p-4 max-aboveIpad:p-10  pt- overflow-hidden relative border- z-10 ">
       <div className="aboveIpad:max-w-312 mx-auto aboveIpad:p-10 relative">
         <div className=" p-4 py-2 border-l-2 border-[#324CEA] text-lg text-[#111B22] mt-10">
           FAQ

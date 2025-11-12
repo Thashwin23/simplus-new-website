@@ -38,7 +38,7 @@ export default function NavBar() {
       </div>
 
       {/* Desktop Nav Bar */}
-      <div className="hidden md:flex w-fit h-full gap-8 lg:gap-15 items-center">
+      <div className="hidden lg:flex w-fit h-full gap-8 lg:gap-15 items-center">
         {navLinks.map((link) => (
           <div
             key={link.title}
@@ -57,7 +57,7 @@ export default function NavBar() {
       </div>
 
       {/* Mobile Menu Button */}
-      <div className="md:hidden">
+      <div className="lg:hidden">
         <button
           onClick={() => setIsOpen(!isOpen)}
           className="text-[#111B22] p-2 rounded-md focus:!outline-none "
@@ -72,17 +72,20 @@ export default function NavBar() {
 
       {/* Mobile Menu (Dropdown) */}
       {isOpen && (
-        <div className="md:hidden absolute top-full left-0 w-full bg-white shadow-lg py-4">
+        <div className="lg:hidden absolute top-full left-0 w-full bg-white shadow-lg py-4">
           <div className="flex flex-col items-center gap-4">
             {navLinks.map((link) => (
-              <a
+              <div
                 key={link.title}
                 href={link.href}
                 className="text-[#111B22] text-lg cursor-pointer hover:bg-gray-100 w-full text-center py-2"
-                onClick={() => setIsOpen(false)} // Close menu on click
+                onClick={() => {
+                  setIsOpen(false);
+                  router.push(link.href);
+                }} // Close menu on click
               >
                 {link.title}
-              </a>
+              </div>
             ))}
             <a
               href="#login"

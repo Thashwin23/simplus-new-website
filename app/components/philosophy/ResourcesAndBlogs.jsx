@@ -46,7 +46,7 @@ const ResourceCard = ({ imageSrc, altText }) => {
 // --- Main Section Component ---
 export default function ResourcesAndBlogs() {
   return (
-    <div className=" w-full bg-white max-aboveIpad:p-10 py-16 overflow-hidden relative z-10 ">
+    <div className=" w-full bg-white max-md:p-4 max-aboveIpad:p-10  py-16 overflow-hidden relative z-10 ">
       <div className="aboveIpad:max-w-312 mx-auto aboveIpad:p-10 relative">
         
         {/* Section Header */}

@@ -1,192 +1,119 @@
-import React, { useState, useRef } from "react";
+import React from "react";
 
-// --- Configuration ---
-// The "peek" width of the collapsed cards
-const peekWidth = "140px";
-// How much to overlap. Should be less than peekWidth.
-const overlapAmount = "-100px";
-// This MUST match the 'duration-500' class
-const transitionDuration = 500; 
-// --- End Configuration ---
-
-// --- Card Data ---
-// We've added a new card with id: 0 at the beginning.
-const cards = [
-  { id: 0, text: "Problem vs Solution" },
-  { id: 1, text: "Invest Early" },
-  { id: 2, text: "Invest Regularly" },
-  { id: 3, text: "Invest for Long-Term" },
-  { id: 4, text: "Keep it Simple" },
-  { id: 5, text: "Do Less" },
-  { id: 6, text: "Manage your Stupidity" },
+// Data for our cards
+const cardData = [
+  {
+    id: 0,
+    title: "Invest Early",
+    content:
+      "The sooner you start, the more time your money has to grow. Compound interest is a powerful force that works best over long periods.",
+  },
+  {
+    id: 1,
+    title: "Invest Regularly",
+    content:
+      "Consistency is key. By investing a set amount regularly (like dollar-cost averaging), you can build wealth steadily over time.",
+  },
+  {
+    id: 2,
+    title: "Invest for Long-Term",
+    content:
+      "Don't get swayed by short-term market noise. True wealth is built by holding quality investments for many years, allowing them to mature.",
+  },
+  {
+    id: 3,
+    title: "Keep it Simple",
+    content:
+      "Complexity is often the enemy of good returns. A simple, diversified portfolio of low-cost index funds is all most people need.",
+  },
+  {
+    id: 4,
+    title: "Do Less",
+    content:
+      "The more you trade, the more you tend to underperform. Resist the urge to constantly tinker. Often, the best action is no action.",
+  },
+  {
+    id: 5,
+    title: "Manage your Stupidity",
+    content:
+      "We are all prone to emotional decisions. Create a solid plan and stick to it to protect yourself from your own worst instincts in panic or greed.",
+  },
 ];
 
-export default function HowWeDo() {
-  // Default to the first card's ID (which is now 0)
-  const [activeId, setActiveId] = useState(cards[0].id);
-  
-  // --- FLICKER FIX ---
-  // Use a REF instead of STATE for a synchronous lock
-  const isTransitioning = useRef(false);
-
-  // Find the index of the currently active card
-  const activeIndex = cards.findIndex((c) => c.id === activeId);
-
-  // --- FIX: Event Delegation with Cooldown ---
-  const handleMouseOver = (e) => {
-    // --- FLICKER FIX ---
-    // If an animation is in progress, ignore all hover events.
-    // Reading .current is synchronous.
-    if (isTransitioning.current) {
-      return;
-    }
-
-    // Find the closest parent element that has a 'data-card-id'
-    const target = e.target.closest("[data-card-id]");
-    
-    if (target && target.dataset.cardId) {
-      const newActiveId = parseInt(target.dataset.cardId, 10);
-      
-      if (newActiveId !== activeId) {
-        // --- FLICKER FIX ---
-        // 1. Lock the hover events (this is synchronous)
-        isTransitioning.current = true;
-        // 2. Set the new active card immediately
-        setActiveId(newActiveId);
-        
-        // 3. Set a timer to unlock events *after* the animation is done
-        setTimeout(() => {
-          isTransitioning.current = false;
-        }, transitionDuration); 
-      }
-    }
-  };
-  
-  // We no longer need the onMouseLeave handler
+/**
+ * Reusable Card Component for the Bento Grid
+ * @param {object} card - The card data object
+ * @param {string} className - Additional classes for grid layout (e.g., col-span, row-span)
+ */
+function Card({ card, className = "" }) {
+  const { title, content } = card;
 
   return (
-    <div className="w-full min-h-screen bg-[#F6F7F8] max-aboveIpad:p-10 pt- overflow-hidden relative z-10">
+    // The card now fills the height of its grid cell
+    // and applies hover animations locally.
+    <div
+      className={`
+        bg-[#C5C6C6] p-6 text-black rounded-xl 
+        cursor-pointer
+        transition-all duration-300 ease-in-out
+        hover:scale-[1.02] hover:shadow-xl
+        flex flex-col gap-3 h-full
+        ${className} 
+      `}
+    >
+      {/* Title (always visible) */}
+      <h3 className="text-xl font-semibold">{title}</h3>
+
+      {/* Content (always visible) */}
+      <p className="text-base">{content}</p>
+    </div>
+  );
+}
+
+export default function HowWeDo() {
+  // We no longer need activeIndex, as the bento grid is static
+  // and hover effects are handled by each card.
+
+  return (
+    <div className="w-full min-h-screen bg-[#F6F7F8] max-md:p-4 max-aboveIpad:p-10 pt-10 overflow-hidden relative z-10">
+      {/* This container has the max-width. */}
       <div className="aboveIpad:max-w-312 mx-auto aboveIpad:p-10 relative">
-        {/* <div className="p-4 py-2 border-l-2 border-[#324CEA] text-lg text-[#111B22] mt-10">
+        <div className="p-4 py-2 border-l-2 border-[#324CEA] text-lg text-[#111B22] mt-10">
           How we do it?
-        </div> */}
+        </div>
 
-        {/* FIX: Only onMouseOver is needed. onMouseLeave removed. */}
-        <div 
-          className="w-full h-[400px] mt-0 flex items-center"
-          onMouseOver={handleMouseOver}
-        >
-          {cards.map((card, index) => {
-            const isActive = card.id === activeId;
+        {/* This is now a CSS Grid container.
+          - 'grid-cols-3' creates a 3-column grid
+          - 'gap-4' adds space between all grid items
+          - We'll use 'grid-auto-rows' to let content define height,
+            but 'row-span' will make some cells taller than others.
+        */}
+        <div className="w-full mt-20 grid max-lg:grid-cols-1 grid-cols-12 grid-auto-rows-min gap-4">
+          {/* Here is the new 3-column bento layout:
+            C0 C0 C1
+            C2 C3 C3
+            C4 C4 C5
+          */}
 
-            // --- zIndex Logic ---
-            let zIndex;
-            if (isActive) {
-              zIndex = 10; // Active card is always on top
-            } else if (index < activeIndex) {
-              zIndex = index; // Cards to the LEFT of active (0, 1, 2...)
-            } else {
-              zIndex = cards.length - index; // Cards to the RIGHT of active (...5, 4, 3)
-            }
+          {/* Card 0: Wide card, 2x1 grid cells */}
+          <Card card={cardData[0]} className=" max-lg:col-span-1 col-span-8" />
 
-            // --- Updated Flex Logic ---
-            const flexStyle = isActive
-              ? "1 1 auto"
-              : `0 0 ${peekWidth}`;
+          {/* Card 1: Small card, 1x1 grid cell */}
+          <Card card={cardData[1]} className=" max-lg:col-span-1 col-span-4" />
 
-            return (
-              <div
-                key={card.id}
-                // FIX: Add data-card-id for event delegation
-                data-card-id={card.id}
-                // We remove 'p-8' here and add h-full
-                className="bg-[#C5C5C5] text-black text-2xl font-semibold
-                           rounded-xl cursor-pointer
-                           transition-all duration-500 ease-in-out
-                           relative overflow-hidden
-                           shadow-lg border-4 border-[#F6F7F8]
-                           h-full pr-" // <-- Ensure all cards have full height
-                style={{
-                  flex: flexStyle, // Use the new flex logic
-                  marginLeft: index > 0 ? overlapAmount : 0,
-                  position: "relative",
-                  zIndex: zIndex,
-                }}
-              >
-                {/* --- Conditional Content --- */}
-                {card.id === 0 ? (
-                  // --- CARD 0: ProblemVS Content ---
-                  <div
-                    className="w-full h-full flex flex-col overflow-hidden transition-opacity duration-300"
-                    // --- FLICKER FIX ---
-                    // Make content invisible to mouse when not active
-                    style={{ 
-                      opacity: isActive ? 1 : 0,
-                      pointerEvents: isActive ? 'auto' : 'none',
-                    }}
-                  >
-                    {/* Problem Card */}
-                    <div className="bg-[#EBEBEB] p-6 text-[#111B22] relative flex-1 overflow-hidden">
-                      <div className="font-semibold text-xl">Problem</div>
-                      <div className="mt-3 w-full max-w-[70%] text-base text-gray-600 font-normal">
-                        Today, the world’s personal financial services industry suffers
-                        from a frightening complexity, dangerous lack of ethics,
-                        high-pressure selling and grave disregard for investor interest.
-                      </div>
-                      {/* <img
-                        src="/assets/problemvs/bulb1.png"
-                        alt="Problem bulb"
-                        className="w-32 h-32 object-contain absolute top-2 right-2 rotate-[180deg]"
-                        onError={(e) => {
-                          e.currentTarget.src = "https://placehold.co/128x128/EBEBEB/111B22?text=Img&rotate=180";
-                        }}
-                      /> */}
-                    </div>
-                    {/* Solution Card */}
-                    <div className="bg-[#111B22] p-6 text-[#EBEBEB] relative flex-1 overflow-hidden">
-                      <div className="font-semibold text-xl">Solution</div>
-                      <div className="mt-3 w-full max-w-[70%] text-base font-normal">
-                        Common investors require ethical quality investment advice that is
-                        simple, effective, easily understood and easily remembered.
-                      </div>
-                      {/* <img
-                        src="/assets/problemvs/bulb2.png"
-                        alt="Solution bulb"
-                        className="w-36 h-36 object-contain absolute bottom-2 right-2"
-                        onError={(e) => {
-                          e.currentTarget.src = "https://placehold.co/144x144/111B22/EBEBEB?text=Img";
-                        }}
-                      /> */}
-                    </div>
-                  </div>
-                ) : (
-                  // --- OTHER CARDS (id > 0) ---
-                  // Add padding back here for the text cards
-                  <div 
-                    className="absolute bottom-8 right-0 p-8"
-                    // --- FLICKER FIX ---
-                    // Make content invisible to mouse when not active
-                    style={{
-                      pointerEvents: isActive ? 'auto' : 'none',
-                    }}
-                  >
-                    <span
-                      className="transition-opacity duration-300 delay-150  w-full "
-                      style={{
-                        opacity: isActive ? 1 : 0,
-                        whiteSpace: "nowrap",
-                      }}
-                    >
-                      {card.text}
-                    </span>
-                  </div>
-                )}
-              </div>
-            );
-          })}
+          {/* Card 2: Small card, 1x1 grid cell */}
+          <Card card={cardData[2]} className=" max-lg:col-span-1 col-span-5" />
+
+          {/* Card 3: Wide card, 2x1 grid cells */}
+          <Card card={cardData[3]} className=" max-lg:col-span-1 col-span-7" />
+
+          {/* Card 4: Wide card, 2x1 grid cells */}
+          <Card card={cardData[4]} className=" max-lg:col-span-1 col-span-4" />
+
+          {/* Card 5: Small card, 1x1 grid cell */}
+          <Card card={cardData[5]} className=" max-lg:col-span-1 col-span-8" />
         </div>
       </div>
     </div>
   );
 }
-

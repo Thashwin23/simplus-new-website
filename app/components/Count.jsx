@@ -4,7 +4,7 @@ import CountUp from "react-countup";
 export default function Count() {
   return (
     <div className="  bg-themeDarkGray w-full p-6 z-11 relative ">
-      <div className="aboveIpad:max-w-312 mx-auto aboveIpad:p-10 relative flex gap-4 justify-evenly items-center">
+      <div className=" max-md:flex-col max-md:gap-20 max-md:py-10 aboveIpad:max-w-312 mx-auto aboveIpad:p-10 relative flex gap-4 justify-evenly items-center">
         {/* Years of Experience  */}
         <div className=" flex justify-center items-center flex-col text-[#D9D9D9]">
           <div className="font-bold text-4xl shrink-0">
@@ -19,7 +19,7 @@ export default function Count() {
         </div>
 
         {/* Average Returns  */}
-        <div className=" flex justify-center items-center flex-col text-[#D9D9D9]">
+        {/* <div className=" flex justify-center items-center flex-col text-[#D9D9D9]">
           <div className="font-bold text-4xl shrink-0">
             <CountUp start={6} end={14} className=" " enableScrollSpy={true} />
             .6%
@@ -28,7 +28,7 @@ export default function Count() {
           <div className=" text-2xl mt-3 font-medium shrink-0">
             Average Returns
           </div>
-        </div>
+        </div> */}
 
         {/* Wealth Managed  */}
         <div className=" flex justify-center items-center flex-col text-[#D9D9D9]">

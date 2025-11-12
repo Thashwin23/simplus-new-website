@@ -5,7 +5,7 @@ import CountUp from "react-countup";
 
 export default function CTA() {
   return (
-    <div className=" w-full bg-gray-200 max-aboveIpad:p-10 py-16 overflow-hidden relative z-10 ">
+    <div className=" w-full bg-gray-200 max-md:p-4 max-aboveIpad:p-10  py-16 overflow-hidden relative z-10 ">
       <div className="aboveIpad:max-w-312 mx-auto aboveIpad:p-10 relative">
         {/* Section Header */}
         <div className=" p-4 py-2 border-l-2 border-[#324CEA] text-lg text-[#111B22] mt-10">

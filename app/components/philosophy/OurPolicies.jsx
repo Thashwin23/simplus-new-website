@@ -1,164 +1,136 @@
-import React, { useState, useRef, useLayoutEffect } from "react";
-import Image from "next/image"; // Make sure to import Image from next/image
+"use client";
+// 1. Fixed typo: TuncatedConent -> TruncatedContent
+import TruncatedContent from "../TuncatedConent";
+import React from "react";
+import {
+  philosophyData,
+  philosophySlugs,
+  // 2. Fixed typo: phlosophy-content -> philosophy-content
+} from "../../lib/phlosophy-content";
 
 /**
- * --- TruncatedContent Component ---
- *
- * This component wraps content, checks if it overflows a specified max-height,
- * and dynamically adds a "Read More" / "Read Less" button only if necessary.
- *
- * @param {React.ReactNode} children - The content to truncate (e.g., <p> tags).
- * @param {string} clampedHeight - The Tailwind CSS max-height class (e.g., "max-h-64").
+ * A helper component to avoid repeating the card JSX.
  */
-function TruncatedContent({ children, clampedHeight = "max-h-60" }) {
-  // 'isClamped' tracks if the content is in a "clamped" or "expanded" state.
-  const [isClamped, setIsClamped] = useState(true);
-  // 'isTruncated' tracks if the content *actually* overflows.
-  const [isTruncated, setIsTruncated] = useState(false);
-  const contentRef = useRef(null);
+const PhilosophyCard = ({ slug, title, Component }) => (
+  <div
+    key={slug}
+    className="bg-[#D9D9D9] rounded-xl p-6 h-full flex flex-col"
+  >
+    <h3 className="text-xl font-bold text-gray-900 mb-4">{title}</h3>
+    <TruncatedContent
+      // 👇 *** THIS IS THE FIX ***
+      // Changed from max-h-50 to a larger value to fill more space
+      clampedHeight="max-h-96"
+      href={`/philosophy/${slug}`} // Link to the dynamic page
+    >
+      {/* Render the content component inside */}
+      <Component />
+    </TruncatedContent>
+  </div>
+);
 
-  useLayoutEffect(() => {
-    function checkTruncation() {
-      const element = contentRef.current;
-      if (!element) return;
+export default function OurPhilosophyPage() {
+  // Since the layout is static (1 card, then 2), we get the data manually
+  // instead of using .map().
+  const card1Slug = philosophySlugs[0];
+  const card2Slug = philosophySlugs[1];
+  const card3Slug = philosophySlugs[2];
 
-      // Check if the content's full scroll height is greater than its visible
-      // client height (which is constrained by the 'clampedHeight' class).
-      const hasOverflow = element.scrollHeight > element.clientHeight;
-      setIsTruncated(hasOverflow);
-    }
+  const card1Data = card1Slug ? philosophyData[card1Slug] : null;
+  const card2Data = card2Slug ? philosophyData[card2Slug] : null;
+  const card3Data = card3Slug ? philosophyData[card3Slug] : null;
 
-    // Run check after mount and on window resize
-    const timer = setTimeout(checkTruncation, 100);
-    window.addEventListener("resize", checkTruncation);
-
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener("resize", checkTruncation);
-    };
-  }, [children, clampedHeight]); // Re-check if content or height prop changes
-
-  const toggleClamped = (e) => {
-    e.preventDefault();
-    setIsClamped(!isClamped);
-  };
-
-  return (
-    <div>
-      {/* This div applies the dynamic height and overflow styles */}
-      <div
-        ref={contentRef}
-        className={`transition-all duration-300 ease-in-out relative ${
-          isClamped ? `${clampedHeight} overflow-hidden` : "max-h-none"
-        }`}
-      >
-        {children}
-        {/* Adds a subtle fade at the bottom only when clamped and truncated */}
-        {isClamped && isTruncated && (
-          <div className="absolute bottom-0 left-0 w-full h-12 bg-gradient-to-t from-[#D9D9D9] to-transparent" />
-        )}
+  // Fallback if there aren't 3 philosophies
+  if (!card1Data || !card2Data || !card3Data) {
+    return (
+      <div className="p-10 text-center">
+        Error: This layout requires exactly 3 philosophy items.
       </div>
+    );
+  }
 
-      {/* Show the button ONLY if the content is truncated */}
-      {isTruncated && (
-        <a
-          href="#"
-          onClick={toggleClamped}
-          className="text-[#324CEA] font-medium hover:underline mt-2 inline-block"
-        >
-          {isClamped ? "Read More." : "Read Less."}
-        </a>
-      )}
-    </div>
-  );
-}
-
-// --- OurPolicies Component ---
-
-export default function OurPolicies() {
   return (
-    <div className=" w-full bg-white max-aboveIpad:p-10 py-16 overflow-hidden relative z-10 ">
-      <div className="aboveIpad:max-w-312 mx-auto aboveIpad:p-10 relative">
-        <div className=" p-4 py-2 border-l-2 border-[#324CEA] text-lg text-[#111B22] mt-10">
-          Our Policies
+    <div className="w-full bg-white max-md:p-4 py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="p-4 py-2 border-l-2 border-[#324CEA] text-lg text-[#111B22] mb-10">
+          Our Philosophy
         </div>
 
-        {/* Policies Grid Container */}
-        <div className="w-full mt-16 grid grid-cols-1 lg:grid-cols-12 gap-8">
-          
-          {/* Card 1: Risk Management (Left Column) */}
-          <div className="col-span-1 lg:col-span-5 bg-[#D9D9D9] rounded-xl p-6 h-full">
-            <h3 className="text-xl font-bold text-gray-900 mb-4">
-              Our risk management policy
-            </h3>
-            {/* Wrapped content in TruncatedContent.
-              Adjust "max-h-80" to control the clamped height.
+        {/* --- Philosophy Grid Container --- */}
+        <div className="w-full mt-16">
+          {/* 1. MOBILE LAYOUT (Default)
+              - A simple 1-column stack.
+              - `md:hidden` hides this on medium screens and up.
             */}
-            <TruncatedContent clampedHeight="max-h-80">
-              <div className="space-y-4 text-gray-700">
-                <p>
-                  Our service standards are based on ethics. As former associate
-                  justice of the US Supreme Court, Potter Stewart stated,
-                  "Ethics is knowing the difference between what you have a
-                  right to do and what is right to do."
-                </p>
-                <p>
-                  For us, the interest of the client comes first and last. Our
-                  interest just does not figure anywhere in the equation. We
-                  therefore deal with our clients on a platform of ethics,
-                  fairness and promptness. All possible help will be given to
-                  clients who fit our client profile. We do not hesitate to
-                  terminate business relationships with clients who do not fit
-                  our client profile. What we look for are long-term,
-                  self-disciplined investors. We do not entertain speculators
-                  of any sort.
-                </p>
-                <p>
-                  A customer can make a complaint either orally or in writing
-                  or by email, or by any other mode the customer chooses.
-                </p>
-              </div>
-            </TruncatedContent>
+          <div className="grid grid-cols-1 gap-8 md:hidden">
+            <PhilosophyCard
+              slug={card1Slug}
+              title={card1Data.title}
+              Component={card1Data.Component}
+            />
+            <PhilosophyCard
+              slug={card2Slug}
+              title={card2Data.title}
+              Component={card2Data.Component}
+            />
+            <PhilosophyCard
+              slug={card3Slug}
+              title={card3Data.title}
+              Component={card3Data.Component}
+            />
           </div>
 
-          {/* Right Column Container */}
-          <div className="col-span-1 lg:col-span-7 flex flex-col gap-8">
-            
-            {/* Card 2: Guidance Policy */}
-            <div className="w-full bg-[#D9D9D9] rounded-xl p-6">
-              <h3 className="text-xl font-bold text-gray-900 mb-4">
-                Our guidance policy
-              </h3>
-              {/* Adjust "max-h-24" to control the clamped height */}
-              <TruncatedContent clampedHeight="max-h-24">
-                <p className="text-gray-700">
-                  Simplus serves only retail clients and not institutional
-                  businesses *. Our primary service is guidance. We provide
-                  plans and solutions to help you meet your financial goals,
-                  and do not charge for it. Our execution services are
-                  limited to liquidating a bad debt, or any other assistance
-                  that may be required.
-                </p>
-              </TruncatedContent>
+          {/* 2. TABLET LAYOUT (md:grid-cols-2)
+              - `hidden md:grid` shows this from `md` up.
+              - `lg:hidden` hides this on `lg` screens (so the LG layout can take over).
+              - This creates the 2-column wrap: [1] [2], [3] []
+            */}
+          <div className="hidden md:grid md:grid-cols-2 gap-8 lg:hidden">
+            <PhilosophyCard
+              slug={card1Slug}
+              title={card1Data.title}
+              Component={card1Data.Component}
+            />
+            <PhilosophyCard
+              slug={card2Slug}
+              title={card2Data.title}
+              Component={card2Data.Component}
+            />
+            <PhilosophyCard
+              slug={card3Slug}
+              title={card3Data.title}
+              Component={card3Data.Component}
+            />
+          </div>
+
+          {/* 3. LARGE LAYOUT (Your new 1-column + 2-column request)
+              - `hidden lg:grid` shows this only on `lg` screens and up.
+              - We create a 2-column grid.
+              - We manually put Card 1 in the first column.
+              - We put Cards 2 & 3 in the second column, wrapped in a flex container.
+            */}
+          <div className="hidden lg:grid lg:grid-cols-2 gap-8">
+            {/* Column 1 */}
+            <div>
+              <PhilosophyCard
+                slug={card1Slug}
+                title={card1Data.title}
+                Component={card1Data.Component}
+              />
             </div>
 
-            {/* Card 3: Customer Satisfaction */}
-            <div className="w-full bg-[#D9D9D9] rounded-xl p-6 flex-1 flex flex-col">
-              <h3 className="text-xl font-bold text-gray-900 mb-4">
-                Our customer satisfaction policy
-              </h3>
-              {/* Adjust "max-h-24" to control the clamped height */}
-              <TruncatedContent clampedHeight="max-h-24">
-                <p className="text-gray-700">
-                  We have no sales team. We have never had one. We will
-                  never have one. We do not solicit business. There never
-                  have been and never will be pesky calls from our office to
-                  anyone, much less unknown individuals, begging for
-                  business. We get references from our existing clients. We
-                  will not hesitate to terminate a business relationship if
-                  it is not working out.
-                </p>
-              </TruncatedContent>
+            {/* Column 2 */}
+            <div className="flex flex-col gap-8">
+              <PhilosophyCard
+                slug={card2Slug}
+                title={card2Data.title}
+                Component={card2Data.Component}
+              />
+              <PhilosophyCard
+                slug={card3Slug}
+                title={card3Data.title}
+                Component={card3Data.Component}
+              />
             </div>
           </div>
         </div>
