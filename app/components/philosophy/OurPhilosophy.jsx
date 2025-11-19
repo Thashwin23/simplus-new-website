@@ -33,20 +33,21 @@ export default function OurPhilosophy() {
             {/* Paragraphs */}
             <div className="mt-6 space-y-4 text-gray-700 max-md:max-w-[90%]">
               <p>
-                Lorem ipsum dolor sit amet consectetur Amet ullamorcorp atsitos
-                erus risus eget tristique diam imperdiet. Eleifend et porttitor
-                amet.
+                The human mind is a wonderful servant, but a dangerous master.
               </p>
               <p>
-                Lorem ipsum dolor sit amet consectetur Molestie ullamcorp elit
-                non diam at pharetra integer non fringilla. Non cras sapien
-                rutrum Maecenas tellus posuere faucibus tincidunt.Lorem ipsum
-                dolor sit amet consectetur Amet ullamorcorp atsitos erus risus
-                eget tristique diam imperdiet. Eleifend et porttitor amet.
+                We understand how hard you work to earn and save money, and the
+                many sacrifices that go into building your life savings. Those
+                savings represent years of effort, discipline and deferred
+                gratification. They deserve to be treated with respect, clarity
+                and integrity.
               </p>
               <p>
-                Lorem ipsum dolor sit amet consectetur Molestie ullamcorp elit
-                non diam at pharetra.
+                We respect your life savings and handle them with great care and
+                a strong sense of responsibility. We work only with clients who
+                are willing to understand and accept our investment philosophy.
+                We take on new clients only when they are comfortable with this
+                approach.
               </p>
             </div>
 
