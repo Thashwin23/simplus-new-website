@@ -18,7 +18,7 @@ export default function NavBar() {
 
   const router = useRouter();
   let pathname = usePathname();
-  const [showNav, setShowNav] = useState(true);
+  const [showNav, setShowNav] = useState(false);
 
   useEffect(() => {
     if (pathname == "/") {
@@ -26,7 +26,7 @@ export default function NavBar() {
     } else {
       setShowNav(true);
     }
-  }, []);
+  }, [pathname]);
 
   return (
     <>
