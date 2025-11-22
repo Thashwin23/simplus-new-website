@@ -10,6 +10,7 @@ import { motion, useAnimation, AnimatePresence } from "framer-motion";
 const themeBlue = "#1494e3";
 const themeGreen = "#00ce67";
 const themeWhite = "#32323E";
+const themeBgGray = "#cccccc";
 
 const contentParagraphs = [
   "We completely understand how hard you work to earn & save money by sacrificing a lot of things in your life.",
@@ -18,7 +19,7 @@ const contentParagraphs = [
 ];
 
 // Time settings
-const TIME_PER_STEP_MS = 7000;
+const TIME_PER_STEP_MS = 6000;
 const TOTAL_PARAGRAPHS = contentParagraphs.length;
 
 // Variants for the text cross-fade animation
@@ -50,7 +51,7 @@ export default function InvestorPledge() {
     if (hasAgreed) return;
     setHasAgreed(true);
     controls.stop();
-    router.push("/home");
+    // router.push("/home");
   };
 
   // Effect to handle the sequencing and navigation
@@ -97,9 +98,7 @@ export default function InvestorPledge() {
           {paragraph.split("your family’s future financial needs")[0]}
 
           {/* Highlighted Part */}
-          <span style={{ color: themeGreen }} className="font-extrabold italic">
-            your family’s future financial needs
-          </span>
+          <span>your family’s future financial needs</span>
 
           {/* Part 2 */}
           {paragraph.split("your family’s future financial needs")[1]}
@@ -114,9 +113,9 @@ export default function InvestorPledge() {
     // Set overflow-hidden on the main container to prevent any slight scrollbar flicker
     <div className="min-h-screen bg-[#111B22] flex flex-col justify-center items-center p-4 overflow-hidden">
       {/* Container for content - Max width and responsive centering */}
-      <div className="max-w-xl md:max-w-3xl lg:max-w-4xl w-full flex flex-col items-center">
+      <div className="max-w-xl md:max-w-3xl lg:max-w-4xl w-full flex flex-col items-center justify-end border- pt-30">
         {/* --- Text Container (Fixed Height to prevent layout shift/scrollbar flicker) --- */}
-        <div className="relative h-48 sm:h-56 flex items-center justify-center w-full px-2">
+        <div className="relative h-48 sm:h-56 flex items-center justify-center w-full px-2 border-">
           <AnimatePresence mode="wait">
             <motion.p
               key={currentStepIndex} // Key ensures remount and animation restart
@@ -149,34 +148,41 @@ export default function InvestorPledge() {
             />
           ))}
         </div>
-
-        {/* --- Button and Progress Bar --- */}
-        <motion.div
-          className="mt-12 w-full max-w-sm sm:max-w-md" // Constrain the button width
-          variants={buttonVariants}
-          initial="hidden"
-          animate={isButtonVisible ? "visible" : "hidden"}
+      </div>
+      {/* --- Button and Progress Bar --- */}
+      <motion.div
+        className="mt-12 w-100 max-w-sm sm:max-w-md" // Constrain the button width
+        variants={buttonVariants}
+        initial="hidden"
+        animate={isButtonVisible ? "visible" : "hidden"}
+      >
+        <motion.button
+          onClick={handleAgreeClick}
+          disabled={hasAgreed}
+          style={{ backgroundColor: themeBgGray }}
+          className="w-full relative h-14 text-lg font-bold text-[#111b2266] border- rounded-lg bg-[#00ff80]s overflow-hidden transition-all duration-300 hover:bg-opacity-90 disabled:opacity-70 cursor-pointer"
         >
-          <motion.button
-            onClick={handleAgreeClick}
-            disabled={hasAgreed}
-            style={{ borderColor: themeBlue }}
-            className="w-full relative h-14 text-lg font-bold text-white border-2 rounded-lg overflow-hidden transition-all duration-300 hover:bg-opacity-90 disabled:opacity-70"
+          {/* Progress Bar */}
+          <motion.div
+            animate={controls}
+            initial={{ width: "0%" }}
+            style={{ backgroundColor: themeGreen }}
+            className="absolute top-0 left-0 h-full bg-opacity-70 overflow-hidden"
           >
-            {/* Progress Bar */}
-            <motion.div
-              animate={controls}
-              initial={{ width: "0%" }}
-              style={{ backgroundColor: themeGreen }}
-              className="absolute top-0 left-0 h-full bg-opacity-70"
-            ></motion.div>
+            <div className=" w-100! flex justify-center items-center h-full text-black!">
+              <span className="relative z-11">
+                {hasAgreed ? "Continuing..." : "I agree, Continue"}
+              </span>
+            </div>
+          </motion.div>
 
+          <div className=" w-full">
             <span className="relative z-10">
               {hasAgreed ? "Continuing..." : "I agree, Continue"}
             </span>
-          </motion.button>
-        </motion.div>
-      </div>
+          </div>
+        </motion.button>
+      </motion.div>
     </div>
   );
 }
