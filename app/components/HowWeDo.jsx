@@ -7,7 +7,7 @@ const cardData = [
     title: "The problem – and our solution",
     // Raw content is now correctly structured using React JSX elements
     rawContent: (
-      <div className="space-y-4 text-base flex max-lg:flex-col">
+      <div className="space-y-4 text-base flex gap-4 max-lg:flex-col">
         <div>
           <h4 className="text-lg font-bold text-[#324CEA]">The problem</h4>
           <p>
@@ -42,7 +42,7 @@ const cardData = [
           </p>
         </div>
         <div>
-          <h4 className="text-lg font-bold text-[#324CEA] pt-4">
+          <h4 className="text-lg font-bold text-[#324CEA]">
             Our solution
           </h4>
           <p>

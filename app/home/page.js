@@ -4,6 +4,7 @@ import HowWeDo from "../components/HowWeDo";
 import Process from "../components/Process";
 import IntroCard from "../components/Intro/IntroCard";
 import ExpectedReturns from "../components/ExpectedReturn";
+import ProcessForMobile from "../components/ProcessForMobile";
 
 export default function Home() {
   return (
@@ -14,6 +15,7 @@ export default function Home() {
       <HowWeDo />
       <Count />
       <Process />
+      <ProcessForMobile />
       {/* <DetailedProcess /> */}
       <ExpectedReturns />
     </div>

@@ -39,7 +39,7 @@ export default function Process() {
   });
 
   return (
-    <div className=" w-full h-auto bg-black max-md:p-4 max-aboveIpad:p-10  pt- border- z-10 relative py-30 ">
+    <div className=" max-lg:hidden w-full h-auto bg-black max-md:p-4 max-aboveIpad:p-10  pt- border- z-10 relative py-30 ">
       <div className="aboveIpad:max-w-312 mx-auto aboveIpad:p-10 relative grid grid-cols-24  gap-10">
         {/* Screen shots  */}
         <div className=" col-span-10 rounded-2xl w-[90%] h-130 bg-gradient-to-r from-[#3A41C8] via-[#8E2DE2] to-[#42F5B0] sticky top-36 left-0 p-5">
