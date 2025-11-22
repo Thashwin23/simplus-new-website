@@ -151,7 +151,7 @@ export default function InvestorPledge() {
       </div>
       {/* --- Button and Progress Bar --- */}
       <motion.div
-        className="mt-12 w-100 max-w-sm sm:max-w-md" // Constrain the button width
+        className="mt-12 max-md:w-80 w-100 max-w-sm sm:max-w-md" // Constrain the button width
         variants={buttonVariants}
         initial="hidden"
         animate={isButtonVisible ? "visible" : "hidden"}
@@ -169,7 +169,7 @@ export default function InvestorPledge() {
             style={{ backgroundColor: themeGreen }}
             className="absolute top-0 left-0 h-full bg-opacity-70 overflow-hidden"
           >
-            <div className=" w-100! flex justify-center items-center h-full text-black!">
+            <div className="  max-md:w-80! w-100! flex justify-center items-center h-full text-black!">
               <span className="relative z-11">
                 {hasAgreed ? "Continuing..." : "I agree, Continue"}
               </span>
