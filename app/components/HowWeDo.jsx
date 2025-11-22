@@ -1,121 +1,322 @@
 import React from "react";
 
-// Data for our cards
-// "Problem vs Solution" is now the first item (id: 0).
+// --- 1. Data Structure holding the EXACT, raw client content (as provided) ---
 const cardData = [
   {
     id: 0,
-    title: "Problem vs Solution",
-    content:
-      "Problem: Today, the world’s personal financial services industry suffers from a frightening complexity, dangerous lack of ethics, high-pressure selling and grave disregard for investor interest.\n\nSolution: Common investors require ethical quality investment advice that is simple, effective, easily understood and easily remembered.",
+    title: "The problem – and our solution",
+    // Raw content is now correctly structured using React JSX elements
+    rawContent: (
+      <div className="space-y-4 text-base flex max-lg:flex-col">
+        <div>
+          <h4 className="text-lg font-bold text-[#324CEA]">The problem</h4>
+          <p>
+            In much of the world, the personal financial services industry is
+            plagued by:
+          </p>
+          <ul className="list-disc ml-8 space-y-1">
+            <li>Frightening complexity</li>
+            <li>Conflicts of interest and questionable ethics</li>
+            <li>High-pressure selling</li>
+            <li>
+              A poor understanding of, and at times disregard for, investors’
+              real interests
+            </li>
+          </ul>
+          <p>
+            On top of this, human financial behaviour presents its own
+            challenges. People often struggle to protect their own savings from:
+          </p>
+
+          <ul className="list-disc ml-8 space-y-1">
+            <li> Unlimited wants</li>
+            <li>Excessive greed and fear</li>
+            <li>Lack of common sense and patience</li>
+            <li>Poor decision-making under stress</li>
+            <li>Insufficient self-discipline</li>
+          </ul>
+          <p className="font-semibold text-[#111B22] pt-2">
+            The real challenge is to safeguard people’s life savings not only
+            from markets and mis-selling, but also from their own behavioural
+            biases.
+          </p>
+        </div>
+        <div>
+          <h4 className="text-lg font-bold text-[#324CEA] pt-4">
+            Our solution
+          </h4>
+          <p>
+            We believe that ordinary investors need an ethical, high-quality
+            investment philosophy that is:
+          </p>
+          <ul className="list-disc ml-8 space-y-1">
+            <li>Simple</li>
+            <li>Effective</li>
+            <li>Easy to understand</li>
+            <li>Easy to remember</li>
+            <li>Practical to implement</li>
+            <li className="list-none pt-2 font-semibold">
+              That is what we seek to provide.
+            </li>
+          </ul>
+        </div>
+      </div>
+    ),
   },
   {
     id: 1,
-    title: "Invest Early",
-    content:
-      "The sooner you start, the more time your money has to grow. Compound interest is a powerful force that works best over long periods.",
+    title: "Suitability – who we are right for",
+    // NOTE: Bolded parts must be manually replaced with <strong> tags or split into string parts
+    rawContent: (
+      <div className="space-y-4 text-sm md:text-base">
+        <p className="font-semibold">Our approach is suitable if:</p>
+
+        <ul className="list-disc ml-8 space-y-1">
+          <li>
+            You place a higher priority on **prudence and capital protection**
+            than on chasing the highest possible returns, and
+          </li>
+          <li>
+            You are comfortable with reasonable, long-term, market-linked
+            returns rather than promises of fast or guaranteed gains.
+          </li>
+        </ul>
+
+        <p className="mt-4">
+          You may choose to invest only that portion of your life savings with
+          us for which you wish to keep risk moderate and focus on long-term
+          financial security. All investments we distribute are subject to
+          market risk, and capital loss is possible.
+        </p>
+      </div>
+    ),
   },
   {
     id: 2,
-    title: "Invest Regularly",
-    content:
-      "Consistency is key. By investing a set amount regularly (like dollar-cost averaging), you can build wealth steadily over time.",
+    title: "Risk – how we think about it",
+    rawContent: (
+      <div className="space-y-4 text-sm md:text-base">
+        <p className="font-semibold">We take risk very seriously.</p>
+        <p>
+          We draw inspiration from the well-known advice often attributed to
+          Warren E. Buffett:
+        </p>
+
+        <ol className="list-decimal ml-8 font-semibold text-[#324CEA] space-y-1">
+          <li>
+            {" "}
+            <span className="text-[#111B22]">Never lose your capital.</span>
+          </li>
+          <li>
+            <span className="text-[#111B22]">
+              Never forget rule number one.
+            </span>
+          </li>
+        </ol>
+
+        <p className="mt-4">
+          In practice, this does not mean that losses are impossible. All
+          market-linked investments can experience periods of loss. What it does
+          mean is that we are strongly focused on avoiding unnecessary or
+          uncompensated risk.
+        </p>
+        <p>
+          Risk that cannot be reasonably understood, quantified or managed
+          should be avoided, because it depends mainly on chance – which is
+          under nobody’s control.
+        </p>
+      </div>
+    ),
   },
   {
     id: 3,
-    title: "Invest for Long-Term",
-    content:
-      "Don't get swayed by short-term market noise. True wealth is built by holding quality investments for many years, allowing them to mature.",
-  },
-  {
-    id: 4,
-    title: "Keep it Simple",
-    content:
-      "Complexity is often the enemy of good returns. A simple, diversified portfolio of low-cost index funds is all most people need.",
-  },
-  {
-    id: 5,
-    title: "Do Less",
-    content:
-      "The more you trade, the more you tend to underperform. Resist the urge to constantly tinker. Often, the best action is no action.",
-  },
-  {
-    id: 6,
-    title: "Manage your Stupidity",
-    content:
-      "We are all prone to emotional decisions. Create a solid plan and stick to it to protect yourself from your own worst instincts in panic or greed.",
+    title: "Return – what we aim for",
+    rawContent: (
+      <div className="space-y-4 text-sm md:text-base">
+        <p className="font-semibold">Our objective is to:</p>
+
+        <ul className="list-disc ml-8 space-y-1">
+          <li>Minimise avoidable risk</li>
+          <li>Reduce unnecessary volatility</li>
+          <li>
+            Keep costs as low as reasonably possible and thereby help you pursue
+            sensible, long-term returns aligned with your investment horizon and
+            goals.
+          </li>
+        </ul>
+
+        <p className="mt-4">
+          We do not promise the “highest” return. We aim instead for
+          **appropriate returns**, achieved through discipline and patience, not
+          prediction and speculation.
+        </p>
+      </div>
+    ),
   },
 ];
 
 /**
- * Reusable Card Component for the Bento Grid
- * @param {object} card - The card data object
- * @param {string} className - Additional classes for grid layout (e.g., col-span, row-span)
+ * Reusable Card Component
  */
 function Card({ card, className = "" }) {
-  const { title, content } = card;
+  const { title, rawContent } = card;
+
+  // Function to safely replace simple markdown bolding with <strong> tags
+  // This is used for Card 1 and 3 where content is a mix of JSX and string-based list items/paragraphs
+  const renderContent = (content) => {
+    // If the content is an array of React elements (JSX), we need to iterate and fix strings within
+    if (Array.isArray(content)) {
+      return content.map((item, index) => {
+        // Check if it's a string element
+        if (typeof item === "string") {
+          return <span key={index}>{renderString(item)}</span>;
+        }
+        // Check if it's a list item (li) or paragraph (p)
+        if (item && item.props && item.type) {
+          // Recursively map children if necessary, but for this simple case, we target the text nodes within.
+
+          // For list items (li), we target children if they are strings
+          if (item.type === "li" || item.type === "p") {
+            // Get the text content, process bolding, and wrap it
+            const textContent = item.props.children;
+            if (typeof textContent === "string") {
+              return React.cloneElement(item, {
+                key: index,
+                children: renderString(textContent),
+              });
+            }
+          }
+        }
+        // Default: return the item unchanged
+        return item;
+      });
+    }
+
+    // This handles the root of the rawContent if it's a <div> wrapper containing strings/lists
+    if (React.isValidElement(content)) {
+      // We'll iterate through the children of the main wrapper (the <div> in rawContent)
+      const children = content.props.children;
+      const newChildren = React.Children.map(children, (child, index) => {
+        if (React.isValidElement(child)) {
+          // If it's a <p> or <ul> element, process its children
+          if (child.type === "p") {
+            const originalText = child.props.children;
+            if (typeof originalText === "string") {
+              return React.cloneElement(child, {
+                key: index,
+                children: renderString(originalText),
+              });
+            }
+          } else if (child.type === "ul") {
+            // Process each <li> inside the <ul>
+            const listItems = React.Children.map(
+              child.props.children,
+              (li, liIndex) => {
+                if (li && li.type === "li") {
+                  const originalText = li.props.children;
+                  if (typeof originalText === "string") {
+                    return React.cloneElement(li, {
+                      key: liIndex,
+                      children: renderString(originalText),
+                    });
+                  }
+                }
+                return li;
+              }
+            );
+            return React.cloneElement(child, {
+              key: index,
+              children: listItems,
+            });
+          }
+        }
+        return child;
+      });
+
+      return React.cloneElement(content, { children: newChildren });
+    }
+
+    return content;
+  };
+
+  // Core function to replace **text** in a string with <strong>text</strong>
+  const renderString = (text) => {
+    if (!text) return null;
+    const parts = text.split(/(\*\*.*?\*\*)/g).map((part, index) => {
+      if (part.startsWith("**") && part.endsWith("**")) {
+        return <strong key={index}>{part.slice(2, -2)}</strong>;
+      }
+      return part;
+    });
+    return parts;
+  };
 
   return (
-    // The card now fills the height of its grid cell
-    // and applies hover animations locally.
     <div
       className={`
-        bg-[#C5C6C6] p-6 text-black rounded-xl 
-        cursor-pointer
-        transition-all duration-300 ease-in-out
-        hover:scale-[1.02] hover:shadow-xl
-        flex flex-col gap-3 h-full
+        bg-white text-[#111B22] rounded-xl 
+        shadow-xl
+        cursor-default
+        transition-transform duration-300 ease-in-out
+        hover:scale-[1.01] hover:shadow-2xl
+        flex flex-col h-full overflow-hidden
         ${className} 
       `}
     >
-      {/* Title (always visible) */}
-      <h3 className="text-xl font-semibold">{title}</h3>
+      {/* --- ENHANCED TITLE SECTION --- */}
+      <div className="bg-[#324CEA] p-4 md:p-5">
+        <h3 className="text-lg md:text-xl font-extrabold text-white">
+          {title}
+        </h3>
+      </div>
+      {/* ------------------------------- */}
 
-      {/* Content (always visible) */}
-      {/* I've added 'whitespace-pre-line' to respect the \n\n in the new card content */}
-      <p className="text-base whitespace-pre-line">{content}</p>
+      {/* Content Section */}
+      <div className="p-4 md:p-6 flex-grow">
+        <div className="text-sm md:text-base leading-relaxed">
+          {/* Apply content rendering only to cards that contain markdown bolding */}
+          {card.id === 1 || card.id === 3
+            ? renderContent(rawContent)
+            : rawContent}
+        </div>
+      </div>
     </div>
   );
 }
 
 export default function HowWeDo() {
   return (
-    <div className="w-full min-h-screen bg-[#F6F7F8] max-md:p-4 max-aboveIpad:p-10 pt-10 overflow-hidden relative z-10">
-      {/* This container has the max-width. */}
-      <div className="aboveIpad:max-w-312 mx-auto aboveIpad:p-10 relative">
-        <div className="p-4 py-2 border-l-2 border-[#324CEA] text-lg text-[#111B22] mt-10">
+    <div className="w-full min-h-screen bg-[#F6F7F8] p-4 md:p-10 pt-10 overflow-hidden relative z-10">
+      <div className="max-w-7xl mx-auto relative">
+        {/* Title Section */}
+        <div className="p-4 py-2 border-l-4 border-[#324CEA] text-2xl font-extrabold text-[#111B22] mt-10 mb-10">
           How we do it?
         </div>
 
-        {/* This is now a 12-column CSS Grid container.
+        {/* --- RESPONSIVE GRID LAYOUT ---
+            Mobile (<1024px): Stacked 1 column for all.
+            Desktop (>=1024px): 
+              Row 1: Card 0 (Full 12 columns)
+              Row 2: Card 1 (4 columns) | Card 2 (4 columns) | Card 3 (4 columns)
         */}
-        <div className="w-full mt-20 grid max-lg:grid-cols-1 grid-cols-12 grid-auto-rows-min gap-4">
-          {/* New 7-card layout (layout definitions unchanged, data source is)
-            C0 (8) C1 (4)
-            C2 (5) C3 (7)
-            C4 (4) C5 (4) C6 (4)
-          */}
+        <div className="w-full mt-10 grid grid-cols-1 md:grid-cols-12 grid-auto-rows-min gap-6">
+          {/* Card 0: "The problem – and our solution" - Prominent Feature Card */}
+          <Card
+            card={cardData[0]}
+            // On mobile (md: or smaller), it's 1 column. On desktop (lg), it spans 12 columns.
+            className="md:col-span-12 bg-gray-50 border-l-8 border-[#324CEA]"
+          />
 
-          {/* Card 0: "Problem vs Solution" */}
-          <Card card={cardData[0]} className=" max-lg:col-span-1 col-span-8" />
+          {/* Cards 1, 2, 3: Suitability, Risk, Return - Equal-width Row */}
+          <Card
+            card={cardData[1]}
+            // On mobile, col-span-1. On desktop (md/lg), col-span-4.
+            className="md:col-span-4"
+          />
 
-          {/* Card 1: "Invest Early" */}
-          <Card card={cardData[1]} className=" max-lg:col-span-1 col-span-4" />
+          <Card card={cardData[2]} className="md:col-span-4" />
 
-          {/* Card 2: "Invest Regularly" */}
-          <Card card={cardData[2]} className=" max-lg:col-span-1 col-span-5" />
-
-          {/* Card 3: "Invest for Long-Term" */}
-          <Card card={cardData[3]} className=" max-lg:col-span-1 col-span-7" />
-
-          {/* Card 4: "Keep it Simple" */}
-          <Card card={cardData[4]} className=" max-lg:col-span-1 col-span-4" />
-
-          {/* Card 5: "Do Less" */}
-          <Card card={cardData[5]} className=" max-lg:col-span-1 col-span-4" />
-
-          {/* Card 6: "Manage your Stupidity" */}
-          <Card card={cardData[6]} className=" max-lg:col-span-1 col-span-4" />
+          <Card card={cardData[3]} className="md:col-span-4" />
         </div>
       </div>
     </div>
