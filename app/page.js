@@ -51,7 +51,7 @@ export default function InvestorPledge() {
     if (hasAgreed) return;
     setHasAgreed(true);
     controls.stop();
-    // router.push("/home");
+    router.push("/home");
   };
 
   // Effect to handle the sequencing and navigation
