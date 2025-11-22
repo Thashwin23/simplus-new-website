@@ -74,9 +74,9 @@ const Footer = () => {
                         alt=""
                         className=" w-60 h-30 object-contain border-"
                       />
-                      <div className=" text-[0.6rem] text-white">
+                      {/* <div className=" text-[0.6rem] text-white">
                         (Formerly Simplus Financial Consultancy Private Limited)
-                      </div>
+                      </div> */}
                       <div className=" text-[#83898D] text-lg mt-6">
                         An educated investor is a successful investor.{" "}
                       </div>

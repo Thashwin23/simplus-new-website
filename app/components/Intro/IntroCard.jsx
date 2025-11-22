@@ -69,7 +69,7 @@ export default function IntroCard() {
   };
 
   return (
-    <div className=" w-full h-screen bg-[#111B22] max-md:p-4 max-aboveIpad:p-10  pt-40 overflow-hidden relative border- z-10 ">
+    <div className=" w-full h-screen md:max-lg:h-[60vh] lg:max-aboveIpad:h-auto max-aboveIpad:pb-30 bg-[#111B22] max-md:p-4 max-aboveIpad:p-8 !pt-40 overflow-hidden relative border- z-10 ">
       <div className="aboveIpad:max-w-312 mx-auto aboveIpad:p-10 relative">
         <div className=" p-4 py-2 border-l-2 border-[#324CEA] text-lg">
           We are clear what not to do
@@ -78,11 +78,11 @@ export default function IntroCard() {
         {/* Carousel Content */}
         <div className=" w-full flex justify-between mt-20 relative border-">
           {/* Text Content */}
-          <div className=" w-[50%] ">
+          <div className=" max-md:w-full max-lg:w-[80%] w-[50%] z-10 ">
             <AnimatePresence mode="wait">
-              <div className="min-h-38 border-">
+              <div className="min-h-38 border- max-md:min-h-70 w-full border-">
                 {/* Title */}
-                <div className=" flex gap-3 text-white text-4xl font-semibold">
+                <div className=" max-md:flex-col flex border-  max-md:gap-2  gap-3 text-white text-4xl font-semibold ">
                   We are not a
                   <motion.div
                     key={activeData} // important for re-animation
@@ -97,7 +97,7 @@ export default function IntroCard() {
                 </div>
 
                 {/* Description */}
-                {Data[activeData].description}
+                <div className=" max-lg:text-shadow-sm shadow-black ">{Data[activeData].description}</div>
               </div>
             </AnimatePresence>
 
@@ -114,7 +114,7 @@ export default function IntroCard() {
           </div>
         </div>
         {/* Image */}
-        <div className=" w-[50%] shrink-0 flex justify-center items-center overflow-hidden absolute top-10 right-0 h-100 border-">
+        <div className=" max-md:opacity-[0.6] max-md:scale-[1.6] max-md:right-10  max-md:z-0  w-[50%] shrink-0 flex justify-center items-center overflow-hidden absolute top-10 right-0 h-100 border-">
           <AnimatePresence mode="wait">
             <motion.img
               key={Data[activeData].imglink}
@@ -128,7 +128,9 @@ export default function IntroCard() {
           </AnimatePresence>
         </div>
       </div>
-      <div className=" w-full absolute bottom-0 h-fit">
+
+      {/* Dots  */}
+      <div className=" w-full absolute max-md:bottom-20 max-aboveIpad:bottom-10  left-0 bottom-0 h-fit">
         <div className="aboveIpad:max-w-312 mx-auto aboveIpad:p-10 flex justify-center items-center gap-2 ">
           {/* Dot 1  */}
           <div
