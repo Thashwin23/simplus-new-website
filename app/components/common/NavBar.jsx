@@ -86,7 +86,7 @@ export default function NavBar() {
                 className="relative group cursor-pointer"
               >
                 <span
-                  className={`text-sm font-semibold tracking-wide transition-colors duration-300 ${
+                  className={`text-md font-semibold tracking-wide transition-colors duration-300 ${
                     isActive
                       ? "text-[#324CEA]" // Active Color (Purple) - Global
                       : isScrolled

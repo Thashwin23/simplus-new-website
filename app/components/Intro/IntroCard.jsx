@@ -67,7 +67,7 @@ export default function IntroCard() {
       <div className="max-w-[1400px] w-full mx-auto px-6 md:px-12 relative z-10 h-full flex flex-col justify-center">
         
         {/* Top Tagline */}
-        <div className="flex items-center gap-4 mb-12 md:mb-20">
+        <div className="flex items-center gap-4 mb-4 md:mb-4 mt-2">
             <div className="h-12 w-1 bg-[#324CEA]"></div>
             <span className="text-[#324CEA] font-medium tracking-widest uppercase text-sm md:text-base">
             We are clear what not to do
