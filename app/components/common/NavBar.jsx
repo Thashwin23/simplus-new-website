@@ -161,7 +161,7 @@ export default function NavBar() {
           ))}
           <a
             href="#login"
-            className="bg-[#324CEA] text-white px-10 py-4 rounded-full text-lg font-bold shadow-lg mt-4"
+            className="bg-[#324CEA] text-white px-10 py-4 rounded-xl text-lg font-bold shadow-lg mt-4"
             onClick={() => setIsOpen(false)}
           >
             Member Login
