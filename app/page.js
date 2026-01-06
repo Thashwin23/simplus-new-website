@@ -2,13 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 
 // --- Configuration ---
 const FULL_TEXT = `We completely understand how hard you work to earn & save money by sacrificing a lot of things in your life. But how serious are you when it comes investing your hard earned life savings towards your family’s future financial needs? We respect your hard earned life savings and handle it with utmost care & responsibility.`;
 
-// Time to wait after typing finishes before redirecting (in milliseconds)
-const READ_DELAY_MS = 2500; 
+const LOGO_DURATION_MS = 2000; // How long the logo stays visible
+const READ_DELAY_MS = 2500;    // How long to wait after typing finishes before redirect
 
 // --- Animation Variants ---
 const containerVariants = {
@@ -16,94 +16,130 @@ const containerVariants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.06, // Slightly faster since font is smaller
-      delayChildren: 0.3,
+      staggerChildren: 0.05, // Adjust speed of typing here
+      delayChildren: 0.2,
     },
   },
+  exit: {
+    opacity: 0,
+    transition: { duration: 0.5 }
+  }
 };
 
 const wordVariants = {
-  hidden: { opacity: 0, y: 5 },
+  hidden: { opacity: 0, y: 10, filter: "blur(5px)" },
   visible: {
     opacity: 1,
     y: 0,
+    filter: "blur(0px)",
     transition: {
-      duration: 0.3,
+      duration: 0.4,
       ease: "easeOut",
     },
   },
 };
 
-export default function InvestorPledge() {
+export default function IntroSplash() {
   const router = useRouter();
-  const [isTypingComplete, setIsTypingComplete] = useState(false);
+  const [stage, setStage] = useState("logo"); // 'logo' | 'text' | 'complete'
 
-  // Split text into an array of words
+  // Split text into words
   const words = FULL_TEXT.split(" ");
 
-  // Handle Redirection after typing is done
+  // 1. Handle Logo Timer
   useEffect(() => {
-    if (isTypingComplete) {
-      const timer = setTimeout(() => {
-        router.push("/home");
-      }, READ_DELAY_MS);
+    const timer = setTimeout(() => {
+      setStage("text");
+    }, LOGO_DURATION_MS);
+    return () => clearTimeout(timer);
+  }, []);
 
-      return () => clearTimeout(timer);
-    }
-  }, [isTypingComplete, router]);
+  // 2. Handle Redirection (triggered by onAnimationComplete below)
+  const handleTypingComplete = () => {
+    setTimeout(() => {
+      router.push("/home");
+    }, READ_DELAY_MS);
+  };
 
   return (
-    <div className="min-h-screen bg-[#111B22] flex items-center justify-center p-6 md:p-12 overflow-hidden">
-      {/* Container limited to max-w-6xl for better compactness */}
-      <div className="max-w-6xl w-full grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+    <div className="min-h-screen bg-[#111B22] flex items-center justify-center p-6 overflow-hidden">
+      <div className="max-w-4xl w-full flex flex-col items-center justify-center">
         
-        {/* --- Left Side: Logo Placeholder (Smaller now) --- */}
-        <div className="flex items-center lg:justify-end">
-          <div className="w-full max-w-[350px] aspect-square bg-[#1c2a35] rounded-3xl border border-[#324CEA]/20 flex items-center justify-center relative overflow-hidden shadow-2xl">
-            <span className="text-gray-500 font-medium tracking-widest uppercase text-xs text-center px-4">
-              Animated Logo Area
-            </span>
-            {/* Optional: Subtle pulse animation */}
-            <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-[#324CEA]/5 to-transparent opacity-50" />
-          </div>
-        </div>
-
-        {/* --- Right Side: Typewriter Text (Smaller font & Justified) --- */}
-        <div className="flex flex-col justify-center max-w-xl">
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-            onAnimationComplete={() => setIsTypingComplete(true)}
-            // Added text-justify here
-            className="text-lg md:text-xl lg:text-2xl leading-relaxed text-white tracking-wide text-justify font-light"
-          >
-            {words.map((word, index) => (
-              <motion.span
-                key={index}
-                variants={wordVariants}
-                className="inline-block mr-[0.25em]"
-              >
-                {/* Highlight specific keywords */}
-                {word.includes("family") || word.includes("future") ? (
-                  <span className="text-[#324CEA] font-normal">{word}</span>
-                ) : (
-                  word
-                )}
-              </motion.span>
-            ))}
-            
-            {/* Blinking Cursor */}
-            {!isTypingComplete && (
-              <motion.span
+        <AnimatePresence mode="wait">
+          
+          {/* --- STAGE 1: ANIMATED LOGO --- */}
+          {stage === "logo" && (
+            <motion.div
+              key="logo-stage"
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 1.1, filter: "blur(10px)" }}
+              transition={{ duration: 0.8 }}
+              className="flex flex-col items-center"
+            >
+              {/* Replace with your actual Logo/SVG */}
+              <div className="w-32 h-32 md:w-40 md:h-40 bg-gradient-to-tr from-[#324CEA] to-[#1c2a35] rounded-full border border-[#324CEA]/30 flex items-center justify-center shadow-[0_0_50px_rgba(50,76,234,0.3)] relative">
+                 {/* Inner Pulse Circle */}
+                 <motion.div 
+                   animate={{ scale: [1, 1.2, 1], opacity: [0.5, 0, 0.5] }}
+                   transition={{ duration: 2, repeat: Infinity }}
+                   className="absolute inset-0 rounded-full border border-[#324CEA]"
+                 />
+                 {/* Mock Icon */}
+                 <span className="text-4xl">🚀</span>
+              </div>
+              
+              <motion.p 
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                transition={{ repeat: Infinity, duration: 0.5, repeatType: "reverse" }}
-                className="inline-block w-[2px] h-[1em] bg-[#324CEA] align-middle ml-1"
-              />
-            )}
-          </motion.div>
-        </div>
+                transition={{ delay: 0.5 }}
+                className="mt-6 text-[#324CEA] tracking-[0.3em] uppercase text-sm font-medium"
+              >
+                Loading Experience
+              </motion.p>
+            </motion.div>
+          )}
+
+          {/* --- STAGE 2: TYPING TEXT --- */}
+          {stage === "text" && (
+            <motion.div
+              key="text-stage"
+              variants={containerVariants}
+              initial="hidden"
+              animate="visible"
+              exit="exit"
+              onAnimationComplete={handleTypingComplete}
+              className="text-center"
+            >
+              <h1 className="text-lg md:text-2xl lg:text-3xl leading-relaxed md:leading-[1.6] text-gray-300 font-light max-w-3xl mx-auto">
+                {words.map((word, index) => {
+                  // Check for keywords to highlight
+                  const isHighlight = ["family", "future", "money", "savings", "life", "care"].some(k => 
+                    word.toLowerCase().includes(k)
+                  );
+
+                  return (
+                    <motion.span
+                      key={index}
+                      variants={wordVariants}
+                      className={`inline-block mr-[0.25em] ${isHighlight ? "text-[#324CEA] font-normal" : ""}`}
+                    >
+                      {word}
+                    </motion.span>
+                  );
+                })}
+                
+                {/* Blinking Cursor at the end */}
+                <motion.span
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ repeat: Infinity, duration: 0.7, repeatType: "reverse" }}
+                  className="inline-block w-[3px] h-[1em] bg-[#324CEA] align-middle ml-1 rounded-full"
+                />
+              </h1>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
       </div>
     </div>

@@ -21,7 +21,7 @@ export default function NavBar() {
   // --- Logic: Handle Scroll & Page Changes ---
   useEffect(() => {
     // 1. If we are on the Home Page ("/"), handle transparency based on scroll
-    if (pathname === "/" || pathname==="/home") {
+    if (pathname==="/home") {
       const handleScroll = () => {
         if (window.scrollY > 50) {
           setIsScrolled(true);
