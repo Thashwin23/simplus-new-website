@@ -1,62 +1,93 @@
 "use client";
 
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Target, Lightbulb } from "lucide-react"; // Make sure to install lucide-react
 
-export default function UnifiedManifesto() {
+export default function MissionVisionExpandable() {
+  // 0 = neutral (equal split), 1 = mission active, 2 = vision active
+  const [activeSection, setActiveSection] = useState(0);
+
   return (
-    <section className="w-full bg-gray-50 py-24 px-4 flex items-center justify-center">
-      <div className="max-w-4xl mx-auto w-full">
+    <section className="w-full bg-gray-50 py-24 px-4">
+      <div className="max-w-5xl mx-auto">
         
-        <motion.div 
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="relative bg-white rounded-[2.5rem] shadow-2xl overflow-hidden p-8 md:p-16 text-center border border-gray-100"
+        {/* SINGLE CARD CONTAINER */}
+        <div 
+          className="flex flex-col md:flex-row h-[600px] w-full bg-white rounded-[2.5rem] overflow-hidden shadow-2xl border border-gray-100"
+          onMouseLeave={() => setActiveSection(0)}
         >
           
-          {/* Subtle Background Gradients */}
-          <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-[#324CEA] to-[#00CE67]" />
-          <div className="absolute -top-24 -left-24 w-64 h-64 bg-blue-50 rounded-full blur-3xl opacity-60 pointer-events-none" />
-          <div className="absolute -bottom-24 -right-24 w-64 h-64 bg-green-50 rounded-full blur-3xl opacity-60 pointer-events-none" />
-
-          {/* Content */}
-          <div className="relative z-10">
-            <span className="inline-block py-1 px-3 rounded-full bg-gray-100 text-gray-500 text-xs font-bold tracking-widest uppercase mb-8">
-              Our Core Purpose
-            </span>
-
-            {/* THE UNIFIED PARAGRAPH */}
-            <h2 className="text-3xl md:text-5xl leading-[1.4] md:leading-[1.3] font-medium text-[#111B22]">
-              <span className="opacity-40 text-2xl md:text-4xl align-top">“</span>
-              We are dedicated to{' '}
-              {/* Mission Part (Blue highlight) */}
-              <span className="font-bold text-[#324CEA] relative inline-block">
-                simplifying complexity
-                <span className="absolute bottom-1 left-0 w-full h-[2px] bg-[#324CEA]/20 rounded-full"></span>
-              </span>{' '}
-              through intuitive design and resilient technology, establishing a standard of excellence that{' '}
-              {/* Vision Part (Green highlight) */}
-              <span className="font-bold text-[#00CE67] relative inline-block">
-                empowers future generations
-                <span className="absolute bottom-1 left-0 w-full h-[2px] bg-[#00CE67]/20 rounded-full"></span>
-              </span>{' '}
-              to build without boundaries.
-              <span className="opacity-40 text-2xl md:text-4xl align-top">”</span>
-            </h2>
-
-            {/* Footer / Sign-off */}
-            <div className="mt-12 flex items-center justify-center gap-4 opacity-60">
-               <div className="h-[1px] w-12 bg-gray-300"></div>
-               <p className="text-sm font-semibold text-gray-400 uppercase tracking-widest">
-                 Since 2024
-               </p>
-               <div className="h-[1px] w-12 bg-gray-300"></div>
+          {/* --- LEFT: MISSION --- */}
+          <motion.div 
+            className="relative h-full flex flex-col justify-center px-8 md:px-12 overflow-hidden cursor-pointer"
+            // Layout animation: Changes flex-grow value
+            animate={{ 
+              flex: activeSection === 1 ? 2 : activeSection === 2 ? 0.8 : 1,
+              backgroundColor: activeSection === 1 ? "#F0F4FF" : "#FFFFFF"
+            }}
+            transition={{ duration: 0.5, ease: "easeInOut" }}
+            onMouseEnter={() => setActiveSection(1)}
+          >
+            <div className="z-10 relative">
+              <div className="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center mb-6 text-[#324CEA]">
+                <Target size={24} />
+              </div>
+              <h3 className="text-3xl md:text-4xl font-bold text-[#111B22] mb-4">Mission</h3>
+              <p className="text-gray-600 text-lg leading-relaxed max-w-md">
+                It is a long established fact that a reader will be distracted by the readable content. 
+                We strive for clarity and impact in every interaction.
+              </p>
+              
+              {/* Extra content that appears only when hovered */}
+              <motion.div
+                 initial={{ opacity: 0, height: 0 }}
+                 animate={{ opacity: activeSection === 1 ? 1 : 0, height: activeSection === 1 ? "auto" : 0 }}
+                 className="mt-6 text-[#324CEA] font-medium"
+              >
+                 → Read our full manifesto
+              </motion.div>
             </div>
-          </div>
 
-        </motion.div>
+            {/* Background Graphic Element */}
+            <div className="absolute -bottom-10 -left-10 w-64 h-64 bg-blue-50 rounded-full blur-3xl opacity-50 pointer-events-none" />
+          </motion.div>
+
+          {/* --- RIGHT: VISION --- */}
+          <motion.div 
+            className="relative h-full flex flex-col justify-center px-8 md:px-12 overflow-hidden cursor-pointer border-t md:border-t-0 md:border-l border-gray-100"
+            animate={{ 
+              flex: activeSection === 2 ? 2 : activeSection === 1 ? 0.8 : 1,
+              backgroundColor: activeSection === 2 ? "#F0FFF4" : "#FFFFFF"
+            }}
+            transition={{ duration: 0.5, ease: "easeInOut" }}
+            onMouseEnter={() => setActiveSection(2)}
+          >
+            <div className="z-10 relative">
+              <div className="w-12 h-12 bg-green-100 rounded-2xl flex items-center justify-center mb-6 text-[#00CE67]">
+                <Lightbulb size={24} />
+              </div>
+              <h3 className="text-3xl md:text-4xl font-bold text-[#111B22] mb-4">Vision</h3>
+              <p className="text-gray-600 text-lg leading-relaxed max-w-md">
+                Building a legacy that transcends generations. 
+                We envision a future where technology serves humanity seamlessly.
+              </p>
+
+              {/* Extra content that appears only when hovered */}
+              <motion.div
+                 initial={{ opacity: 0, height: 0 }}
+                 animate={{ opacity: activeSection === 2 ? 1 : 0, height: activeSection === 2 ? "auto" : 0 }}
+                 className="mt-6 text-[#00CE67] font-medium"
+              >
+                 → View our roadmap
+              </motion.div>
+            </div>
+
+            {/* Background Graphic Element */}
+            <div className="absolute -top-10 -right-10 w-64 h-64 bg-green-50 rounded-full blur-3xl opacity-50 pointer-events-none" />
+          </motion.div>
+
+        </div>
       </div>
     </section>
   );
