@@ -1,186 +1,147 @@
 "use client";
 
-// 1. Import useState, useMotionValueEvent
 import React, { useRef, useState } from "react";
 import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 
+// --- Data Configuration ---
+const steps = [
+  {
+    id: 1,
+    number: "01",
+    tag: "$14M FUND RAISED",
+    title: "Recent Financial Transactions",
+    desc: "Lorem ipsum dolor sit amet consectetur Ornare elementum aenean Sed volutpat nunc nisi quis ipsum adipiscing Neque sagittis.",
+    footer: "Latest Financial Transactions Summary Report",
+    image: "https://cdn.prod.website-files.com/66d6a25ba3bc1b022680b482/673c8c15c1c5f4360d91f348_Group%201000001864%20(1)%20(2).webp"
+  },
+  {
+    id: 2,
+    number: "02",
+    tag: "INSTANT PAYMENTS",
+    title: "Instant processing of payments",
+    desc: "Lorem ipsum dolor sit amet consectetur Ornare elementum aenean Sed volutpat nunc nisi quis ipsum adipiscing Neque sagittis.",
+    footer: "Instant processing makes business smoother",
+    image: "https://cdn.prod.website-files.com/66d6a25ba3bc1b022680b482/675011fdb28eb4eb17e26990_Group%201000001864-p-800.webp"
+  },
+  {
+    id: 3,
+    number: "03",
+    tag: "PREDICTABLE PRICING",
+    title: "Predictable pricing for transactions",
+    desc: "Lorem ipsum dolor sit amet consectetur Ornare elementum aenean Sed volutpat nunc nisi quis ipsum adipiscing Neque sagittis.",
+    footer: "Predictable pricing makes budgeting easier",
+    image: "https://cdn.prod.website-files.com/66d6a25ba3bc1b022680b482/675011f90a98c4f3e63dac23_Group%201009002492.webp",
+    hasButton: true
+  },
+];
+
 export default function ProcessForMobile() {
-  // 2. Create the state variable
   const [activeStep, setActiveStep] = useState(1);
   const ref = useRef(null);
 
-  // This useScroll hook is correct. It tracks the scroll progress
-  // of the text container (the 'ref' element).
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ["start center", "end center"],
+    offset: ["start center", "end end"],
   });
 
-  const Images = [
-    "https://cdn.prod.website-files.com/66d6a25ba3bc1b022680b482/673c8c15c1c5f4360d91f348_Group%201000001864%20(1)%20(2).webp",
-    "https://cdn.prod.website-files.com/66d6a25ba3bc1b022680b482/675011fdb28eb4eb17e26990_Group%201000001864-p-800.webp",
-    "https://cdn.prod.website-files.com/66d6a25ba3bc1b022680b482/675011f90a98c4f3e63dac23_Group%201009002492.webp",
-  ];
-
-  // 3. Use the useMotionValueEvent hook
-  // This listens for changes to scrollYProgress
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    // 'latest' is the current progress from 0 to 1
-    if (latest < 0.33) {
-      // We are in the first 1/3 of the scroll
+    // Adjusted logic for 3 steps
+    if (latest < 0.3) {
       setActiveStep(1);
-    } else if (latest < 0.66) {
-      // We are in the second 1/3 of the scroll
+    } else if (latest < 0.7) {
       setActiveStep(2);
     } else {
-      // We are in the final 1/3 of the scroll
       setActiveStep(3);
     }
   });
 
   return (
-    <div className="lg:hidden w-full h-auto bg-black max-md:p-4 max-aboveIpad:p-10  pt- border- z-10 relative py-30! ">
-      <div className="aboveIpad:max-w-312 mx-auto aboveIpad:p-10 relative grid grid-cols-24  gap-20">
-        {/* Screen shots  */}
-        {/* <div className=" col-span-10 rounded-2xl w-[90%] h-130 bg-gradient-to-r from-[#3A41C8] via-[#8E2DE2] to-[#42F5B0] sticky top-36 left-0 p-5">
-          <img
-            src={Images[activeStep - 1]}
-            className=" w-full h-full objext-cover rounded-2xl"
-          />
-        </div> */}
+    <div className="lg:hidden w-full bg-[#111B22] relative py-20 px-6">
+      <div ref={ref} className="relative">
+        
+        {/* Continuous Vertical Line */}
+        <div className="absolute left-[18px] top-0 bottom-0 w-[1px] bg-white/10" />
 
-        {/* Steps Indicator  */}
-        <div className="border- col-span-4 flex justify-center items-center relative">
-          {/* line  */}
-          <div className=" w-[1.3px] h-full bg-gray-500 relative overflow-hidden">
-            <motion.div
-              className="w-full h-full bg-white"
-              style={{ scaleY: scrollYProgress, transformOrigin: "top" }}
-            />
-          </div>
-
-          {/* Steps Number 
-              4. This visual feedback logic stays the same
-          */}
-          <div className=" absolute w-full h-full ">
-            {/* Card 1  */}
-            <div className=" h-200 w-full">
-              <div
-                className={`p-3 bg-black w-full text-center pt-1 transition-colors ${
-                  activeStep === 1 ? "text-white" : "text-gray-600"
+        <div className="flex flex-col gap-24">
+          {steps.map((step) => (
+            <div key={step.id} className="relative pl-12">
+              
+              {/* Number Indicator (Timeline Bullet) */}
+              <div 
+                className={`absolute left-0 top-0 w-10 h-10 flex items-center justify-center rounded-full border bg-[#111B22] transition-colors duration-500 z-10 ${
+                  activeStep === step.id 
+                    ? "border-[#324CEA] text-[#324CEA]" 
+                    : "border-white/10 text-white/20"
                 }`}
               >
-                01
+                <span className="text-sm font-bold">{step.number}</span>
+              </div>
+
+              {/* Text Content */}
+              <div className={`transition-opacity duration-500 ${activeStep === step.id ? "opacity-100" : "opacity-40"}`}>
+                
+                {/* Green Tag */}
+                <div className="text-[#00CE67] font-black text-[10px] tracking-[0.3em] uppercase mb-4 pt-2">
+                  {step.tag}
+                </div>
+
+                {/* Title */}
+                <h3 className="text-3xl font-bold text-white mb-6 leading-tight">
+                  {step.title}
+                </h3>
+
+                {/* Description */}
+                <p className="text-white/40 text-base mb-8 leading-relaxed font-light">
+                  {step.desc}
+                </p>
+
+                {/* Image Component */}
+                <ImageRender url={step.image} isActive={activeStep === step.id} />
+
+                {/* Footer / Button */}
+                <div className="mt-8">
+                  {step.hasButton ? (
+                    <div>
+                      <p className="text-white text-sm capitalize mb-4 font-medium">{step.footer}</p>
+                      <button className="w-full py-4 bg-gradient-to-r from-[#3A41C8] via-[#8E2DE2] to-[#42F5B0] text-white rounded-xl text-xs font-bold uppercase tracking-widest shadow-lg">
+                        Go to App
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="inline-flex items-center gap-3 text-white/80 text-[10px] font-bold tracking-wider uppercase bg-white/5 px-4 py-3 rounded-full border border-white/5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#324CEA]" />
+                      {step.footer}
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
-
-            {/* Card -2  */}
-            <div className=" h-200 w-full">
-              <div
-                className={`p-3 bg-black w-full text-center pt-1 transition-colors ${
-                  activeStep === 2 ? "text-white" : "text-gray-600"
-                }`}
-              >
-                02
-              </div>
-            </div>
-
-            {/* Card 3  */}
-            <div className=" h-200 w-full">
-              <div
-                className={`p-3 bg-black w-full text-center pt-1 transition-colors ${
-                  activeStep === 3 ? "text-white" : "text-gray-600"
-                }`}
-              >
-                03
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Steps Details 
-            5. Attach the ref here (as before)
-        */}
-        <div ref={ref} className=" w-full border- col-span-18">
-          {/* 6. These are now regular divs. No motion props needed. */}
-
-          {/* Step 1 Card */}
-          <div className=" text-gray-300 h-200 border-">
-            <div className=" bg-clip-text bg-linear-to-br from-gray-600 via-white to-gray-600 text-lg ">
-              $14M FUND RAISED IN INITAIL STATE
-            </div>
-            <div className=" text-gray-300 mt-4 font-medium text-3xl">
-              Recent Financial Transactions
-            </div>
-            <div className=" text-lg mt-4 text-gray-200">
-              Lorem ipsum dolor sit amet consectetur Ornare elementum aenean Sed
-              volutpat nunc nisi quis ipsum adipiscing Neque sagittis
-            </div>
-            <div className=" text-lg text-white mt-4">
-              Latest Financial Transactions <br /> Summary Report
-            </div>
-
-            {/* Image  */}
-            <ImageRender url={Images[0]} key={Images[0]} />
-          </div>
-
-          {/* Step 2 Card */}
-          <div className=" text-gray-300  min-h-200! border-">
-            <div className=" bg-clip-text bg-linear-to-br from-gray-600 via-white to-gray-600 text-lg ">
-              Payments Processed Instantly
-            </div>
-            <div className=" text-gray-300 mt-4 font-medium text-3xl">
-              Instant processing of payments
-            </div>
-            <div className=" text-lg mt-4 text-gray-200">
-              Lorem ipsum dolor sit amet consectetur Ornare elementum aenean Sed
-              volutpat nunc nisi quis ipsum adipiscing Neque sagittis
-            </div>
-            <div className=" text-lg text-white mt-4">
-              Instant processing makes <br /> business smoother and faster
-            </div>
-
-            {/* Image  */}
-            <ImageRender url={Images[1]} key={Images[1]} />
-          </div>
-
-          {/* Step 3 Card */}
-          <div className=" text-gray-300 h-200">
-            <div className=" bg-clip-text bg-linear-to-br from-gray-600 via-white to-gray-600 text-lg ">
-              The pricing makes budgeting easy
-            </div>
-            <div className=" text-gray-300 mt-4 font-medium text-3xl">
-              Predictable pricing for transactions
-            </div>
-            <div className=" text-lg mt-4 text-gray-200">
-              Lorem ipsum dolor sit amet consectetur Ornare elementum aenean Sed
-              volutpat nunc nisi quis ipsum adipiscing Neque sagittis
-            </div>
-            <div className=" text-lg text-white mt-4 capitalize">
-              predictable pricing <br /> makes budgeting easier
-            </div>
-
-            {/* Image  */}
-            <ImageRender url={Images[2]} key={Images[2]} />
-
-            {/* Button  */}
-            <div className="bg-gradient-to-br from-[#3A41C8] via-[#8E2DE2] to-[#42F5B0] text-white rounded-xl cursor-pointer mt-10 w-fit p-3 px-4">
-              Go to App
-            </div>
-          </div>
+          ))}
         </div>
       </div>
     </div>
   );
 }
 
-const ImageRender = ({ url }) => {
+// --- Styled Image Component for Mobile ---
+const ImageRender = ({ url, isActive }) => {
   return (
-    <div className=" col-span-10 rounded-2xl w-60 h-80 md:w-80 md:h-110 bg-gradient-to-r from-[#3A41C8] via-[#8E2DE2] to-[#42F5B0] p-5 mt-5">
-      <img
-        src={url}
-        className=" w-full h-full object-cover rounded-2xl border-"
-      />
+    <div className="relative group w-full aspect-[4/5] sm:aspect-video rounded-2xl p-[1px] bg-gradient-to-br from-[#3A41C8] via-[#8E2DE2] to-[#42F5B0] overflow-hidden">
+      {/* Background Glow */}
+      <div className="absolute inset-0 bg-gradient-to-br from-[#3A41C8] via-[#8E2DE2] to-[#42F5B0] opacity-20 blur-xl"></div>
+      
+      {/* Image Container */}
+      <div className="relative w-full h-full bg-[#111B22] rounded-2xl overflow-hidden">
+        <img
+          src={url}
+          alt="Feature Preview"
+          className={`w-full h-full object-cover transition-transform duration-700 ease-out ${
+            isActive ? "scale-100 grayscale-0" : "scale-110 grayscale"
+          }`}
+        />
+        {/* Overlay to darken slightly for text contrast if needed */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#111B22]/40 to-transparent"></div>
+      </div>
     </div>
   );
 };

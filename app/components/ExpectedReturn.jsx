@@ -1,79 +1,142 @@
-"use client"; // Required for Framer Motion
+"use client";
 
 import React from "react";
-import { motion } from "framer-motion"; // Import motion for animation
+import { motion } from "framer-motion";
 
 export default function ExpectedReturns() {
   return (
-    <div className=" w-full min-h-screen bg-[#F6F7F8] pt- overflow-hidden relative border- z-10 py-10 md:py-2 md:pb-20 max-md:pb-30">
-      <div className="aboveIpad:max-w-312 mx-auto md:p-10 relative">
-        <div className="p-4 py-2 border-l-2 border-[#324CEA] text-lg text-[#111B22] mt-10 mx-4 md:mx-0">
-          Expected Returns
+    <div className="w-full min-h-screen bg-[#F6F7F8] py-20 overflow-hidden relative z-10">
+      
+      {/* Background Glows (Subtle Gloss Effect) */}
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#324CEA]/5 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[#00CE67]/5 rounded-full blur-[120px] pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto px-6 md:px-12 relative">
+        
+        {/* Section Tag */}
+        <div className="pl-6 border-l-4 border-[#324CEA] mb-8">
+          <h3 className="text-xl font-bold text-[#111B22]">Expected Returns</h3>
         </div>
 
-        <div className=" mt-10 text-gray-700 text-base md:text-lg max-w-2xl mx-4 md:mx-0">
-          How much returns are we assuring to the customers/clients. In
-          graphical representation
-        </div>
+        <p className="text-gray-500 text-lg max-w-2xl mb-20 font-medium">
+          How much returns are we assuring to our clients? A visual representation of our historical performance.
+        </p>
 
-        {/* New Section */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 mt-20 p-4 md:p-0 items-center">
+        {/* --- MAIN CONTENT GRID --- */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          
           {/* Left Column: Text Content */}
-          <div className="flex flex-col">
-            <h2 className="text-4xl md:text-5xl font-bold text-[#111B22] leading-tight">
-              We don't Promise <br /> returns we follow a <br /> process.
+          <div className="flex flex-col relative z-20">
+            <h2 className="text-5xl md:text-6xl font-extrabold text-[#111B22] leading-[1.1] tracking-tight">
+              We don't just <br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#324CEA] to-[#6a85ff]">
+                Promise returns
+              </span>
+              <br />
+              we follow a <br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00CE67] to-[#4ade80]">
+                Proven Process.
+              </span>
             </h2>
-            <p className="mt-8 text-base md:text-lg text-gray-700 max-w-md">
-              That doesn't mean we don't deliver results we do. Find out how?
+            
+            <p className="mt-8 text-lg text-gray-600 max-w-md font-medium leading-relaxed">
+              That doesn't mean we don't deliver results—we do. Our disciplined approach consistently aims for optimum growth.
             </p>
-            <button className="mt-10 px-8 py-4 bg-[#111B22] text-white rounded-xl text-base md:text-lg font-medium hover:bg-gray-800 transition-colors self-start">
+
+            <motion.button 
+              whileHover={{ scale: 1.05, boxShadow: "0 20px 40px -10px rgba(50, 76, 234, 0.4)" }}
+              whileTap={{ scale: 0.95 }}
+              className="mt-12 px-10 py-5 bg-gradient-to-r from-[#111B22] to-[#2b353e] text-white rounded-full text-lg font-bold tracking-wide shadow-xl hover:shadow-2xl transition-all self-start"
+            >
               Our Philosophy
-            </button>
+            </motion.button>
           </div>
 
-          {/* Right Column: Bar Chart */}
-          <div className="flex justify-center items-end h-80 md:h-96 relative pt-10 border-">
-            {/* Horizontal Line */}
-            <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-themeDarkGray mx-auto w-11/12 md:w-full max-w-sm z-1"></div>
+          {/* Right Column: Glossy Bar Chart */}
+          <div className="relative h-[450px] w-full flex items-end justify-center gap-8 md:gap-16 pb-12">
+            
+            {/* X-Axis Line */}
+            <div className="absolute bottom-12 left-0 right-0 h-[2px] bg-gradient-to-r from-gray-200 via-gray-400 to-gray-200 rounded-full" />
 
-            {/* Bar 1 (Light Gray) */}
-            <motion.div
-              className="w-24 md:w-32 bg-gray-300 mx-4 md:mx-6 rounded-t-lg relative flex items-end justify-center"
-              initial={{ height: 0 }}
-              // Animate from 0% to 70% of its parent's height
-              whileInView={{ height: ["0%", "70%"] }}
-              transition={{ duration: 0.8, ease: "easeOut" }}
-              // Changed: 'once' is set to false to animate every time
-              viewport={{ once: false, amount: 0.6 }}
-            >
-              {/* Optional: Add a label inside if needed */}
-            </motion.div>
+            {/* --- BAR 1: Market Average (Violet) --- */}
+            <div className="relative flex flex-col items-center justify-end h-full w-28 md:w-36 group">
+              {/* Floating Percentage Bubble */}
+              <motion.div 
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.8 }}
+                className="mb-4 px-4 py-2 bg-white rounded-xl shadow-lg border border-[#324CEA]/20 text-[#324CEA] font-bold text-xl"
+              >
+                12%
+              </motion.div>
 
-            {/* Bar 2 (Dark) */}
-            <motion.div
-              className="w-24 md:w-32 bg-[#111B22] mx-4 md:mx-6 rounded-t-lg relative flex items-end justify-center"
-              initial={{ height: 0 }}
-              // Animate from 0% to 100% of its parent's height
-              whileInView={{ height: ["0%", "100%"] }}
-              transition={{ duration: 1.2, ease: "easeOut", delay: 0.2 }} // Slightly longer and delayed
-              // Changed: 'once' is set to false to animate every time
-              viewport={{ once: false, amount: 0.6 }}
-            >
-              {/* Optional: Add a label inside if needed */}
-            </motion.div>
+              {/* The Bar */}
+              <motion.div
+                className="w-full rounded-t-3xl relative overflow-hidden shadow-[0_20px_50px_-10px_rgba(50,76,234,0.3)]"
+                initial={{ height: "0%" }}
+                whileInView={{ height: "60%" }} // 60% Height
+                transition={{ duration: 1.5, type: "spring", bounce: 0.2 }}
+                viewport={{ once: false }}
+              >
+                {/* Gradient Background */}
+                <div className="absolute inset-0 bg-gradient-to-b from-[#324CEA] to-[#1e2a8a]" />
+                
+                {/* Glossy Reflection Overlay */}
+                <div className="absolute inset-0 bg-gradient-to-r from-white/30 via-white/10 to-transparent opacity-80" />
+                
+                {/* Inner Shine */}
+                <div className="absolute top-2 left-2 right-2 h-4 bg-white/30 rounded-full blur-[2px]" />
+              </motion.div>
 
-            {/* Description under the bars */}
-            <p className="absolute bottom-[-80px] md:bottom-[-85px] left-1/2 -translate-x-1/2 text-themeDarkGray text-cente text-sm md:text-base 
-                        w-11/12 md:w-full max-w-sm z-1">
-              {" "}
-              {/* Changed: Width classes now match the bar */}
-              We can show our year on year results that we have achieved or any
-              other metric that showcases our returns
-            </p>
+              {/* Label */}
+              <p className="mt-6 text-gray-500 font-bold text-sm uppercase tracking-wider text-center">Market Average</p>
+            </div>
+
+
+            {/* --- BAR 2: Simplus (Green) --- */}
+            <div className="relative flex flex-col items-center justify-end h-full w-28 md:w-36 group">
+               {/* Floating Percentage Bubble */}
+               <motion.div 
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: 1 }}
+                className="mb-4 px-4 py-2 bg-white rounded-xl shadow-lg border border-[#00CE67]/20 text-[#00CE67] font-bold text-2xl scale-110"
+              >
+                18%
+              </motion.div>
+
+              {/* The Bar */}
+              <motion.div
+                className="w-full rounded-t-3xl relative overflow-hidden shadow-[0_20px_50px_-10px_rgba(0,206,103,0.3)]"
+                initial={{ height: "0%" }}
+                whileInView={{ height: "85%" }} // Higher than bar 1
+                transition={{ duration: 1.5, type: "spring", bounce: 0.2, delay: 0.2 }}
+                viewport={{ once: false }}
+              >
+                {/* Gradient Background */}
+                <div className="absolute inset-0 bg-gradient-to-b from-[#00CE67] to-[#006834]" />
+                
+                {/* Glossy Reflection Overlay */}
+                <div className="absolute inset-0 bg-gradient-to-r from-white/30 via-white/10 to-transparent opacity-80" />
+                
+                {/* Inner Shine */}
+                <div className="absolute top-2 left-2 right-2 h-4 bg-white/30 rounded-full blur-[2px]" />
+              </motion.div>
+
+               {/* Label */}
+               <p className="mt-6 text-[#111B22] font-extrabold text-base uppercase tracking-wider text-center">Simplus Wealth</p>
+            </div>
+
+            {/* Bottom Caption */}
+             <div className="absolute -bottom-6 w-full text-center">
+                <p className="text-gray-400 text-xs font-medium">
+                  *Illustrative representation of historical performance comparison
+                </p>
+             </div>
+
           </div>
         </div>
       </div>
     </div>
   );
 }
-

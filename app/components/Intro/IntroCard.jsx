@@ -1,159 +1,168 @@
+"use client";
+
 import { ArrowRight } from "iconsax-react";
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function IntroCard() {
+  const [activeData, setActiveData] = useState(0);
+
   const Data = [
     {
-      title: (
-        <div className=" text-white text-4xl font-semibold ">
-          <span className=" text-[#00CE67]">Casino</span>{" "}
-        </div>
-      ),
-      description: (
-        <div className=" text-lg mt-5">
-          We do NOT want to provide you with costly entertainment & excitement
-          but we NEVER take risk to your capital investment.
-        </div>
-      ),
+      keyword: "Casino",
+      description:
+        "We do NOT want to provide you with costly entertainment & excitement but we NEVER take risk to your capital investment.",
       imglink: "/assets/introCard/img1.png",
     },
     {
-      title: (
-        <div className=" text-white text-4xl font-semibold ">
-          <span className=" text-[#00CE67]">Magician</span>{" "}
-        </div>
-      ),
-      description: (
-        <div className=" text-lg mt-5">
-          We can NOT make you rich over a night, but our focus is to earn
-          Optimum Return (above average return with below average risk)
-        </div>
-      ),
+      keyword: "Magician",
+      description:
+        "We can NOT make you rich over a night, but our focus is to earn Optimum Return (above average return with below average risk).",
       imglink: "/assets/introCard/img2.png",
     },
     {
-      title: (
-        <div className=" text-white text-4xl font-semibold ">
-          <span className=" text-[#00CE67]">Astrologer</span>{" "}
-        </div>
-      ),
-      description: (
-        <div className=" text-lg mt-5">
-          We can NOT predict stock market movements in the short term (in fact,
-          nobody can!) but stock market always going up in the long term is an
-          open secret.
-        </div>
-      ),
+      keyword: "Astrologer",
+      description:
+        "We can NOT predict stock market movements in the short term (in fact, nobody can!) but stock market always going up in the long term is an open secret.",
       imglink: "/assets/introCard/img3.png",
     },
   ];
 
-  const [activeData, setActiveData] = useState(0);
-
+  // Auto-rotate logic
   useEffect(() => {
     const interval = setInterval(() => {
-      setActiveData((prev) => (prev === 2 ? 0 : prev + 1));
-    }, 3000);
+      setActiveData((prev) => (prev === Data.length - 1 ? 0 : prev + 1));
+    }, 4000); // Increased slightly to give time to read larger text
     return () => clearInterval(interval);
-  }, []);
+  }, [Data.length]);
 
-  const fadeVariants = {
-    initial: { opacity: 0, y: 10 },
+  // Animation Variants
+  const textVariants = {
+    initial: { opacity: 0, y: 30 },
     animate: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.6, ease: "easeOut" },
+      transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] }, // Smooth easing
     },
-    exit: { opacity: 0, y: -10, transition: { duration: 0.4, ease: "easeIn" } },
+    exit: { opacity: 0, y: -20, transition: { duration: 0.4 } },
+  };
+
+  const imageVariants = {
+    initial: { opacity: 0, scale: 0.9, rotate: -25 },
+    animate: {
+      opacity: 1,
+      scale: 1,
+      rotate: -20,
+      transition: { duration: 0.8, ease: "backOut" },
+    },
+    exit: { opacity: 0, scale: 0.9, rotate: -15, transition: { duration: 0.4 } },
   };
 
   return (
-    <div className=" w-full h-screen md:max-lg:h-[60vh] lg:max-aboveIpad:h-auto max-aboveIpad:pb-30 bg-[#111B22] max-md:p-4 max-aboveIpad:p-8 !pt-40 overflow-hidden relative border- z-10 ">
-      <div className="aboveIpad:max-w-312 mx-auto aboveIpad:p-10 relative">
-        <div className=" p-4 py-2 border-l-2 border-[#324CEA] text-lg">
-          We are clear what not to do
+    <div className="w-full min-h-screen bg-[#111B22] relative overflow-hidden flex flex-col justify-center py-20">
+      
+      {/* Background Glow Effect to reduce 'empty' feel */}
+      <div className="absolute top-1/2 right-0 -translate-y-1/2 w-[600px] h-[600px] bg-[#324CEA]/5 rounded-full blur-[120px] pointer-events-none" />
+
+      <div className="max-w-[1400px] w-full mx-auto px-6 md:px-12 relative z-10 h-full flex flex-col justify-center">
+        
+        {/* Top Tagline */}
+        <div className="flex items-center gap-4 mb-12 md:mb-20">
+            <div className="h-12 w-1 bg-[#324CEA]"></div>
+            <span className="text-[#324CEA] font-medium tracking-widest uppercase text-sm md:text-base">
+            We are clear what not to do
+            </span>
         </div>
 
-        {/* Carousel Content */}
-        <div className=" w-full flex justify-between mt-20 relative border-">
-          {/* Text Content */}
-          <div className=" max-md:w-full max-lg:w-[80%] w-[50%] z-10 ">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          
+          {/* --- LEFT: Text Content --- */}
+          <div className="flex flex-col justify-center order-2 lg:order-1">
             <AnimatePresence mode="wait">
-              <div className="min-h-38 border- max-md:min-h-70 w-full border-">
-                {/* Title */}
-                <div className=" max-md:flex-col flex border-  max-md:gap-2  gap-3 text-white text-4xl font-semibold ">
-                  We are not a
-                  <motion.div
-                    key={activeData} // important for re-animation
-                    variants={fadeVariants}
+              <motion.div
+                key={activeData}
+                className="w-full"
+              >
+                {/* Title Section */}
+                <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold text-white leading-[1.1] tracking-tighter mb-8">
+                  We are not a <br />
+                  <motion.span
+                    variants={textVariants}
                     initial="initial"
                     animate="animate"
                     exit="exit"
-                    className=""
+                    className="text-[#00CE67] inline-block"
                   >
-                    {Data[activeData].title}
-                  </motion.div>
-                </div>
+                    {Data[activeData].keyword}
+                  </motion.span>
+                </h1>
 
-                {/* Description */}
-                <div className=" max-lg:text-shadow-sm shadow-black ">{Data[activeData].description}</div>
-              </div>
+                {/* Description Section */}
+                <motion.p
+                  variants={textVariants}
+                  initial="initial"
+                  animate="animate"
+                  exit="exit"
+                  transition={{ delay: 0.1 }}
+                  className="text-gray-400 text-lg md:text-2xl font-light leading-relaxed max-w-2xl mb-12"
+                >
+                  {Data[activeData].description}
+                </motion.p>
+              </motion.div>
             </AnimatePresence>
 
             {/* Buttons */}
-            <div className=" flex gap-6 items-center mt-10">
-              <div className=" bg-[#00CE67] text-black font-semibold rounded-lg p-3 px-4 cursor-pointer">
+            <div className="flex flex-wrap gap-6 items-center">
+              <button className="bg-[#00CE67] hover:bg-[#00b058] transition-colors text-[#111B22] text-lg font-bold rounded-xl px-8 py-4 shadow-[0_0_20px_rgba(0,206,103,0.3)]">
                 Sign Up
-              </div>
-              <div className=" flex gap-2 items-center cursor-pointer text-white">
-                <div>Know More</div>
-                <ArrowRight color="white" size={20} />
-              </div>
+              </button>
+              <button className="group flex items-center gap-3 text-white text-lg font-medium hover:text-[#324CEA] transition-colors">
+                <span>Know More</span>
+                <ArrowRight 
+                  size={24} 
+                  className="transition-transform duration-300 group-hover:translate-x-2"
+                />
+              </button>
             </div>
           </div>
-        </div>
-        {/* Image */}
-        <div className=" max-md:opacity-[0.6] max-md:scale-[1.6] max-md:right-10  max-md:z-0  w-[50%] shrink-0 flex justify-center items-center overflow-hidden absolute top-10 right-0 h-100 border-">
-          <AnimatePresence mode="wait">
-            <motion.img
-              key={Data[activeData].imglink}
-              src={Data[activeData].imglink}
-              variants={fadeVariants}
-              initial="initial"
-              animate="animate"
-              exit="exit"
-              className="w-200 h-110 object-contain rotate-[-20deg] border-"
-            />
-          </AnimatePresence>
-        </div>
-      </div>
 
-      {/* Dots  */}
-      <div className=" w-full absolute max-md:bottom-20 max-aboveIpad:bottom-10  left-0 bottom-0 h-fit">
-        <div className="aboveIpad:max-w-312 mx-auto aboveIpad:p-10 flex justify-center items-center gap-2 ">
-          {/* Dot 1  */}
-          <div
-            className={`w-2 h-2 rounded-full shrink-0  ${
-              activeData == 0 ? "bg-themeGreen" : " bg-[#32323E]"
-            }`}
-          />
+          {/* --- RIGHT: Image Content --- */}
+          <div className="relative h-[400px] md:h-[600px] flex items-center justify-center order-1 lg:order-2">
+            <AnimatePresence mode="wait">
+              <motion.img
+                key={Data[activeData].imglink}
+                src={Data[activeData].imglink}
+                alt={Data[activeData].keyword}
+                variants={imageVariants}
+                initial="initial"
+                animate="animate"
+                exit="exit"
+                className="relative z-10 w-full max-w-[600px] object-contain drop-shadow-2xl"
+              />
+            </AnimatePresence>
+            
+            {/* Circle Decoration behind image */}
+            <div className="absolute inset-0 bg-gradient-to-tr from-white/5 to-transparent rounded-full scale-90 border border-white/5" />
+          </div>
 
-          {/* Dot 2  */}
-          <div
-            className={`w-2 h-2 rounded-full shrink-0  ${
-              activeData == 1 ? "bg-themeGreen" : " bg-[#32323E]"
-            }`}
-          />
-
-          {/* Dot 3  */}
-          <div
-            className={`w-2 h-2 rounded-full shrink-0  ${
-              activeData == 2 ? "bg-themeGreen" : " bg-[#32323E]"
-            }`}
-          />
         </div>
       </div>
+
+      {/* Navigation Dots */}
+      <div className="absolute bottom-10 left-0 w-full flex justify-center gap-4 z-20">
+        {Data.map((_, index) => (
+          <button
+            key={index}
+            onClick={() => setActiveData(index)}
+            className={`transition-all duration-500 rounded-full ${
+              activeData === index 
+                ? "w-10 h-3 bg-[#00CE67]" 
+                : "w-3 h-3 bg-white/20 hover:bg-white/40"
+            }`}
+          />
+        ))}
+      </div>
+
     </div>
   );
 }

@@ -1,154 +1,157 @@
-import React from "react";
+"use client";
 
-// --- 1. Data Structure holding the EXACT, raw client content (as provided) ---
+import React from "react";
+import { motion } from "framer-motion";
+
+// --- 1. Animation Configuration ---
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.25, // Staggers the entrance of each card
+      delayChildren: 0.1,
+    },
+  },
+};
+
+const cardVariants = {
+  hidden: { 
+    opacity: 0, 
+    y: 60,            // Starts lower
+    scale: 0.98,      // Slightly smaller
+    filter: "blur(10px)" // Starts blurry (Glassy reveal effect)
+  },
+  visible: { 
+    opacity: 1, 
+    y: 0, 
+    scale: 1,
+    filter: "blur(0px)",
+    transition: { 
+      type: "spring", 
+      stiffness: 40,   // Soft spring
+      damping: 15,     // Smooth stop
+      duration: 1.2
+    }
+  },
+};
+
+// --- 2. Data Structure ---
 const cardData = [
+  // --- CARD 0: Problem & Solution (Split Design) ---
   {
     id: 0,
-    title: "The problem – and our solution",
-    // Raw content is now correctly structured using React JSX elements
+    title: "The Problem & Solution",
     rawContent: (
-      <div className="space-y-4 text-base flex gap-4 max-lg:flex-col">
-        <div>
-          <h4 className="text-lg font-bold text-[#324CEA]">The problem</h4>
-          <p>
-            In much of the world, the personal financial services industry is
-            plagued by:
-          </p>
-          <ul className="list-disc ml-8 space-y-1">
-            <li>Frightening complexity</li>
-            <li>Conflicts of interest and questionable ethics</li>
-            <li>High-pressure selling</li>
-            <li>
-              A poor understanding of, and at times disregard for, investors’
-              real interests
-            </li>
-          </ul>
-          <p>
-            On top of this, human financial behaviour presents its own
-            challenges. People often struggle to protect their own savings from:
-          </p>
-
-          <ul className="list-disc ml-8 space-y-1">
-            <li> Unlimited wants</li>
-            <li>Excessive greed and fear</li>
-            <li>Lack of common sense and patience</li>
-            <li>Poor decision-making under stress</li>
-            <li>Insufficient self-discipline</li>
-          </ul>
-          <p className="font-semibold text-[#111B22] pt-2">
-            The real challenge is to safeguard people’s life savings not only
-            from markets and mis-selling, but also from their own behavioural
-            biases.
-          </p>
-        </div>
-        <div>
-          <h4 className="text-lg font-bold text-[#324CEA]">
-            Our solution
+      <div className="flex flex-col md:flex-row h-full">
+        {/* Left Side: PROBLEM (Dark/Black Glossy Theme) */}
+        <div className="flex-1 p-8 md:p-12 bg-gradient-to-br from-[#111B22] to-[#1c2a35] text-white relative overflow-hidden group">
+          {/* Subtle moving sheen effect on hover */}
+          <div className="absolute top-0 -left-[100%] w-full h-full bg-gradient-to-r from-transparent via-white/5 to-transparent skew-x-12 transition-all duration-1000 group-hover:left-[100%]" />
+          
+          <h4 className="flex items-center gap-4 text-3xl font-bold mb-8 text-white tracking-tight">
+            <span className="flex items-center justify-center w-10 h-10 rounded-full bg-red-500/20 text-red-400 text-lg shadow-[0_0_15px_rgba(248,113,113,0.3)]">✕</span>
+            The Problem
           </h4>
-          <p>
-            We believe that ordinary investors need an ethical, high-quality
-            investment philosophy that is:
+          <p className="text-white/70 text-lg mb-6 font-medium">
+            The financial industry is often plagued by:
           </p>
-          <ul className="list-disc ml-8 space-y-1">
-            <li>Simple</li>
-            <li>Effective</li>
-            <li>Easy to understand</li>
-            <li>Easy to remember</li>
-            <li>Practical to implement</li>
-            <li className="list-none pt-2 font-semibold">
-              That is what we seek to provide.
+          <ul className="space-y-4 text-white/90 text-lg ml-1">
+            <li className="flex items-center gap-3">
+              <span className="w-1.5 h-1.5 rounded-full bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.8)]"></span> Frightening complexity
+            </li>
+            <li className="flex items-center gap-3">
+              <span className="w-1.5 h-1.5 rounded-full bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.8)]"></span> Conflicts of interest & ethics
+            </li>
+            <li className="flex items-center gap-3">
+              <span className="w-1.5 h-1.5 rounded-full bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.8)]"></span> High-pressure selling
             </li>
           </ul>
+          
+          <div className="mt-10 p-6 bg-white/5 rounded-2xl border border-white/10 backdrop-blur-md shadow-inner">
+            <p className="text-base text-white/80 font-medium leading-relaxed">
+              <strong className="text-white block mb-2 text-lg">The behavioral challenge:</strong> 
+              People struggle to protect savings from unlimited wants, greed, fear, and poor decision-making under stress.
+            </p>
+          </div>
+        </div>
+
+        {/* Right Side: SOLUTION (White Glossy Theme) */}
+        <div className="flex-1 p-8 md:p-12 bg-white text-[#111B22] relative">
+          <h4 className="flex items-center gap-4 text-3xl font-bold text-[#00CE67] mb-8 tracking-tight">
+            <span className="flex items-center justify-center w-10 h-10 rounded-full bg-[#00CE67]/10 text-lg shadow-[0_0_15px_rgba(0,206,103,0.2)]">✓</span>
+            Our Solution
+          </h4>
+          <p className="text-gray-600 text-lg mb-8 font-medium">
+            We provide an ethical investment philosophy that is:
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {["Simple", "Effective", "Easy to understand", "Practical"].map((item, i) => (
+                <div key={i} className="group flex items-center gap-3 text-lg text-[#111B22] font-semibold bg-[#F8F9FB] border border-gray-100 p-4 rounded-xl shadow-sm hover:shadow-md transition-all hover:-translate-y-1">
+                    <svg className="w-6 h-6 text-[#00CE67] shrink-0 transition-transform group-hover:scale-110" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="3"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
+                    {item}
+                </div>
+            ))}
+          </div>
+          <p className="mt-10 text-[#324CEA] font-extrabold text-2xl tracking-tight">
+            That is what we seek to provide.
+          </p>
         </div>
       </div>
     ),
   },
+  // --- BOTTOM CARDS (White Glossy Theme) ---
   {
     id: 1,
-    title: "Suitability – who we are right for",
-    // NOTE: Bolded parts must be manually replaced with <strong> tags or split into string parts
+    title: "Suitability",
+    subtitle: "Who we are right for",
     rawContent: (
-      <div className="space-y-4 text-sm md:text-base">
-        <p className="font-semibold">Our approach is suitable if:</p>
-
-        <ul className="list-disc ml-8 space-y-1">
-          <li>
-            You place a higher priority on **prudence and capital protection**
-            than on chasing the highest possible returns, and
+      <div className="text-base h-full flex flex-col justify-center">
+        <ul className="space-y-6">
+          <li className="flex gap-5 text-gray-600">
+            <div className="shrink-0 mt-1 w-8 h-8 rounded-full bg-[#324CEA]/10 flex items-center justify-center text-[#324CEA] text-sm font-bold shadow-sm">1</div>
+            <span className="leading-relaxed text-lg">Priority on <strong className="text-[#111B22] font-bold">prudence and capital protection</strong> over highest possible returns.</span>
           </li>
-          <li>
-            You are comfortable with reasonable, long-term, market-linked
-            returns rather than promises of fast or guaranteed gains.
+          <li className="flex gap-5 text-gray-600">
+             <div className="shrink-0 mt-1 w-8 h-8 rounded-full bg-[#324CEA]/10 flex items-center justify-center text-[#324CEA] text-sm font-bold shadow-sm">2</div>
+            <span className="leading-relaxed text-lg">Comfortable with <strong className="text-[#111B22] font-bold">reasonable, long-term returns</strong> rather than fast gains.</span>
           </li>
         </ul>
-
-        <p className="mt-4">
-          You may choose to invest only that portion of your life savings with
-          us for which you wish to keep risk moderate and focus on long-term
-          financial security. All investments we distribute are subject to
-          market risk, and capital loss is possible.
-        </p>
       </div>
     ),
   },
   {
     id: 2,
-    title: "Risk – how we think about it",
+    title: "Risk",
+    subtitle: "How we think about it",
     rawContent: (
-      <div className="space-y-4 text-sm md:text-base">
-        <p className="font-semibold">We take risk very seriously.</p>
-        <p>
-          We draw inspiration from the well-known advice often attributed to
-          Warren E. Buffett:
-        </p>
-
-        <ol className="list-decimal ml-8 font-semibold text-[#324CEA] space-y-1">
-          <li>
-            {" "}
-            <span className="text-[#111B22]">Never lose your capital.</span>
-          </li>
-          <li>
-            <span className="text-[#111B22]">
-              Never forget rule number one.
-            </span>
-          </li>
-        </ol>
-
-        <p className="mt-4">
-          In practice, this does not mean that losses are impossible. All
-          market-linked investments can experience periods of loss. What it does
-          mean is that we are strongly focused on avoiding unnecessary or
-          uncompensated risk.
-        </p>
-        <p>
-          Risk that cannot be reasonably understood, quantified or managed
-          should be avoided, because it depends mainly on chance – which is
-          under nobody’s control.
+      <div className="text-base h-full flex flex-col justify-center">
+        <div className="p-6 bg-red-50 rounded-2xl border border-red-100 mb-6 shadow-sm relative overflow-hidden group">
+          <div className="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-white/60 to-transparent pointer-events-none" />
+          <p className="text-[#111B22] text-xl font-serif italic leading-relaxed relative z-10 group-hover:text-red-900 transition-colors">
+            "Never lose your capital. Never forget rule number one."
+          </p>
+          <span className="font-bold text-red-400 text-xs uppercase mt-4 block tracking-wider relative z-10">- Warren Buffett Inspiration</span>
+        </div>
+        <p className="text-gray-600 leading-relaxed font-medium text-lg">
+          Losses aren't impossible, but we avoid <strong className="text-[#111B22] decoration-red-200 underline underline-offset-4 decoration-2">uncompensated risk</strong>. If it depends on chance, we avoid it.
         </p>
       </div>
     ),
   },
   {
     id: 3,
-    title: "Return – what we aim for",
+    title: "Return",
+    subtitle: "What we aim for",
     rawContent: (
-      <div className="space-y-4 text-sm md:text-base">
-        <p className="font-semibold">Our objective is to:</p>
-
-        <ul className="list-disc ml-8 space-y-1">
-          <li>Minimise avoidable risk</li>
-          <li>Reduce unnecessary volatility</li>
-          <li>
-            Keep costs as low as reasonably possible and thereby help you pursue
-            sensible, long-term returns aligned with your investment horizon and
-            goals.
-          </li>
-        </ul>
-
-        <p className="mt-4">
-          We do not promise the “highest” return. We aim instead for
-          **appropriate returns**, achieved through discipline and patience, not
-          prediction and speculation.
+      <div className="text-base h-full flex flex-col justify-center">
+        <div className="flex flex-wrap gap-3 mb-8">
+            {["Minimise Risk", "Reduce Volatility", "Low Costs"].map((tag, i) => (
+                <span key={i} className="px-4 py-2 rounded-xl bg-[#F0F2F5] text-gray-700 text-xs font-bold uppercase tracking-wider shadow-sm border border-white hover:bg-[#e4e7eb] transition-colors cursor-default">{tag}</span>
+            ))}
+        </div>
+        <p className="text-gray-600 leading-relaxed font-medium text-lg">
+          We aim for <strong className="text-[#00CE67] text-2xl tracking-tight block mt-2">appropriate returns</strong> achieved through discipline and patience.
         </p>
       </div>
     ),
@@ -156,168 +159,96 @@ const cardData = [
 ];
 
 /**
- * Reusable Card Component
+ * Reusable Card Component with Glossy Finish
  */
-function Card({ card, className = "" }) {
-  const { title, rawContent } = card;
-
-  // Function to safely replace simple markdown bolding with <strong> tags
-  // This is used for Card 1 and 3 where content is a mix of JSX and string-based list items/paragraphs
-  const renderContent = (content) => {
-    // If the content is an array of React elements (JSX), we need to iterate and fix strings within
-    if (Array.isArray(content)) {
-      return content.map((item, index) => {
-        // Check if it's a string element
-        if (typeof item === "string") {
-          return <span key={index}>{renderString(item)}</span>;
-        }
-        // Check if it's a list item (li) or paragraph (p)
-        if (item && item.props && item.type) {
-          // Recursively map children if necessary, but for this simple case, we target the text nodes within.
-
-          // For list items (li), we target children if they are strings
-          if (item.type === "li" || item.type === "p") {
-            // Get the text content, process bolding, and wrap it
-            const textContent = item.props.children;
-            if (typeof textContent === "string") {
-              return React.cloneElement(item, {
-                key: index,
-                children: renderString(textContent),
-              });
-            }
-          }
-        }
-        // Default: return the item unchanged
-        return item;
-      });
-    }
-
-    // This handles the root of the rawContent if it's a <div> wrapper containing strings/lists
-    if (React.isValidElement(content)) {
-      // We'll iterate through the children of the main wrapper (the <div> in rawContent)
-      const children = content.props.children;
-      const newChildren = React.Children.map(children, (child, index) => {
-        if (React.isValidElement(child)) {
-          // If it's a <p> or <ul> element, process its children
-          if (child.type === "p") {
-            const originalText = child.props.children;
-            if (typeof originalText === "string") {
-              return React.cloneElement(child, {
-                key: index,
-                children: renderString(originalText),
-              });
-            }
-          } else if (child.type === "ul") {
-            // Process each <li> inside the <ul>
-            const listItems = React.Children.map(
-              child.props.children,
-              (li, liIndex) => {
-                if (li && li.type === "li") {
-                  const originalText = li.props.children;
-                  if (typeof originalText === "string") {
-                    return React.cloneElement(li, {
-                      key: liIndex,
-                      children: renderString(originalText),
-                    });
-                  }
-                }
-                return li;
-              }
-            );
-            return React.cloneElement(child, {
-              key: index,
-              children: listItems,
-            });
-          }
-        }
-        return child;
-      });
-
-      return React.cloneElement(content, { children: newChildren });
-    }
-
-    return content;
-  };
-
-  // Core function to replace **text** in a string with <strong>text</strong>
-  const renderString = (text) => {
-    if (!text) return null;
-    const parts = text.split(/(\*\*.*?\*\*)/g).map((part, index) => {
-      if (part.startsWith("**") && part.endsWith("**")) {
-        return <strong key={index}>{part.slice(2, -2)}</strong>;
-      }
-      return part;
-    });
-    return parts;
-  };
-
+function Card({ card, className = "", isSplit = false }) {
   return (
-    <div
+    <motion.div
+      variants={cardVariants}
+      whileHover={{ y: -8, boxShadow: "0 30px 60px -15px rgba(0, 0, 0, 0.12)" }}
       className={`
-        bg-white text-[#111B22] rounded-xl 
-        shadow-xl
-        cursor-default
-        transition-transform duration-300 ease-in-out
-        hover:scale-[1.01] hover:shadow-2xl
-        flex flex-col h-full overflow-hidden
+        rounded-[2.5rem]
+        overflow-hidden
+        transition-all duration-500 ease-out
+        ${isSplit ? 'shadow-[0_20px_50px_-20px_rgba(0,0,0,0.15)] ring-1 ring-gray-950/5' : 'bg-white border border-gray-100 shadow-[0_10px_40px_-15px_rgba(0,0,0,0.06)]'}
         ${className} 
       `}
     >
-      {/* --- ENHANCED TITLE SECTION --- */}
-      <div className="bg-[#324CEA] p-4 md:p-5">
-        <h3 className="text-lg md:text-xl font-extrabold text-white">
-          {title}
-        </h3>
-      </div>
-      {/* ------------------------------- */}
-
-      {/* Content Section */}
-      <div className="p-4 md:p-6 flex-grow">
-        <div className="text-sm md:text-base leading-relaxed">
-          {/* Apply content rendering only to cards that contain markdown bolding */}
-          {card.id === 1 || card.id === 3
-            ? renderContent(rawContent)
-            : rawContent}
+      {/* Header (Only for non-split cards) */}
+      {!isSplit && (
+        <div className="px-10 py-8 border-b border-gray-50 bg-white/50 backdrop-blur-sm relative z-10">
+          {/* Subtle Gloss Gradient on Header */}
+          <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-white to-transparent opacity-60 pointer-events-none" />
+          
+          <div className="flex flex-col gap-2 relative z-20">
+             <h3 className="font-extrabold text-[#111B22] tracking-tight text-3xl">
+               {card.title}
+             </h3>
+             {card.subtitle && (
+               <div className="flex">
+                 <span className="text-xs font-bold text-[#324CEA] uppercase tracking-widest bg-[#324CEA]/5 px-3 py-1.5 rounded-lg border border-[#324CEA]/10">
+                   {card.subtitle}
+                 </span>
+               </div>
+             )}
+          </div>
         </div>
+      )}
+
+      {/* Content */}
+      <div className={isSplit ? "" : "p-10 flex-grow relative z-10"}>
+        {card.rawContent}
       </div>
-    </div>
+    </motion.div>
   );
 }
 
 export default function HowWeDo() {
   return (
-    <div className="w-full min-h-screen bg-[#F6F7F8] p-4 md:p-10 pt-10 overflow-hidden relative z-10">
-      <div className="max-w-7xl mx-auto relative">
-        {/* Title Section */}
-        <div className="p-4 py-2 border-l-4 border-[#324CEA] text-2xl font-extrabold text-[#111B22] mt-10 mb-10">
-          How we do it?
-        </div>
+    <div className="w-full bg-[#F8F9FB] py-32 px-4 md:px-8 flex justify-center relative overflow-hidden">
+      
+      {/* Glossy Background Elements */}
+      <div className="absolute top-0 left-0 w-full h-[600px] bg-gradient-to-b from-white to-transparent pointer-events-none" />
+      <div className="absolute top-[-10%] right-[-10%] w-[800px] h-[800px] bg-[#324CEA]/5 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-[-10%] left-[-10%] w-[600px] h-[600px] bg-[#00CE67]/5 rounded-full blur-[100px] pointer-events-none" />
 
-        {/* --- RESPONSIVE GRID LAYOUT ---
-            Mobile (<1024px): Stacked 1 column for all.
-            Desktop (>=1024px): 
-              Row 1: Card 0 (Full 12 columns)
-              Row 2: Card 1 (4 columns) | Card 2 (4 columns) | Card 3 (4 columns)
-        */}
-        <div className="w-full mt-10 grid grid-cols-1 md:grid-cols-12 grid-auto-rows-min gap-6">
-          {/* Card 0: "The problem – and our solution" - Prominent Feature Card */}
-          <Card
-            card={cardData[0]}
-            // On mobile (md: or smaller), it's 1 column. On desktop (lg), it spans 12 columns.
-            className="md:col-span-12 bg-gray-50 border-l-8 border-[#324CEA]"
+      <div className="max-w-[1350px] w-full relative z-10">
+        
+        {/* Section Title with Slide-in Animation */}
+        <motion.div 
+          initial={{ opacity: 0, x: -50 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          viewport={{ once: true }}
+          className="mb-20 pl-8 border-l-8 border-[#324CEA]"
+        >
+            <h2 className="text-5xl md:text-6xl font-extrabold text-[#111B22] tracking-tighter mb-4">How we do it</h2>
+            <p className="text-xl text-gray-500 font-medium">Our philosophy, approach, and commitment to your future.</p>
+        </motion.div>
+
+        {/* --- MAIN CONTENT WITH STAGGERED ENTRANCE --- */}
+        <motion.div 
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }} // Triggers when 100px into view
+          className="flex flex-col gap-8"
+        >
+          
+          {/* ROW 1: The Big Split Card (Problem & Solution) */}
+          <Card 
+            card={cardData[0]} 
+            isSplit={true}
           />
 
-          {/* Cards 1, 2, 3: Suitability, Risk, Return - Equal-width Row */}
-          <Card
-            card={cardData[1]}
-            // On mobile, col-span-1. On desktop (md/lg), col-span-4.
-            className="md:col-span-4"
-          />
+          {/* ROW 2: Three Cards Horizontally */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+            <Card card={cardData[1]} className="h-full" /> {/* Suitability */}
+            <Card card={cardData[2]} className="h-full" /> {/* Risk */}
+            <Card card={cardData[3]} className="h-full" /> {/* Return */}
+          </div>
 
-          <Card card={cardData[2]} className="md:col-span-4" />
-
-          <Card card={cardData[3]} className="md:col-span-4" />
-        </div>
+        </motion.div>
       </div>
     </div>
   );

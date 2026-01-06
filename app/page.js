@@ -1,188 +1,111 @@
-// InvestorPledge.jsx
-
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { motion, useAnimation, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 
-// --- Theme Colors for Reference ---
-const themeBlue = "#1494e3";
-const themeGreen = "#00ce67";
-const themeWhite = "#32323E";
-const themeBgGray = "#cccccc";
+// --- Configuration ---
+const FULL_TEXT = `We completely understand how hard you work to earn & save money by sacrificing a lot of things in your life. But how serious are you when it comes investing your hard earned life savings towards your family’s future financial needs? We respect your hard earned life savings and handle it with utmost care & responsibility.`;
 
-const contentParagraphs = [
-  "We completely understand how hard you work to earn & save money by sacrificing a lot of things in your life.",
-  "But how serious are you when it comes investing your hard earned life savings towards your family’s future financial needs???",
-  "We respect your hard earned life savings and handle it with utmost care & responsibility.",
-];
+// Time to wait after typing finishes before redirecting (in milliseconds)
+const READ_DELAY_MS = 2500; 
 
-// Time settings
-const TIME_PER_STEP_MS = 6000;
-const TOTAL_PARAGRAPHS = contentParagraphs.length;
-
-// Variants for the text cross-fade animation
-const textVariants = {
-  enter: { opacity: 0, x: 50 },
-  center: { opacity: 1, x: 0, transition: { duration: 0.8, ease: "easeOut" } },
-  exit: { opacity: 0, x: -50, transition: { duration: 0.5 } },
+// --- Animation Variants ---
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.06, // Slightly faster since font is smaller
+      delayChildren: 0.3,
+    },
+  },
 };
 
-const buttonVariants = {
-  hidden: { opacity: 0, y: 20, scale: 0.9 },
+const wordVariants = {
+  hidden: { opacity: 0, y: 5 },
   visible: {
     opacity: 1,
     y: 0,
-    scale: 1,
-    transition: { duration: 0.5, delay: 0.2 },
+    transition: {
+      duration: 0.3,
+      ease: "easeOut",
+    },
   },
 };
 
 export default function InvestorPledge() {
   const router = useRouter();
-  // currentStepIndex: 0, 1, 2 are paragraphs. Navigation happens after 2.
-  const [currentStepIndex, setCurrentStepIndex] = useState(0);
-  const controls = useAnimation();
-  const [hasAgreed, setHasAgreed] = useState(false);
+  const [isTypingComplete, setIsTypingComplete] = useState(false);
 
-  // Function to navigate to the home page
-  const navigateToHome = () => {
-    if (hasAgreed) return;
-    setHasAgreed(true);
-    controls.stop();
-    router.push("/home");
-  };
+  // Split text into an array of words
+  const words = FULL_TEXT.split(" ");
 
-  // Effect to handle the sequencing and navigation
+  // Handle Redirection after typing is done
   useEffect(() => {
-    // 1. Sequentially advance steps (paragraphs)
-    if (currentStepIndex < TOTAL_PARAGRAPHS - 1) {
-      // Stop incrementing after the second paragraph
+    if (isTypingComplete) {
       const timer = setTimeout(() => {
-        setCurrentStepIndex((prev) => prev + 1);
-      }, TIME_PER_STEP_MS);
+        router.push("/home");
+      }, READ_DELAY_MS);
+
       return () => clearTimeout(timer);
     }
-
-    // 2. Start the progress bar animation concurrently with the 3rd paragraph
-    if (currentStepIndex === TOTAL_PARAGRAPHS - 1) {
-      controls
-        .start({
-          width: "100%",
-          transition: { duration: TIME_PER_STEP_MS / 1000, ease: "linear" },
-        })
-        .then(() => {
-          // 3. Auto-navigate after progress bar completes
-          if (!hasAgreed) {
-            navigateToHome();
-          }
-        });
-    }
-  }, [currentStepIndex, controls, hasAgreed]);
-
-  const handleAgreeClick = () => {
-    navigateToHome();
-  };
-
-  // The button and progress bar should be visible starting with the 3rd paragraph (index 2)
-  const isButtonVisible = currentStepIndex >= TOTAL_PARAGRAPHS - 1;
-  const currentParagraph = contentParagraphs[currentStepIndex];
-
-  // Helper function to render text with the desired highlighting for the second paragraph
-  const renderParagraph = (paragraph, index) => {
-    if (index === 1) {
-      return (
-        <span className="text-white">
-          {/* Part 1 */}
-          {paragraph.split("your family’s future financial needs")[0]}
-
-          {/* Highlighted Part */}
-          <span>your family’s future financial needs</span>
-
-          {/* Part 2 */}
-          {paragraph.split("your family’s future financial needs")[1]}
-        </span>
-      );
-    }
-    // Default rendering for paragraphs 1 and 3
-    return <span className="text-white">{paragraph}</span>;
-  };
+  }, [isTypingComplete, router]);
 
   return (
-    // Set overflow-hidden on the main container to prevent any slight scrollbar flicker
-    <div className="min-h-screen bg-[#111B22] flex flex-col justify-center items-center p-4 overflow-hidden">
-      {/* Container for content - Max width and responsive centering */}
-      <div className="max-w-xl md:max-w-3xl lg:max-w-4xl w-full flex flex-col items-center justify-end border- pt-30">
-        {/* --- Text Container (Fixed Height to prevent layout shift/scrollbar flicker) --- */}
-        <div className="relative h-48 sm:h-56 flex items-center justify-center w-full px-2 border-">
-          <AnimatePresence mode="wait">
-            <motion.p
-              key={currentStepIndex} // Key ensures remount and animation restart
-              variants={textVariants}
-              initial="enter"
-              animate="center"
-              exit="exit"
-              className={`absolute text-xl sm:text-2xl md:text-3xl font-light leading-relaxed text-center ${
-                currentStepIndex === 2 ? "font-medium" : ""
-              }`}
-            >
-              {renderParagraph(currentParagraph, currentStepIndex)}
-            </motion.p>
-          </AnimatePresence>
-        </div>
-
-        {/* --- Dot Indicators (Smaller size) --- */}
-        <div className="flex justify-center my-6 h-3">
-          {contentParagraphs.map((_, index) => (
-            <motion.span
-              key={index}
-              animate={{
-                scale: index === currentStepIndex ? 1.4 : 1, // Slightly larger when active
-                opacity: index === currentStepIndex ? 1 : 0.6,
-                backgroundColor:
-                  index === currentStepIndex ? themeGreen : themeWhite,
-              }}
-              transition={{ duration: 0.3 }}
-              className="w-2.5 h-2.5 mx-2 rounded-full cursor-pointer" // Reduced size (w-2.5 h-2.5)
-            />
-          ))}
-        </div>
-      </div>
-      {/* --- Button and Progress Bar --- */}
-      <motion.div
-        className="mt-12 max-md:w-80 w-100 max-w-sm sm:max-w-md" // Constrain the button width
-        variants={buttonVariants}
-        initial="hidden"
-        animate={isButtonVisible ? "visible" : "hidden"}
-      >
-        <motion.button
-          onClick={handleAgreeClick}
-          disabled={hasAgreed}
-          style={{ backgroundColor: themeBgGray }}
-          className="w-full relative h-14 text-lg font-bold text-[#111b2266] border- rounded-lg bg-[#00ff80]s overflow-hidden transition-all duration-300 hover:bg-opacity-90 disabled:opacity-70 cursor-pointer"
-        >
-          {/* Progress Bar */}
-          <motion.div
-            animate={controls}
-            initial={{ width: "0%" }}
-            style={{ backgroundColor: themeGreen }}
-            className="absolute top-0 left-0 h-full bg-opacity-70 overflow-hidden"
-          >
-            <div className="  max-md:w-80! w-100! flex justify-center items-center h-full text-black!">
-              <span className="relative z-11">
-                {hasAgreed ? "Continuing..." : "I agree, Continue"}
-              </span>
-            </div>
-          </motion.div>
-
-          <div className=" w-full">
-            <span className="relative z-10">
-              {hasAgreed ? "Continuing..." : "I agree, Continue"}
+    <div className="min-h-screen bg-[#111B22] flex items-center justify-center p-6 md:p-12 overflow-hidden">
+      {/* Container limited to max-w-6xl for better compactness */}
+      <div className="max-w-6xl w-full grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+        
+        {/* --- Left Side: Logo Placeholder (Smaller now) --- */}
+        <div className="flex items-center lg:justify-end">
+          <div className="w-full max-w-[350px] aspect-square bg-[#1c2a35] rounded-3xl border border-[#324CEA]/20 flex items-center justify-center relative overflow-hidden shadow-2xl">
+            <span className="text-gray-500 font-medium tracking-widest uppercase text-xs text-center px-4">
+              Animated Logo Area
             </span>
+            {/* Optional: Subtle pulse animation */}
+            <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-[#324CEA]/5 to-transparent opacity-50" />
           </div>
-        </motion.button>
-      </motion.div>
+        </div>
+
+        {/* --- Right Side: Typewriter Text (Smaller font & Justified) --- */}
+        <div className="flex flex-col justify-center max-w-xl">
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+            onAnimationComplete={() => setIsTypingComplete(true)}
+            // Added text-justify here
+            className="text-lg md:text-xl lg:text-2xl leading-relaxed text-white tracking-wide text-justify font-light"
+          >
+            {words.map((word, index) => (
+              <motion.span
+                key={index}
+                variants={wordVariants}
+                className="inline-block mr-[0.25em]"
+              >
+                {/* Highlight specific keywords */}
+                {word.includes("family") || word.includes("future") ? (
+                  <span className="text-[#324CEA] font-normal">{word}</span>
+                ) : (
+                  word
+                )}
+              </motion.span>
+            ))}
+            
+            {/* Blinking Cursor */}
+            {!isTypingComplete && (
+              <motion.span
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ repeat: Infinity, duration: 0.5, repeatType: "reverse" }}
+                className="inline-block w-[2px] h-[1em] bg-[#324CEA] align-middle ml-1"
+              />
+            )}
+          </motion.div>
+        </div>
+
+      </div>
     </div>
   );
 }
