@@ -52,9 +52,9 @@ export default function Process() {
   useEffect(() => {
     const unsubscribe = smoothProgress.on("change", (latest) => {
       // Adjusted thresholds for tighter scrolling
-      if (latest < 0.3) {
+      if (latest < 0.5) {
         setActiveStep(1);
-      } else if (latest < 0.7) {
+      } else if (latest < 0.6) {
         setActiveStep(2);
       } else {
         setActiveStep(3);
@@ -64,7 +64,7 @@ export default function Process() {
   }, [smoothProgress]);
 
   return (
-    <section className="bg-[#111B22] relative pb-24">
+    <section className="bg-[#111B22] relative p-16">
       {/* Premium Background Mesh */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
          <div className="absolute top-[10%] left-[-10%] w-[40vw] h-[40vw] bg-[#324CEA]/5 rounded-full blur-[100px]" />

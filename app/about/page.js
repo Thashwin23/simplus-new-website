@@ -5,6 +5,7 @@ import WhoAreWe from "../components/about/WhoAreWe";
 import MissionVision from "../components/about/MisionVision";
 import OurTeam from "../components/about/OurTeam";
 import FAQ from "../components/about/FAQ";
+import CustomerSatisfactionPolicy from "../components/about/CustomerSatisfactionPolicy";
 
 export default function Page() {
   return (
@@ -13,6 +14,7 @@ export default function Page() {
       <WhoAreWe />
       <MissionVision />
       <OurTeam />
+      <CustomerSatisfactionPolicy/>
       <FAQ />
     </div>
   );

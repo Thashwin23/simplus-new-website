@@ -3,7 +3,7 @@ import CountUp from "react-countup";
 
 export default function Count() {
   return (
-    <div className="bg-themeDarkGray w-full p-6 z-10 relative">
+    <div className="bg-themeDarkGray w-full px-2 p-6 z-10 relative ">
       <div className="max-md:flex-col max-md:gap-20 max-md:py-10 aboveIpad:max-w-312 mx-auto aboveIpad:p-10 relative flex gap-4 justify-evenly items-center">
         
         {/* --- Item 1: Years of Experience --- */}

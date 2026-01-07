@@ -29,7 +29,7 @@ const Footer = () => {
             <div className="aboveIpad:max-w-312 mx-auto aboveIpad:p- relative text-[#F6F7F8] border- ">
               <div className="container mx-auto">
                 {/* Top Section */}
-                <div className="flex flex-col lg:flex-row justify-between border- border-gray-700 pb-12 mb-12">
+                {/* <div className="flex flex-col lg:flex-row justify-between border- border-gray-700 pb-12 mb-12">
                   <div className="mb-8 lg:mb-0 lg:w-1/2 pr-8">
                     <h2 className="text-4xl sm:text-5xl font-bold text-white mb-4 leading-tight">
                       Let's Make Something Great Work Together
@@ -62,7 +62,7 @@ const Footer = () => {
                   Join our newsletter to get the latest updates & resources
                 </p>
               </div> */}
-                </div>
+                {/* </div> */} 
 
                 {/* Bottom Section */}
                 <div className="flex flex-col lg:flex-row justify-between border-t-1 border-[#F6F7F8]">

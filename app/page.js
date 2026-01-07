@@ -1,14 +1,37 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
+import { ArrowRight } from "iconsax-react"; 
 
 // --- Configuration ---
-const FULL_TEXT = `We completely understand how hard you work to earn & save money by sacrificing a lot of things in your life. But how serious are you when it comes investing your hard earned life savings towards your family’s future financial needs? We respect your hard earned life savings and handle it with utmost care & responsibility.`;
 
-const LOGO_DURATION_MS = 2000; // How long the logo stays visible
-const READ_DELAY_MS = 2500;    // How long to wait after typing finishes before redirect
+const TEXT_SEGMENTS = [
+  {
+    text: "The human mind is a wonderful servant, but a dangerous master.",
+    isHighlight: false,
+    addDoubleBreak: true 
+  },
+  {
+    text: "We understand how hard you work to earn and save money, and the many sacrifices that go into building your life savings. Those savings represent years of effort, discipline and deferred gratification. They deserve to be treated with respect, clarity and integrity.",
+    isHighlight: false,
+    addDoubleBreak: true
+  },
+  {
+    text: "We respect your life savings and handle them with great care and a strong sense of responsibility.",
+    isHighlight: false,
+    addDoubleBreak: false 
+  },
+  {
+    text: " We work only with clients who are willing to understand and accept our investment philosophy. We take on new clients only when they are comfortable with this approach.",
+    isHighlight: true, // Triggers Bold + Green
+    addDoubleBreak: false
+  }
+];
+
+const LOGO_DURATION_MS = 2500; 
+const READ_DELAY_MS = 4000; // Time to wait AFTER typing is totally done
 
 // --- Animation Variants ---
 const containerVariants = {
@@ -16,8 +39,9 @@ const containerVariants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.05, // Adjust speed of typing here
-      delayChildren: 0.2,
+      // CHANGED: Increased to 0.09 for a much slower, easier reading pace
+      staggerChildren: 0.09, 
+      delayChildren: 0.3,
     },
   },
   exit: {
@@ -27,13 +51,13 @@ const containerVariants = {
 };
 
 const wordVariants = {
-  hidden: { opacity: 0, y: 10, filter: "blur(5px)" },
+  hidden: { opacity: 0, y: 8, filter: "blur(4px)" },
   visible: {
     opacity: 1,
     y: 0,
     filter: "blur(0px)",
     transition: {
-      duration: 0.4,
+      duration: 0.8, // Slower fade-in for each word
       ease: "easeOut",
     },
   },
@@ -41,10 +65,22 @@ const wordVariants = {
 
 export default function IntroSplash() {
   const router = useRouter();
-  const [stage, setStage] = useState("logo"); // 'logo' | 'text' | 'complete'
+  const [stage, setStage] = useState("logo"); 
 
-  // Split text into words
-  const words = FULL_TEXT.split(" ");
+  const allWords = useMemo(() => {
+    let flatList = [];
+    TEXT_SEGMENTS.forEach((segment) => {
+      const words = segment.text.split(" ");
+      words.forEach((word, index) => {
+        flatList.push({
+          text: word,
+          isHighlight: segment.isHighlight,
+          isExampleEnd: segment.addDoubleBreak && index === words.length - 1
+        });
+      });
+    });
+    return flatList;
+  }, []);
 
   // 1. Handle Logo Timer
   useEffect(() => {
@@ -54,16 +90,31 @@ export default function IntroSplash() {
     return () => clearTimeout(timer);
   }, []);
 
-  // 2. Handle Redirection (triggered by onAnimationComplete below)
+  // 2. Handle Auto-Redirection
   const handleTypingComplete = () => {
     setTimeout(() => {
       router.push("/home");
     }, READ_DELAY_MS);
   };
 
+  // 3. Manual Skip Handler
+  const handleSkip = () => {
+    router.push("/home");
+  };
+
   return (
-    <div className="min-h-screen bg-[#111B22] flex items-center justify-center p-6 overflow-hidden">
-      <div className="max-w-4xl w-full flex flex-col items-center justify-center">
+    <div className="min-h-screen bg-[#111B22] relative flex items-center justify-center p-6 overflow-hidden">
+      
+      {/* --- SKIP BUTTON --- */}
+      <button 
+        onClick={handleSkip}
+        className="absolute bottom-8 right-8 z-50 flex items-center gap-3 px-6 py-2 rounded-full border border-[#00CE67]/30 text-[#00CE67] hover:bg-[#00CE67] hover:text-[#111B22] transition-all duration-300 group shadow-[0_0_20px_rgba(0,206,103,0.1)]"
+      >
+        <span className="text-xs font-bold tracking-[0.2em] uppercase">Skip Intro</span>
+        <ArrowRight size={18} variant="Bold" className="group-hover:translate-x-1 transition-transform"/>
+      </button>
+
+      <div className="max-w-5xl w-full flex flex-col items-center justify-center">
         
         <AnimatePresence mode="wait">
           
@@ -71,31 +122,28 @@ export default function IntroSplash() {
           {stage === "logo" && (
             <motion.div
               key="logo-stage"
-              initial={{ opacity: 0, scale: 0.8 }}
+              initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 1.1, filter: "blur(10px)" }}
               transition={{ duration: 0.8 }}
               className="flex flex-col items-center"
             >
-              {/* Replace with your actual Logo/SVG */}
               <div className="w-32 h-32 md:w-40 md:h-40 bg-gradient-to-tr from-[#324CEA] to-[#1c2a35] rounded-full border border-[#324CEA]/30 flex items-center justify-center shadow-[0_0_50px_rgba(50,76,234,0.3)] relative">
-                 {/* Inner Pulse Circle */}
                  <motion.div 
                    animate={{ scale: [1, 1.2, 1], opacity: [0.5, 0, 0.5] }}
                    transition={{ duration: 2, repeat: Infinity }}
                    className="absolute inset-0 rounded-full border border-[#324CEA]"
                  />
-                 {/* Mock Icon */}
                  <span className="text-4xl">🚀</span>
               </div>
               
               <motion.p 
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.5 }}
-                className="mt-6 text-[#324CEA] tracking-[0.3em] uppercase text-sm font-medium"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2, duration: 0.5 }}
+                className="mt-8 text-[#324CEA] tracking-[0.3em] uppercase text-xs md:text-sm font-bold"
               >
-                Loading Experience
+                Loading Experience...
               </motion.p>
             </motion.div>
           )}
@@ -111,30 +159,33 @@ export default function IntroSplash() {
               onAnimationComplete={handleTypingComplete}
               className="text-center"
             >
-              <h1 className="text-lg md:text-2xl lg:text-3xl leading-relaxed md:leading-[1.6] text-gray-300 font-light max-w-3xl mx-auto">
-                {words.map((word, index) => {
-                  // Check for keywords to highlight
-                  const isHighlight = ["family", "future", "money", "savings", "life", "care"].some(k => 
-                    word.toLowerCase().includes(k)
-                  );
-
-                  return (
+              <h1 className="text-base md:text-xl lg:text-2xl leading-relaxed md:leading-loose text-gray-300 font-light max-w-5xl">
+                {allWords.map((item, index) => (
+                  <span key={index}>
                     <motion.span
-                      key={index}
                       variants={wordVariants}
-                      className={`inline-block mr-[0.25em] ${isHighlight ? "text-[#324CEA] font-normal" : ""}`}
+                      className={`inline-block mr-[0.3em] ${
+                        item.isHighlight 
+                          ? "text-[#00CE67] font-bold" // Green + Bold
+                          : ""
+                      }`}
                     >
-                      {word}
+                      {item.text}
                     </motion.span>
-                  );
-                })}
+                    
+                    {/* Paragraph Breaks */}
+                    {item.isExampleEnd && (
+                      <span className="block w-full h-8 content-['']" />
+                    )}
+                  </span>
+                ))}
                 
-                {/* Blinking Cursor at the end */}
+                {/* Blinking Cursor */}
                 <motion.span
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ repeat: Infinity, duration: 0.7, repeatType: "reverse" }}
-                  className="inline-block w-[3px] h-[1em] bg-[#324CEA] align-middle ml-1 rounded-full"
+                  className="inline-block w-[2px] h-[1em] bg-[#324CEA] align-middle ml-1 rounded-full"
                 />
               </h1>
             </motion.div>
