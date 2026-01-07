@@ -2,123 +2,159 @@
 
 import React from "react";
 import { motion } from "framer-motion";
+import { TrendingUp, ShieldCheck, BrainCircuit } from "lucide-react";
 
-const processes = [
+// --- Data Pillars ---
+const pillars = [
   {
-    step: "01",
-    title: "Discovery & Audit",
-    description: "We begin with a clinical audit of your existing assets, identifying hidden risks, overlapping correlations, and unnecessary fee layers.",
-    tag: "Diagnosis"
+    id: "01",
+    tag: "Time & Discipline",
+    title: "Disciplined Compounding",
+    description: "Start early, invest regularly. We leverage time to let compounding generate wealth, ignoring short-term noise.",
+    icon: TrendingUp,
+    colSpan: "lg:col-span-5",
+    bgGradient: "from-blue-50/50 to-white"
   },
   {
-    step: "02",
-    title: "Structural Design",
-    description: "Instead of chasing trends, we build a robust architecture tailored to your liquidity needs and long-term capital preservation goals.",
-    tag: "Architecture"
+    id: "02",
+    tag: "Focus & Clarity",
+    title: "Strategic Simplicity",
+    description: "We resist the urge to tinker. Avoiding complex, fashionable products minimizes errors and maximizes clarity.",
+    icon: ShieldCheck,
+    colSpan: "lg:col-span-7",
+    bgGradient: "from-indigo-50/50 to-white"
   },
   {
-    step: "03",
-    title: "Disciplined Deployment",
-    description: "Execution is staggered to minimize timing risk. We deploy capital into vetted instruments with a focus on net-of-tax efficiency.",
-    tag: "Execution"
-  },
-  {
-    step: "04",
-    title: "Ongoing Vigilance",
-    description: "Market conditions change, but your strategy shouldn't. We monitor and rebalance strictly to maintain your target risk profile.",
-    tag: "Management"
+    id: "03",
+    tag: "Mindset Guardrails",
+    title: "Behavioral Management",
+    description: "Our primary goal is ensuring emotional impulses don't make you your own worst enemy during market volatility.",
+    icon: BrainCircuit,
+    colSpan: "lg:col-span-12", // Full width at bottom for emphasis
+    bgGradient: "from-violet-50/50 to-white"
   }
 ];
 
-export default function HowWeWork() {
+// --- Animation Variants ---
+const gridContainerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.15,
+      delayChildren: 0.2
+    }
+  }
+};
+
+// Spring animation for a "pop" effect
+const bentoItemVariants = {
+  hidden: { opacity: 0, y: 50, scale: 0.9 },
+  visible: { 
+    opacity: 1, 
+    y: 0, 
+    scale: 1,
+    transition: { type: "spring", stiffness: 100, damping: 15 }
+  }
+};
+
+export default function HowWeWorkBento() {
   return (
-    <section className="relative py-24 md:py-48 bg-white overflow-hidden">
+    <section className="relative py-24 md:py-32 bg-[#F8F9FB] overflow-hidden font-sans px-6 md:px-12">
       
-      {/* --- Glossy Background Utils --- */}
-      <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-[#324CEA]/5 to-transparent pointer-events-none" />
-      <div className="absolute -top-24 -left-24 w-96 h-96 bg-[#324CEA]/5 rounded-full blur-[100px] pointer-events-none" />
+      {/* --- Ambient Background --- */}
+      <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-[#324CEA]/5 to-transparent pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-full h-1/2 bg-[radial-gradient(ellipse_at_bottom_left,_var(--tw-gradient-stops))] from-[#324CEA]/10 via-transparent to-transparent pointer-events-none" />
 
-      <div className="max-w-[1400px] mx-auto px-6 md:px-12 relative z-10">
-        <div className="flex flex-col lg:flex-row gap-16 lg:gap-24">
-          
-          {/* --- LEFT COLUMN: STICKY HEADER --- */}
-          <div className="lg:w-1/3">
-            <div className="sticky top-32">
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8 }}
-              >
-                <span className="inline-block px-4 py-1.5 rounded-full bg-[#111B22] text-white text-[9px] font-bold uppercase tracking-[0.4em] mb-10 shadow-lg">
-                  The Operating Model
+
+      <div className="max-w-[1200px] mx-auto relative z-10">
+        
+        <motion.div 
+          variants={gridContainerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-6 auto-rows-[minmax(180px,_auto)]"
+        >
+
+          {/* --- BENTO ITEM 1: Header Title Block (Top Left) --- */}
+          <motion.div 
+            variants={bentoItemVariants}
+            className="lg:col-span-7 bg-white p-8 md:p-12 rounded-[2.5rem] shadow-sm flex flex-col justify-end relative overflow-hidden"
+          >
+              <div className="absolute top-6 left-8">
+                <span className="inline-block px-4 py-1.5 rounded-full bg-[#324CEA]/10 text-[#324CEA] text-[10px] font-bold uppercase tracking-[0.3em] border border-[#324CEA]/20">
+                    Our Process
                 </span>
-                
-                <h2 className="text-5xl md:text-7xl font-bold tracking-tighter text-[#111B22] leading-[0.9] mb-12">
-                  How we <br />
-                  <span className="italic font-light text-[#111B22]/20 font-serif">work</span> <br />
-                  for you.
-                </h2>
-                
-                <p className="text-[#111B22]/50 text-xl font-medium leading-relaxed max-w-sm">
-                  A systematic approach designed to eliminate guesswork and replace it with mathematical discipline.
-                </p>
-              </motion.div>
-            </div>
-          </div>
+              </div>
+              <h2 className="text-5xl md:text-7xl font-bold tracking-tighter text-[#111B22] leading-[0.95] mt-12">
+                How we <br />
+                <span className="text-[#324CEA] bg-clip-text bg-gradient-to-r from-[#324CEA] to-indigo-500 text-transparent">work</span>.
+              </h2>
+          </motion.div>
 
-          {/* --- RIGHT COLUMN: GRID STEPS --- */}
-          <div className="lg:w-2/3 grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-24">
-            {processes.map((p, idx) => (
-              <StepCard key={idx} data={p} index={idx} />
-            ))}
-          </div>
+          {/* --- BENTO ITEM 2: The Quote Anchor (High Contrast) --- */}
+          <motion.div 
+            variants={bentoItemVariants}
+            className="lg:col-span-5 bg-[#324CEA] p-10 rounded-[2.5rem] shadow-xl shadow-[#324CEA]/20 flex items-center relative overflow-hidden group"
+          >
+            {/* Decorative Pattern overlay */}
+            <div className="absolute inset-0 opacity-10 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjIiIGZpbGw9IiNGRkZGRkYiLz48L3N2Zz4=')] pattern-bg group-hover:scale-110 transition-transform duration-700" />
+            
+            <p className="text-white text-xl md:text-2xl leading-relaxed font-medium italic relative z-10 font-serif">
+              "We help you manage your own behaviour, so that you do not become your own worst enemy in financial matters."
+            </p>
+          </motion.div>
 
-        </div>
+          {/* --- BENTO CARDS: The 3 Pillars --- */}
+          {pillars.map((item) => (
+            <BentoCard key={item.id} item={item} />
+          ))}
+
+        </motion.div>
       </div>
     </section>
   );
 }
 
-// --- Sub-Component: Step Card ---
-function StepCard({ data, index }) {
+// --- Sub-Component: Individual Bento Card ---
+function BentoCard({ item }) {
+  const Icon = item.icon;
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 50 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.6, delay: index * 0.1, ease: "easeOut" }}
-      className="group relative cursor-default"
+    <motion.div 
+      variants={bentoItemVariants}
+      whileHover={{ scale: 1.02, y: -5 }}
+      className={`${item.colSpan} group relative bg-white rounded-[2.5rem] p-8 shadow-sm hover:shadow-2xl hover:shadow-[#324CEA]/10 transition-all duration-500 overflow-hidden border border-gray-100 flex flex-col justify-between`}
     >
-      {/* Number and Tag Header */}
-      <div className="relative mb-10">
-        {/* Large Background Number */}
-        <div className="text-[120px] font-bold text-[#111B22]/[0.03] leading-none absolute -top-16 -left-8 pointer-events-none group-hover:text-[#324CEA]/10 transition-colors duration-700 select-none">
-          {data.step}
+      {/* Hover Gradient Background */}
+      <div className={`absolute inset-0 bg-gradient-to-br ${item.bgGradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none`} />
+
+      {/* Background Big Number */}
+      <div className="absolute -bottom-10 -right-6 text-[150px] font-black leading-none text-[#111B22]/[0.02] group-hover:text-[#324CEA]/[0.05] transition-colors duration-500 select-none z-0">
+        {item.id}
+      </div>
+
+      {/* Top Section: Tag & Icon */}
+      <div className="relative z-10 flex justify-between items-start mb-6">
+        <div className="flex items-center gap-3">
+            <div className="w-8 h-[2px] bg-[#324CEA]" />
+            <span className="text-xs font-bold uppercase tracking-widest text-[#324CEA]">
+            {item.tag}
+            </span>
         </div>
-        
-        {/* Animated Line & Tag */}
-        <div className="relative flex items-center gap-4">
-          <div className="w-10 h-[1px] bg-[#111B22]/10 group-hover:w-16 group-hover:bg-[#324CEA] transition-all duration-700" />
-          <span className="text-[10px] font-black uppercase tracking-[0.5em] text-[#324CEA]">
-            {data.tag}
-          </span>
+        <div className="w-12 h-12 rounded-2xl bg-[#324CEA]/10 text-[#324CEA] flex items-center justify-center group-hover:scale-110 group-hover:bg-[#324CEA] group-hover:text-white transition-all duration-300">
+            <Icon className="w-6 h-6" />
         </div>
       </div>
 
-      {/* Title with Slide Effect */}
-      <h3 className="text-3xl font-bold text-[#111B22] mb-6 tracking-tight group-hover:translate-x-2 transition-transform duration-500">
-        {data.title}
-      </h3>
-
-      {/* Description */}
-      <p className="text-[#111B22]/60 text-lg leading-relaxed font-light">
-        {data.description}
-      </p>
-
-      {/* Bottom Animated Border */}
-      <div className="mt-10 h-[2px] w-full bg-[#111B22]/5 relative overflow-hidden rounded-full">
-        <div className="absolute inset-0 bg-[#324CEA] -translate-x-full group-hover:translate-x-0 transition-transform duration-1000 ease-out" />
+      {/* Bottom Section: Content */}
+      <div className="relative z-10 mt-auto">
+        <h3 className="text-2xl font-bold text-[#111B22] mb-3 group-hover:text-[#324CEA] transition-colors duration-300">
+            {item.title}
+        </h3>
+        <p className="text-[#111B22]/70 text-lg leading-relaxed font-medium max-w-xl">
+            {item.description}
+        </p>
       </div>
     </motion.div>
   );
