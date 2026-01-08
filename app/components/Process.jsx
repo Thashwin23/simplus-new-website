@@ -8,26 +8,28 @@ const processSteps = [
   {
     id: 1,
     number: "01",
-    tag: "$14M FUND RAISED",
-    title: "Recent Financial Transactions",
-    desc: "Real-time reporting and granular breakdowns of every instrument in your portfolio. We believe seeing is believing.",
-    footer: "Latest Financial Transactions Summary Report",
+    tag: "INVESTOR VERIFICATION",
+    title: "Set Up Your Investor Profile",
+    desc: "Provide your essential personal, tax, and financial details to create your investor profile.",
+    footer:
+      "This allows Simplus to verify your account and ensure every investment aligns with regulatory requirements",
   },
   {
     id: 2,
     number: "02",
-    tag: "INSTANT PAYMENTS",
-    title: "Instant Processing",
-    desc: "Selection based strictly on client-fit. We eliminate incentives that often skew traditional wealth management.",
-    footer: "Instant processing makes business smoother",
+    tag: "SECURE BANK LINKING",
+    title: "Link Your Bank Account",
+    desc: "Connect your bank account securely to enable seamless deposits, withdrawals, and SIP payments.",
+    footer:
+      "Your information is protected using industry-grade encryption and verification standards.",
   },
   {
     id: 3,
     number: "03",
-    tag: "PREDICTABLE PRICING",
-    title: "Budgeting Made Easy",
-    desc: "Tireless reduction of transaction overheads and management costs, ensuring capital works for you, not the system.",
-    footer: "Predictable pricing makes budgeting easier",
+    tag: "START INVESTING",
+    title: "Make Your First Investment",
+    desc: "Choose a plan or fund that fits your goals, review the details, and confirm your investment.",
+    footer: "Once completed, your portfolio is live and ready to grow.",
     hasButton: true,
   },
 ];
@@ -47,7 +49,11 @@ export default function Process() {
     offset: ["start start", "end end"],
   });
 
-  const smoothProgress = useSpring(scrollYProgress, { damping: 15, mass: 0.27, stiffness: 55 });
+  const smoothProgress = useSpring(scrollYProgress, {
+    damping: 15,
+    mass: 0.27,
+    stiffness: 55,
+  });
 
   useEffect(() => {
     const unsubscribe = smoothProgress.on("change", (latest) => {
@@ -67,19 +73,19 @@ export default function Process() {
     <section className="bg-[#111B22] relative p-16">
       {/* Premium Background Mesh */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-         <div className="absolute top-[10%] left-[-10%] w-[40vw] h-[40vw] bg-[#324CEA]/5 rounded-full blur-[100px]" />
-         <div className="absolute bottom-[20%] right-[-5%] w-[30vw] h-[30vw] bg-[#00CE67]/5 rounded-full blur-[100px]" />
+        <div className="absolute top-[10%] left-[-10%] w-[40vw] h-[40vw] bg-[#324CEA]/5 rounded-full blur-[100px]" />
+        <div className="absolute bottom-[20%] right-[-5%] w-[30vw] h-[30vw] bg-[#00CE67]/5 rounded-full blur-[100px]" />
       </div>
 
-      <div ref={containerRef} className="max-w-[1400px] mx-auto px-6 md:px-12 relative z-10">
+      <div
+        ref={containerRef}
+        className="max-w-[1400px] mx-auto px-6 md:px-12 relative z-10"
+      >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          
           {/* --- LEFT COLUMN: STICKY IMAGE --- */}
           <div className="lg:col-span-6 hidden lg:flex sticky top-[15vh] h-[70vh] items-center justify-center">
-            
             {/* Professional Image Container with Padding & Double Border */}
             <div className="relative w-full aspect-square max-h-[550px] rounded-[2rem] p-3 border border-white/10 bg-white/5 backdrop-blur-2xl shadow-2xl ring-1 ring-white/5">
-              
               {/* Inner Frame */}
               <div className="relative w-full h-full rounded-[1.5rem] overflow-hidden bg-[#0d141b] border border-white/5">
                 <AnimatePresence mode="wait">
@@ -94,11 +100,10 @@ export default function Process() {
                     className="absolute inset-0 w-full h-full object-cover"
                   />
                 </AnimatePresence>
-                
+
                 {/* Subtle Gradient Overlay for Depth */}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#111B22]/50 to-transparent pointer-events-none" />
               </div>
-
             </div>
           </div>
 
@@ -106,15 +111,14 @@ export default function Process() {
           <div className="lg:col-span-6">
             <div className="flex flex-col">
               {processSteps.map((step) => (
-                <StepCard 
-                  key={step.id} 
-                  data={step} 
-                  isActive={activeStep === step.id} 
+                <StepCard
+                  key={step.id}
+                  data={step}
+                  isActive={activeStep === step.id}
                 />
               ))}
             </div>
           </div>
-
         </div>
       </div>
     </section>
@@ -127,19 +131,23 @@ function StepCard({ data, isActive }) {
     // Reduced height from min-h-screen to h-[70vh] to reduce space
     <div className="h-[70vh] flex flex-col justify-center">
       <motion.div
-        animate={{ 
+        animate={{
           opacity: isActive ? 1 : 0.2, // Lower opacity for inactive to make active pop
           x: isActive ? 0 : 30, // Subtle slide
-          scale: isActive ? 1 : 0.98 // Subtle scale
+          scale: isActive ? 1 : 0.98, // Subtle scale
         }}
         transition={{ duration: 0.5, ease: "easeOut" }}
-        className={`group relative pl-8 border-l-2 ${isActive ? 'border-[#324CEA]' : 'border-white/5'}`}
+        className={`group relative pl-8 border-l-2 ${
+          isActive ? "border-[#324CEA]" : "border-white/5"
+        }`}
       >
         {/* 1. Number */}
         <div className="flex items-center gap-4 mb-6">
-          <span 
+          <span
             className={`text-6xl font-light tracking-tighter transition-colors duration-500 ${
-              isActive ? "text-[#324CEA] drop-shadow-[0_0_15px_rgba(50,76,234,0.4)]" : "text-white/10"
+              isActive
+                ? "text-[#324CEA] drop-shadow-[0_0_15px_rgba(50,76,234,0.4)]"
+                : "text-white/10"
             }`}
           >
             {data.number}
@@ -148,14 +156,22 @@ function StepCard({ data, isActive }) {
 
         {/* 2. Tag */}
         <div className="text-[#00CE67] font-bold text-xs tracking-[0.3em] uppercase mb-4 flex items-center gap-2">
-          <span className={`block w-8 h-[1px] ${isActive ? 'bg-[#00CE67]' : 'bg-white/10'}`}></span>
+          <span
+            className={`block w-8 h-[1px] ${
+              isActive ? "bg-[#00CE67]" : "bg-white/10"
+            }`}
+          ></span>
           {data.tag}
         </div>
 
         {/* 3. Title - Flashier Gradient */}
-        <h3 className={`text-4xl md:text-5xl font-bold mb-6 leading-tight tracking-tight ${
-            isActive ? "bg-clip-text text-transparent bg-gradient-to-r from-white via-white to-white/70" : "text-white"
-        }`}>
+        <h3
+          className={`text-4xl md:text-5xl font-bold mb-6 leading-tight tracking-tight ${
+            isActive
+              ? "bg-clip-text text-transparent bg-gradient-to-r from-white via-white to-white/70"
+              : "text-white"
+          }`}
+        >
           {data.title}
         </h3>
 
@@ -166,21 +182,29 @@ function StepCard({ data, isActive }) {
 
         {/* 5. Footer / Button */}
         {data.hasButton ? (
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: isActive ? 1 : 0, y: isActive ? 0 : 10 }}
           >
-             <p className="text-white text-sm capitalize font-medium mb-4">{data.footer}</p>
-             
-             <button className="group/btn relative px-8 py-4 bg-transparent border border-[#324CEA] text-white rounded-full text-xs font-bold uppercase tracking-widest overflow-hidden transition-all hover:border-[#42F5B0]">
-               <div className="absolute inset-0 bg-gradient-to-r from-[#3A41C8] via-[#8E2DE2] to-[#42F5B0] opacity-20 group-hover/btn:opacity-100 transition-opacity duration-300" />
-               <span className="relative z-10">Go to App</span>
-             </button>
+            <p className="text-white text-sm capitalize font-medium mb-4">
+              {data.footer}
+            </p>
+
+            <button className="group/btn relative px-8 py-4 bg-transparent border border-[#324CEA] text-white rounded-full text-xs font-bold uppercase tracking-widest overflow-hidden transition-all hover:border-[#42F5B0]">
+              <div className="absolute inset-0 bg-gradient-to-r from-[#3A41C8] via-[#8E2DE2] to-[#42F5B0] opacity-20 group-hover/btn:opacity-100 transition-opacity duration-300" />
+              <span className="relative z-10">Go to App</span>
+            </button>
           </motion.div>
         ) : (
           <div className="flex items-center gap-3 text-gray-300 text-xs font-bold tracking-wider uppercase">
-             <div className={`w-2 h-2 rounded-full ${isActive ? 'bg-[#324CEA] shadow-[0_0_10px_#324CEA]' : 'bg-gray-600'}`} />
-             {data.footer}
+            <div
+              className={`w-2 h-2 rounded-full ${
+                isActive
+                  ? "bg-[#324CEA] shadow-[0_0_10px_#324CEA]"
+                  : "bg-gray-600"
+              }`}
+            />
+            {data.footer}
           </div>
         )}
       </motion.div>

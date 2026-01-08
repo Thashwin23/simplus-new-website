@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowRight, CheckCircle2 } from "lucide-react"; // Using Lucide for clean icons
+import { ArrowRight, CheckCircle2, Star, ShieldCheck } from "lucide-react";
 
 // --- DATA CONFIGURATION ---
 
@@ -30,7 +30,7 @@ const mentorsTrainersData = [
     role: "Mentor & Trainer",
     image: "/assets/teams/Amit Trivedi - Mentor & Trainer.jpg",
     bio: "Renowned financial trainer specializing in behavioral finance and investment psychology.",
-    objectPosition: "center 40%", 
+    objectPosition: "center 40%",
   },
   {
     name: "Harish Rao",
@@ -106,7 +106,8 @@ const consultantsData = [
   {
     name: "Russel",
     role: "IT Consultant",
-    image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=400", 
+    image:
+      "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=400",
     bio: "Strategic technology consulting to optimize digital workflows.",
   },
 ];
@@ -134,123 +135,160 @@ const cardVariants = {
 
 const imageHoverVariants = {
   rest: { scale: 1, filter: "grayscale(10%)" },
-  hover: { 
-    scale: 1.1, 
+  hover: {
+    scale: 1.1,
     filter: "grayscale(0%)",
-    transition: { duration: 0.5, ease: "easeOut" }
+    transition: { duration: 0.5, ease: "easeOut" },
   },
 };
 
 const overlayVariants = {
-  rest: { y: "100%" }, 
-  hover: { 
-    y: 0, 
-    transition: { duration: 0.4, ease: [0.33, 1, 0.68, 1] } 
+  rest: { y: "100%" },
+  hover: {
+    y: 0,
+    transition: { duration: 0.4, ease: [0.33, 1, 0.68, 1] },
   },
 };
 
 export default function OurTeam() {
   return (
-    <div className="w-full min-h-screen bg-white pb-20 overflow-hidden relative z-10">
+    <div className="w-full min-h-screen bg-white pb-20 overflow-hidden relative z-10 font-sans">
       <div className="max-w-[1400px] mx-auto relative mt-20 px-6 md:px-12">
-        
         {/* --- MAIN HEADER --- */}
         <div className="mb-20 flex flex-col lg:flex-row lg:items-end justify-between gap-10 border-b border-gray-100 pb-10">
           <div className="relative pl-6 md:pl-8 border-l-4 border-[#324CEA]">
-             <motion.div
-               initial={{ opacity: 0, x: -20 }}
-               whileInView={{ opacity: 1, x: 0 }}
-               viewport={{ once: true }}
-               transition={{ duration: 0.6 }}
-             >
-                <span className="block text-[#324CEA] font-bold tracking-[0.3em] text-xs uppercase mb-4">
-                  The People
-                </span>
-                <h1 className="text-5xl md:text-7xl font-bold text-[#111B22] leading-[0.9] tracking-tighter">
-                  Our <br/> Team.
-                </h1>
-             </motion.div>
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+            >
+              <span className="block text-[#324CEA] font-bold tracking-[0.3em] text-xs uppercase mb-4">
+                The People
+              </span>
+              <h1 className="text-5xl md:text-7xl font-bold text-[#111B22] leading-[0.9] tracking-tighter">
+                Our <br /> Team.
+              </h1>
+            </motion.div>
           </div>
-          <motion.div 
-             initial={{ opacity: 0, y: 20 }}
-             whileInView={{ opacity: 1, y: 0 }}
-             viewport={{ once: true }}
-             transition={{ duration: 0.6, delay: 0.2 }}
-             className="max-w-xl"
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="max-w-xl"
           >
             <p className="text-xl md:text-2xl text-gray-500 font-light leading-relaxed">
-               Meet the minds behind the mission. <span className="text-[#111B22] font-medium">A collective of experts</span> dedicated to securing your financial legacy.
+              Meet the minds behind the mission.{" "}
+              <span className="text-[#111B22] font-medium">
+                A collective of experts
+              </span>{" "}
+              dedicated to securing your financial legacy.
             </p>
           </motion.div>
         </div>
 
+        {/* 1. Mentors & Associates */}
+        <SectionGrid
+          title="Mentors & Associates"
+          data={mentorsAssociatesData}
+        />
+
         {/* --- NEW SECTION: COLACO & ARANHA --- */}
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="bg-gray-50 rounded-3xl p-8 md:p-12 mb-24 border border-gray-100"
+          className="bg-[#F8F9FA] rounded-[3rem] p-8 md:p-14 mb-24 border border-gray-100 relative overflow-hidden shadow-lg"
         >
-          <div className="flex flex-col lg:flex-row gap-12">
-            
-            {/* Left Column: Intro */}
-            <div className="lg:w-1/2">
-              <div className="flex items-center gap-3 mb-6">
+          {/* Subtle decoration */}
+          <div className="absolute top-0 right-0 w-64 h-64 bg-[#324CEA]/5 rounded-bl-full pointer-events-none" />
+
+          <div className="relative z-10">
+            {/* Header */}
+            <div className="mb-10 max-w-3xl">
+              <div className="flex items-center gap-3 mb-4">
                 <div className="w-8 h-[2px] bg-[#324CEA]"></div>
-                <span className="text-[#324CEA] font-bold tracking-widest text-xs uppercase">Strategic Partners</span>
+                <span className="text-[#324CEA] font-bold tracking-widest text-xs uppercase">
+                  Strategic Partners
+                </span>
               </div>
-              <h2 className="text-3xl font-bold text-[#111B22] mb-6">Colaco & Aranha</h2>
-              <p className="text-gray-600 text-lg leading-relaxed mb-6">
-                A reputed investment services firm in Mangalore, Colaco & Aranha keeps things clear, honest, and simple. Since 1985, the firm has been:
+              <h2 className="text-3xl md:text-4xl font-bold text-[#111B22] mb-6">
+                Colaco & Aranha
+              </h2>
+              <p className="text-gray-600 text-lg md:text-xl leading-relaxed">
+                Colaco & Aranha is a reputed investment services firm in
+                Mangalore, which keeps things clear, honest and simple. Since
+                1985, the firm has been:
               </p>
-              <ul className="space-y-4 mb-8">
-                <li className="flex gap-3 text-gray-700">
-                  <CheckCircle2 className="w-5 h-5 text-[#324CEA] shrink-0 mt-1" />
-                  <span className="text-sm md:text-base">Providing simple, practical, ethical guidance based solely on the client’s interest.</span>
-                </li>
-                <li className="flex gap-3 text-gray-700">
-                  <CheckCircle2 className="w-5 h-5 text-[#324CEA] shrink-0 mt-1" />
-                  <span className="text-sm md:text-base">Empowering common investors through financial literacy and responsibility.</span>
-                </li>
-              </ul>
-              
-              {/* Button Link */}
-              <a 
-                href="https://colacoaranha.in/" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-white bg-[#324CEA] hover:bg-[#283cc4] px-6 py-3 rounded-full text-sm font-bold tracking-wide transition-all group"
-              >
-                Visit Colaco & Aranha
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </a>
             </div>
 
-            {/* Right Column: Services List */}
-            <div className="lg:w-1/2 bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
-              <h3 className="text-xl font-bold text-[#111B22] mb-6 border-b pb-4">The firm’s guidance services are:</h3>
-              <ul className="space-y-5">
-                {[
-                  "Based on expertise, which is constantly upgraded.",
-                  "Not just competent but also honest. It’s always ‘client-first’.",
-                  "Focussed on quality-driven and long-term investors.",
-                  "Completely non-intrusive. No sales calls. No marketing team.",
-                  "Professional, transparent and accountable."
-                ].map((item, idx) => (
-                  <li key={idx} className="flex gap-4 items-start">
-                    <div className="w-1.5 h-1.5 rounded-full bg-[#324CEA] mt-2.5 shrink-0"></div>
-                    <span className="text-gray-600 text-sm md:text-base leading-relaxed">{item}</span>
+            <div className="grid lg:grid-cols-2 gap-12">
+              {/* Left Col: Core Values */}
+              <div className="bg-white p-8 rounded-3xl shadow-sm border border-gray-100">
+                <ul className="space-y-6">
+                  <li className="flex gap-4">
+                    <div className="w-10 h-10 rounded-full bg-[#324CEA]/10 flex items-center justify-center text-[#324CEA] shrink-0">
+                      <Star className="w-5 h-5" />
+                    </div>
+                    <p className="text-gray-700 text-base md:text-lg leading-relaxed">
+                      Providing simple, practical, ethical guidance solely based
+                      on the single most important criterion:{" "}
+                      <strong className="text-[#111B22]">
+                        the client’s interest.
+                      </strong>
+                    </p>
                   </li>
-                ))}
-              </ul>
-            </div>
+                  <li className="flex gap-4">
+                    <div className="w-10 h-10 rounded-full bg-[#324CEA]/10 flex items-center justify-center text-[#324CEA] shrink-0">
+                      <ShieldCheck className="w-5 h-5" />
+                    </div>
+                    <p className="text-gray-700 text-base md:text-lg leading-relaxed">
+                      Empowering common investors through financial literacy and
+                      financial responsibility.
+                    </p>
+                  </li>
+                </ul>
 
+                <div className="mt-8 pt-6 border-t border-gray-100">
+                  <a
+                    href="https://colacoaranha.in/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-[#324CEA] hover:text-[#1e2a9e] text-sm font-bold tracking-wide uppercase group"
+                  >
+                    Visit Website
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  </a>
+                </div>
+              </div>
+
+              {/* Right Col: Guidance Services */}
+              <div>
+                <h3 className="text-xl font-bold text-[#111B22] mb-6">
+                  The firm’s guidance services are:
+                </h3>
+                <ul className="space-y-4">
+                  {[
+                    "Based on expertise, which is constantly upgraded. The firm is equipped to handle most problems a common investor could face.",
+                    "Not just competent but also honest. It’s always ‘client-first’.",
+                    "Focussed on quality-driven and long-term investors. The firm does not entertain speculators.",
+                    "Completely non-intrusive. No sales calls. No referral requests. In fact, Colaco & Aranha has never had a marketing team.",
+                    "Professional, transparent and accountable.",
+                  ].map((item, idx) => (
+                    <li key={idx} className="flex gap-4 items-start group">
+                      <CheckCircle2 className="w-5 h-5 text-[#324CEA] mt-1 shrink-0 group-hover:scale-110 transition-transform" />
+                      <span className="text-gray-600 leading-relaxed text-base">
+                        {item}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </div>
         </motion.div>
-
-        {/* 1. Mentors & Associates */}
-        <SectionGrid title="Mentors & Associates" data={mentorsAssociatesData} />
 
         {/* 2. Mentors & Trainers */}
         <SectionGrid title="Mentors & Trainers" data={mentorsTrainersData} />
@@ -263,10 +301,17 @@ export default function OurTeam() {
 
         {/* 5. Partners & Consultants (Split Grid) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-16 mt-24 border-t border-gray-100 pt-16">
-          <SectionGrid title="Technology Partners" data={techPartnersData} isNested={true} />
-          <SectionGrid title="IT Consultants" data={consultantsData} isNested={true} />
+          <SectionGrid
+            title="Technology Partners"
+            data={techPartnersData}
+            isNested={true}
+          />
+          <SectionGrid
+            title="IT Consultants"
+            data={consultantsData}
+            isNested={true}
+          />
         </div>
-
       </div>
     </div>
   );
@@ -291,8 +336,8 @@ function SectionGrid({ title, data, isNested = false }) {
         whileInView="visible"
         viewport={{ once: true, margin: "-100px" }}
         className={`grid gap-8 justify-items-center ${
-          isNested 
-            ? "grid-cols-1 sm:grid-cols-2" 
+          isNested
+            ? "grid-cols-1 sm:grid-cols-2"
             : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
         }`}
       >
@@ -313,38 +358,48 @@ function TeamCard({ member }) {
       whileHover={{ y: -8, transition: { duration: 0.3 } }}
       className="w-full max-w-[320px] bg-white rounded-2xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 hover:shadow-[0_8px_30px_rgb(50,76,234,0.12)] transition-shadow duration-300"
     >
-      <motion.div 
+      <motion.div
         className="relative w-full h-[360px] overflow-hidden bg-gray-100 cursor-pointer"
         initial="rest"
-        whileHover="hover" 
+        whileHover="hover"
         animate="rest"
       >
-        <motion.div className="relative w-full h-full" variants={imageHoverVariants}>
+        <motion.div
+          className="relative w-full h-full"
+          variants={imageHoverVariants}
+        >
           <Image
             src={member.image}
             alt={member.name}
             fill
-            unoptimized 
-            className="object-cover" 
+            unoptimized
+            className="object-cover"
             style={{ objectPosition: imgPosition }}
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             onError={(e) => {}}
           />
         </motion.div>
-        
-        <motion.div 
+
+        {/* UPDATED OVERLAY: Theme Blue Gradient */}
+        <motion.div
           variants={overlayVariants}
-          className="absolute inset-0 bg-gradient-to-t from-[#111B22] via-[#111B22]/95 to-[#324CEA]/80 p-6 flex flex-col justify-center items-center text-center z-10"
+          className="absolute inset-0 bg-gradient-to-br from-[#324CEA] to-[#1e2a9e] p-6 flex flex-col justify-center items-center text-center z-10 opacity-95"
         >
           <h4 className="text-white text-xl font-bold mb-2">{member.name}</h4>
-          <div className="w-8 h-1 bg-white/30 rounded-full mb-3"></div>
-          <p className="text-gray-200 text-sm leading-relaxed font-medium">{member.bio}</p>
+          <div className="w-8 h-1 bg-white/40 rounded-full mb-4"></div>
+          <p className="text-white text-sm leading-relaxed font-medium">
+            {member.bio}
+          </p>
         </motion.div>
       </motion.div>
 
       <div className="p-6 text-center relative bg-white z-20">
-        <h4 className="text-xl font-bold text-[#111B22] mb-1 group-hover:text-[#324CEA] transition-colors">{member.name}</h4>
-        <p className="text-sm font-bold text-gray-400 uppercase tracking-wider">{member.role}</p>
+        <h4 className="text-xl font-bold text-[#111B22] mb-1 group-hover:text-[#324CEA] transition-colors">
+          {member.name}
+        </h4>
+        <p className="text-sm font-bold text-gray-400 uppercase tracking-wider">
+          {member.role}
+        </p>
       </div>
     </motion.div>
   );
