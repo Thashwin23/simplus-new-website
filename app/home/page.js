@@ -6,6 +6,7 @@ import IntroCard from "../components/Intro/IntroCard";
 import ExpectedReturns from "../components/ExpectedReturn";
 import ProcessForMobile from "../components/ProcessForMobile";
 import HowWeWork from "../components/HowWeWork";
+import PartnerSlider from "../components/LogoPartners";
 
 export default function Home() {
   return (
@@ -18,6 +19,7 @@ export default function Home() {
       <HowWeWork/>
       <Process />
       <ProcessForMobile />
+      <PartnerSlider/>
       {/* <DetailedProcess /> */}
       {/* <ExpectedReturns /> */}
     </div>
