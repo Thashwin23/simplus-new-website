@@ -1,115 +1,203 @@
-import React, { useState } from "react";
-// Removed unused 'next/image' import for this component
-// import Image from "next/image"; 
+"use client";
 
-// Mock data for the FAQs
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Plus, Minus, MessageCircleQuestion } from "lucide-react";
+
+// --- Mock Data ---
 const faqData = [
   {
-    q: "A certain question about the app and how does it work",
-    a: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed euismod, nisl quis tempor aliquam, nunc nisl G-dignissim, nec G-dignissim nunc G-dignissim. Nulla facilisi. Sed G-dignissim, nisl quis tempor aliquam, nunc nisl G-dignissim, nec G-dignissim nunc G-dignissim.",
+    id: 1,
+    q: "How does the investment verification process work?",
+    a: "We verify your identity using PAN and Aadhaar details to ensure compliance with regulatory standards. This process is seamless and ensures your investments are secure.",
   },
   {
-    q: "A certain question about the app and how does it work",
-    a: "Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vestibulum tortor quam, feugiat vitae, ultricies eget, tempor sit amet, ante. Donec eu libero sit amet quam egestas semper. Aenean ultricies mi vitae est. Mauris placerat eleifend leo.",
+    id: 2,
+    q: "Is my bank account information secure?",
+    a: "Absolutely. We use industry-grade encryption (AES-256) to link your bank account. We do not store your banking login credentials, and the link is used solely for secure deposits and withdrawals.",
   },
   {
-    q: "A certain question about the app and how does it work",
-    a: "Fusce G-dignissim, nisl quis tempor aliquam, nunc nisl G-dignissim, nec G-dignissim nunc G-dignissim. Nulla facilisi. Sed G-dignissim, nisl quis tempor aliquam, nunc nisl G-dignissim, nec G-dignissim nunc G-dignissim.",
+    id: 3,
+    q: "Can I withdraw my money at any time?",
+    a: "Yes, most of our investment plans offer high liquidity. You can request a withdrawal at any time, and the funds will be credited to your linked bank account within 1-3 business days.",
   },
   {
-    q: "A certain question about the app and how does it work",
-    a: "Donec sed odio dui. Cras justo odio, G-dignissim vel, G-dignissim nec, G-dignissim G-dignissim, G-dignissim. Nulla vitae elit libero, a pharetra augue. G-dignissim G-dignissim G-dignissim. G-dignissim G-dignissim G-dignissim.",
+    id: 4,
+    q: "What kind of returns can I expect?",
+    a: "We aim for optimum returns by balancing risk and reward. While past performance is not a guarantee of future results, our philosophy focuses on beating inflation and generating long-term wealth.",
   },
   {
-    q: "A" + " certain question about the app and how does it work",
-    a: "Integer posuere erat a ante venenatis G-dignissim posuere velit aliquet. Cras justo odio, G-dignissim vel, G-dignissim nec, G-dignissim G-dignissim, G-dignissim. Nulla vitae elit libero, a pharetra augue.",
+    id: 5,
+    q: "Do you offer advisory services for beginners?",
+    a: "Yes! Our platform is designed for both beginners and experts. We provide guided investment paths, educational resources, and behavioral coaching to help you avoid common financial pitfalls.",
   },
 ];
 
-/**
- * A single FAQ item component
- */
-const FaqItem = ({ item, isOpen, onToggle }) => {
-  return (
-    // This is now the main clickable container, replacing the <button>
-    <div
-      onClick={onToggle}
-      className="mb-3 w-full bg-[#D9D9D9] p-6 rounded-lg transition-all duration-300 cursor-pointer"
-    >
-      {/* Header (Question + Icon) */}
-      <div className="w-full flex justify-between items-center text-left">
-        <span className="text-gray-800 font-medium">{item.q}</span>
-        {/* Icon with rotation transition */}
-        <span
-          className={`text-2xl text-gray-600 transition-transform duration-300 ${
-            isOpen ? "rotate-180" : "rotate-0"
-          }`}
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            className="h-5 w-5"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            strokeWidth={2}
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M19 9l-7 7-7-7"
-            />
-          </svg>
-        </span>
-      </div>
-
-      {/* Expandable Content (Answer) - Now INSIDE the gray box */}
-      <div
-        className={`grid overflow-hidden transition-all duration-300 ease-in-out ${
-          isOpen
-            ? "grid-rows-[1fr] opacity-100"
-            : "grid-rows-[0fr] opacity-0"
-        }`}
-      >
-        <div className="overflow-hidden">
-          {/* Answer text with a top border and padding for separation */}
-          <div className="pt-4 mt-4 border-t border-gray-500/50">
-            <p className="text-gray-700">{item.a}</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-};
-
 export default function FAQ() {
-  // State to track the currently open FAQ item
-  const [openIndex, setOpenIndex] = useState(null);
-
-  // Handles toggling the accordion
-  // Sets the new index, or null if the same item is clicked
-  const handleToggle = (index) => {
-    setOpenIndex(openIndex === index ? null : index);
-  };
+  const [openIndex, setOpenIndex] = useState(0);
 
   return (
-    <div className=" w-full min-h-screen bg-[white] max-md:p-4 max-aboveIpad:p-10  pt- overflow-hidden relative border- z-10 ">
-      <div className="aboveIpad:max-w-312 mx-auto aboveIpad:p-10 relative">
-        <div className=" p-4 py-2 border-l-2 border-[#324CEA] text-lg text-[#111B22] mt-10">
-          FAQ
+    <section className="w-full py-24 px-4 md:px-8 bg-white relative overflow-hidden font-sans">
+      {/* --- 1. ANIMATED BACKGROUND BLOBS (Removes "Dullness") --- */}
+      <div className="absolute inset-0 pointer-events-none">
+        <motion.div
+          animate={{
+            x: [0, 100, 0],
+            y: [0, -50, 0],
+            scale: [1, 1.2, 1],
+          }}
+          transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
+          className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#324CEA]/5 rounded-full blur-[100px]"
+        />
+        <motion.div
+          animate={{
+            x: [0, -80, 0],
+            y: [0, 60, 0],
+            scale: [1, 1.3, 1],
+          }}
+          transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
+          className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-[#00CE67]/5 rounded-full blur-[120px]"
+        />
+      </div>
+
+      <div className="max-w-[900px] mx-auto relative z-10">
+        {/* --- Header --- */}
+        <div className="text-center mb-16">
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-50 text-[#324CEA] text-[11px] font-extrabold uppercase tracking-[0.2em] border border-gray-100 mb-6 shadow-sm"
+          >
+            <MessageCircleQuestion className="w-4 h-4" />
+            <span>Support</span>
+          </motion.div>
+
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.1 }}
+            className="text-4xl md:text-6xl font-black text-[#111B22] tracking-tighter mb-4"
+          >
+            Common{" "}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#324CEA] to-blue-400">
+              Questions
+            </span>
+          </motion.h2>
         </div>
 
-        {/* FAQs Section */}
-        <div className="mt-12 flex flex-col items-center w-full">
+        {/* --- FAQ List --- */}
+        <div className="flex flex-col gap-4">
           {faqData.map((item, index) => (
             <FaqItem
-              key={index}
+              key={item.id}
               item={item}
               isOpen={openIndex === index}
-              onToggle={() => handleToggle(index)}
+              onToggle={() => setOpenIndex(openIndex === index ? null : index)}
             />
           ))}
         </div>
       </div>
-    </div>
+    </section>
+  );
+}
+
+/**
+ * Single FAQ Item Component
+ * Uses `layout` prop for smooth physics-based resizing
+ */
+function FaqItem({ item, isOpen, onToggle }) {
+  return (
+    <motion.div
+      layout // KEY: Allows the card to animate its layout changes smoothly
+      onClick={onToggle}
+      initial={false}
+      animate={{
+        backgroundColor: isOpen ? "#FFFFFF" : "#F8F9FB",
+        borderColor: isOpen ? "#324CEA" : "transparent",
+        boxShadow: isOpen
+          ? "0px 10px 40px -10px rgba(50, 76, 234, 0.15)"
+          : "none",
+      }}
+      transition={{ duration: 0.3 }}
+      className={`relative border-2 rounded-[1.5rem] overflow-hidden cursor-pointer group ${
+        !isOpen && "hover:bg-gray-100"
+      }`}
+    >
+      {/* Question Header */}
+      <motion.div
+        layout
+        className="p-6 md:p-8 flex items-center justify-between gap-6"
+      >
+        <h3
+          className={`text-lg md:text-xl font-bold leading-tight transition-colors duration-300 ${
+            isOpen ? "text-[#324CEA]" : "text-[#111B22]"
+          }`}
+        >
+          {item.q}
+        </h3>
+
+        {/* Animated Icon Button */}
+        <div className="shrink-0 relative w-10 h-10">
+          <motion.div
+            className={`absolute inset-0 rounded-full flex items-center justify-center border-2 transition-colors duration-300 ${
+              isOpen
+                ? "bg-[#324CEA] border-[#324CEA] text-white"
+                : "bg-white border-gray-200 text-gray-400 group-hover:border-[#324CEA]/50"
+            }`}
+          >
+            <AnimatePresence mode="wait">
+              {isOpen ? (
+                <motion.div
+                  key="minus"
+                  initial={{ rotate: -90, opacity: 0 }}
+                  animate={{ rotate: 0, opacity: 1 }}
+                  exit={{ rotate: 90, opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <Minus className="w-5 h-5" strokeWidth={3} />
+                </motion.div>
+              ) : (
+                <motion.div
+                  key="plus"
+                  initial={{ rotate: 90, opacity: 0 }}
+                  animate={{ rotate: 0, opacity: 1 }}
+                  exit={{ rotate: -90, opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <Plus className="w-5 h-5" strokeWidth={3} />
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </motion.div>
+        </div>
+      </motion.div>
+
+      {/* Answer Content */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.3, ease: "easeInOut" }}
+          >
+            <div className="px-6 md:px-8 pb-8 pt-0">
+              {/* Decorative Line */}
+              <motion.div
+                initial={{ width: 0 }}
+                animate={{ width: "100%" }}
+                transition={{ duration: 0.5, delay: 0.1 }}
+                className="h-[1px] bg-gradient-to-r from-[#324CEA]/20 to-transparent mb-4"
+              />
+              <p className="text-gray-600 text-base md:text-lg leading-relaxed font-medium">
+                {item.a}
+              </p>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.div>
   );
 }

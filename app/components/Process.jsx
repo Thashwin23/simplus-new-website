@@ -35,9 +35,9 @@ const processSteps = [
 ];
 
 const images = [
-  "https://cdn.prod.website-files.com/66d6a25ba3bc1b022680b482/673c8c15c1c5f4360d91f348_Group%201000001864%20(1)%20(2).webp",
-  "https://cdn.prod.website-files.com/66d6a25ba3bc1b022680b482/675011fdb28eb4eb17e26990_Group%201000001864-p-800.webp",
-  "https://cdn.prod.website-files.com/66d6a25ba3bc1b022680b482/675011f90a98c4f3e63dac23_Group%201009002492.webp",
+  "/assets/investments/investor-profile.png",
+  "/assets/investments/link-bank-account.png",
+  "/assets/investments/new-investment.png",
 ];
 
 export default function Process() {
@@ -50,17 +50,16 @@ export default function Process() {
   });
 
   const smoothProgress = useSpring(scrollYProgress, {
-    damping: 15,
-    mass: 0.27,
-    stiffness: 55,
+    damping: 20,
+    mass: 0.1,
+    stiffness: 100,
   });
 
   useEffect(() => {
     const unsubscribe = smoothProgress.on("change", (latest) => {
-      // Adjusted thresholds for tighter scrolling
-      if (latest < 0.5) {
+      if (latest < 0.3) {
         setActiveStep(1);
-      } else if (latest < 0.6) {
+      } else if (latest < 0.65) {
         setActiveStep(2);
       } else {
         setActiveStep(3);
@@ -70,46 +69,85 @@ export default function Process() {
   }, [smoothProgress]);
 
   return (
-    <section className="bg-[#111B22] relative p-16">
+    <section className="bg-[#111B22] relative py-24 md:py-32">
       {/* Premium Background Mesh */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-        <div className="absolute top-[10%] left-[-10%] w-[40vw] h-[40vw] bg-[#324CEA]/5 rounded-full blur-[100px]" />
+        <div className="absolute top-[10%] left-[-10%] w-[40vw] h-[40vw] bg-[#324CEA]/5 rounded-full blur-[120px]" />
         <div className="absolute bottom-[20%] right-[-5%] w-[30vw] h-[30vw] bg-[#00CE67]/5 rounded-full blur-[100px]" />
       </div>
 
-      <div
-        ref={containerRef}
-        className="max-w-[1400px] mx-auto px-6 md:px-12 relative z-10"
-      >
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <div className="max-w-[1400px] mx-auto px-6 md:px-12 relative z-10">
+        {/* --- HEADING SECTION --- */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+          className="mb-24 md:pl-8 border-l-4 border-[#324CEA]"
+        >
+          <span className="block text-[#324CEA] font-bold tracking-[0.3em] text-xs uppercase mb-4">
+            How it works
+          </span>
+          <h2 className="text-5xl md:text-6xl font-bold text-white tracking-tight leading-[1.1]">
+            Seamless Investing <br />
+            <span className="text-gray-500">in 3 Simple Steps.</span>
+          </h2>
+        </motion.div>
+
+        {/* --- CONTENT CONTAINER --- */}
+        <div
+          ref={containerRef}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start"
+        >
           {/* --- LEFT COLUMN: STICKY IMAGE --- */}
-          <div className="lg:col-span-6 hidden lg:flex sticky top-[15vh] h-[70vh] items-center justify-center">
-            {/* Professional Image Container with Padding & Double Border */}
-            <div className="relative w-full aspect-square max-h-[550px] rounded-[2rem] p-3 border border-white/10 bg-white/5 backdrop-blur-2xl shadow-2xl ring-1 ring-white/5">
+          <div className="lg:col-span-6 hidden lg:flex sticky top-[20vh] h-[60vh] items-center justify-center">
+            {/* Professional Image Container with Hover Effects */}
+            <motion.div
+              className="relative w-full aspect-square max-h-[550px] rounded-[2.5rem] p-3 border border-white/10 bg-white/5 backdrop-blur-2xl shadow-2xl ring-1 ring-white/5 overflow-hidden group cursor-pointer"
+              whileHover={{
+                scale: 1.02,
+                boxShadow: "0 25px 50px -12px rgba(50, 76, 234, 0.25)",
+              }}
+              transition={{ duration: 0.4, ease: "easeOut" }}
+            >
               {/* Inner Frame */}
-              <div className="relative w-full h-full rounded-[1.5rem] overflow-hidden bg-[#0d141b] border border-white/5">
+              <div className="relative w-full h-full rounded-[2rem] overflow-hidden bg-[#0d141b] border border-white/5">
                 <AnimatePresence mode="wait">
                   <motion.img
                     key={activeStep}
                     src={images[activeStep - 1]}
                     alt={`Step ${activeStep}`}
-                    initial={{ opacity: 0, scale: 1.05 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.5, ease: "easeOut" }}
-                    className="absolute inset-0 w-full h-full object-cover"
+                    initial={{ opacity: 0, scale: 1.05, filter: "blur(8px)" }}
+                    animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+                    exit={{ opacity: 0, scale: 0.95, filter: "blur(4px)" }}
+                    transition={{ duration: 0.6, ease: "easeInOut" }}
+                    className="absolute inset-0 w-full h-full object-contain p-8 z-10"
+                    onError={(e) => {
+                      e.currentTarget.style.display = "none";
+                    }}
                   />
                 </AnimatePresence>
 
                 {/* Subtle Gradient Overlay for Depth */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#111B22]/50 to-transparent pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#111B22]/20 via-transparent to-transparent pointer-events-none z-20" />
+
+                {/* --- HOVER ANIMATION: GLOSS SWEEP --- */}
+                {/* This div sweeps across the image on hover */}
+                <motion.div
+                  className="absolute inset-0 w-[200%] h-full bg-gradient-to-r from-transparent via-white/10 to-transparent -skew-x-12 pointer-events-none z-30"
+                  initial={{ x: "-150%" }}
+                  whileHover={{
+                    x: "150%",
+                    transition: { duration: 1.2, ease: "easeInOut" },
+                  }}
+                />
               </div>
-            </div>
+            </motion.div>
           </div>
 
           {/* --- RIGHT COLUMN: SCROLLABLE CONTENT --- */}
-          <div className="lg:col-span-6">
-            <div className="flex flex-col">
+          <div className="lg:col-span-6 lg:pl-12">
+            <div className="flex flex-col pb-[20vh]">
               {processSteps.map((step) => (
                 <StepCard
                   key={step.id}
@@ -128,25 +166,24 @@ export default function Process() {
 // --- Sub-Component: Individual Text Step ---
 function StepCard({ data, isActive }) {
   return (
-    // Reduced height from min-h-screen to h-[70vh] to reduce space
-    <div className="h-[70vh] flex flex-col justify-center">
+    <div className="h-[80vh] flex flex-col justify-center">
       <motion.div
         animate={{
-          opacity: isActive ? 1 : 0.2, // Lower opacity for inactive to make active pop
-          x: isActive ? 0 : 30, // Subtle slide
-          scale: isActive ? 1 : 0.98, // Subtle scale
+          opacity: isActive ? 1 : 0.2,
+          x: isActive ? 0 : 20,
+          scale: isActive ? 1 : 0.95,
         }}
         transition={{ duration: 0.5, ease: "easeOut" }}
-        className={`group relative pl-8 border-l-2 ${
+        className={`relative pl-8 border-l-[3px] transition-colors duration-500 ${
           isActive ? "border-[#324CEA]" : "border-white/5"
         }`}
       >
         {/* 1. Number */}
         <div className="flex items-center gap-4 mb-6">
           <span
-            className={`text-6xl font-light tracking-tighter transition-colors duration-500 ${
+            className={`text-6xl md:text-7xl font-light tracking-tighter transition-colors duration-500 ${
               isActive
-                ? "text-[#324CEA] drop-shadow-[0_0_15px_rgba(50,76,234,0.4)]"
+                ? "text-transparent bg-clip-text bg-gradient-to-b from-[#324CEA] to-[#324CEA]/50"
                 : "text-white/10"
             }`}
           >
@@ -155,28 +192,26 @@ function StepCard({ data, isActive }) {
         </div>
 
         {/* 2. Tag */}
-        <div className="text-[#00CE67] font-bold text-xs tracking-[0.3em] uppercase mb-4 flex items-center gap-2">
+        <div className="text-[#00CE67] font-bold text-xs tracking-[0.2em] uppercase mb-4 flex items-center gap-3">
           <span
-            className={`block w-8 h-[1px] ${
-              isActive ? "bg-[#00CE67]" : "bg-white/10"
+            className={`block w-12 h-[1px] transition-all duration-500 ${
+              isActive ? "bg-[#00CE67]" : "bg-white/10 w-4"
             }`}
           ></span>
           {data.tag}
         </div>
 
-        {/* 3. Title - Flashier Gradient */}
+        {/* 3. Title */}
         <h3
-          className={`text-4xl md:text-5xl font-bold mb-6 leading-tight tracking-tight ${
-            isActive
-              ? "bg-clip-text text-transparent bg-gradient-to-r from-white via-white to-white/70"
-              : "text-white"
+          className={`text-3xl md:text-5xl font-bold mb-6 leading-tight tracking-tight transition-colors duration-500 ${
+            isActive ? "text-white" : "text-white/40"
           }`}
         >
           {data.title}
         </h3>
 
         {/* 4. Description */}
-        <p className="text-gray-400 text-lg mb-8 leading-relaxed font-light max-w-lg">
+        <p className="text-gray-400 text-lg md:text-xl mb-8 leading-relaxed font-light max-w-lg">
           {data.desc}
         </p>
 
@@ -186,22 +221,24 @@ function StepCard({ data, isActive }) {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: isActive ? 1 : 0, y: isActive ? 0 : 10 }}
           >
-            <p className="text-white text-sm capitalize font-medium mb-4">
+            <p className="text-white text-sm capitalize font-medium mb-6 opacity-80">
               {data.footer}
             </p>
 
-            <button className="group/btn relative px-8 py-4 bg-transparent border border-[#324CEA] text-white rounded-full text-xs font-bold uppercase tracking-widest overflow-hidden transition-all hover:border-[#42F5B0]">
-              <div className="absolute inset-0 bg-gradient-to-r from-[#3A41C8] via-[#8E2DE2] to-[#42F5B0] opacity-20 group-hover/btn:opacity-100 transition-opacity duration-300" />
-              <span className="relative z-10">Go to App</span>
+            <button className="group relative px-8 py-4 bg-transparent border border-[#324CEA] text-white rounded-full text-xs font-bold uppercase tracking-widest overflow-hidden transition-all hover:border-[#00CE67] hover:shadow-[0_0_20px_rgba(0,206,103,0.3)]">
+              <span className="relative z-10 group-hover:text-[#111B22] transition-colors duration-300">
+                Go to App
+              </span>
+              <div className="absolute inset-0 bg-[#00CE67] -translate-x-full group-hover:translate-x-0 transition-transform duration-300 ease-out" />
             </button>
           </motion.div>
         ) : (
-          <div className="flex items-center gap-3 text-gray-300 text-xs font-bold tracking-wider uppercase">
+          <div className="flex items-center gap-3 text-gray-300 text-sm font-bold tracking-wider uppercase opacity-80">
             <div
-              className={`w-2 h-2 rounded-full ${
+              className={`w-2 h-2 rounded-full transition-all duration-500 ${
                 isActive
                   ? "bg-[#324CEA] shadow-[0_0_10px_#324CEA]"
-                  : "bg-gray-600"
+                  : "bg-gray-700"
               }`}
             />
             {data.footer}

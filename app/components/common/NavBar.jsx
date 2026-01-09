@@ -35,8 +35,8 @@ export default function NavBar() {
 
       window.addEventListener("scroll", handleScroll);
       return () => window.removeEventListener("scroll", handleScroll);
-    } 
-    // For all other pages, force the background
+    }
+    // For all other pages, force the background (and the dark logo)
     else {
       setIsScrolled(true);
     }
@@ -48,9 +48,16 @@ export default function NavBar() {
   }
 
   // Styles based on state
-  const navBgClass = isScrolled ? "bg-white/95 backdrop-blur-md shadow-sm py-3" : "bg-transparent py-5";
+  const navBgClass = isScrolled
+    ? "bg-white/95 backdrop-blur-md shadow-sm py-3"
+    : "bg-transparent py-5";
   const textColorClass = isScrolled ? "text-[#111B22]" : "text-white";
-  const logoFilter = isScrolled ? "" : "brightness-0 invert";
+
+  // --- LOGO LOGIC CHANGED HERE ---
+  // If scrolled (white bg), use standard logo. If transparent, use white logo.
+  const logoSrc = isScrolled
+    ? "/assets/common/logo.png"
+    : "/assets/common/logo-white.png";
 
   return (
     <nav
@@ -62,10 +69,11 @@ export default function NavBar() {
         onClick={() => router.push("/home")}
       >
         <img
-          src={"/assets/common/logo.png"}
+          key={logoSrc} // Key helps React detect change and animate if needed
+          src={logoSrc}
           alt="Company Logo"
           className={`object-contain w-full h-full transition-all duration-300`}
-          style={{ filter: logoFilter }} 
+          // Removed the style={{ filter... }} since we are swapping the image source directly
           onError={(e) => {
             e.currentTarget.src =
               "https://placehold.co/200x80/cccccc/111B22?text=Logo";
@@ -95,7 +103,7 @@ export default function NavBar() {
               >
                 {link.title}
               </span>
-              
+
               {/* Sliding Underline Animation */}
               <span
                 className={`absolute -bottom-1 left-0 h-[2px] bg-[#324CEA] transition-all duration-300 ease-out ${

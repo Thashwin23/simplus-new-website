@@ -3,7 +3,7 @@
 import { useEffect, useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight } from "iconsax-react"; 
+import { ArrowRight } from "iconsax-react";
 
 // --- Configuration ---
 
@@ -11,27 +11,27 @@ const TEXT_SEGMENTS = [
   {
     text: "The human mind is a wonderful servant, but a dangerous master.",
     isHighlight: false,
-    addDoubleBreak: true 
+    addDoubleBreak: true,
   },
   {
     text: "We understand how hard you work to earn and save money, and the many sacrifices that go into building your life savings. Those savings represent years of effort, discipline and deferred gratification. They deserve to be treated with respect, clarity and integrity.",
     isHighlight: false,
-    addDoubleBreak: true
+    addDoubleBreak: true,
   },
   {
     text: "We respect your life savings and handle them with great care and a strong sense of responsibility.",
     isHighlight: false,
-    addDoubleBreak: false 
+    addDoubleBreak: false,
   },
   {
     text: " We work only with clients who are willing to understand and accept our investment philosophy. We take on new clients only when they are comfortable with this approach.",
     isHighlight: true, // Triggers Bold + Green
-    addDoubleBreak: false
-  }
+    addDoubleBreak: false,
+  },
 ];
 
-const LOGO_DURATION_MS = 2500; 
-const READ_DELAY_MS = 4000; // Time to wait AFTER typing is totally done
+const LOGO_DURATION_MS = 2000;
+const READ_DELAY_MS = 4000;
 
 // --- Animation Variants ---
 const containerVariants = {
@@ -39,33 +39,41 @@ const containerVariants = {
   visible: {
     opacity: 1,
     transition: {
-      // CHANGED: Increased to 0.09 for a much slower, easier reading pace
-      staggerChildren: 0.09, 
-      delayChildren: 0.3,
+      staggerChildren: 0.08, // Typing speed
+      delayChildren: 0.5,
     },
   },
   exit: {
     opacity: 0,
-    transition: { duration: 0.5 }
-  }
+    transition: { duration: 0.5 },
+  },
 };
 
 const wordVariants = {
-  hidden: { opacity: 0, y: 8, filter: "blur(4px)" },
+  hidden: { opacity: 0, y: 5, filter: "blur(2px)" },
   visible: {
     opacity: 1,
     y: 0,
     filter: "blur(0px)",
     transition: {
-      duration: 0.8, // Slower fade-in for each word
+      duration: 0.6,
       ease: "easeOut",
     },
   },
 };
 
+const headingVariants = {
+  hidden: { opacity: 0, y: -20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 1, ease: "easeOut" },
+  },
+};
+
 export default function IntroSplash() {
   const router = useRouter();
-  const [stage, setStage] = useState("logo"); 
+  const [stage, setStage] = useState("logo");
 
   const allWords = useMemo(() => {
     let flatList = [];
@@ -75,7 +83,7 @@ export default function IntroSplash() {
         flatList.push({
           text: word,
           isHighlight: segment.isHighlight,
-          isExampleEnd: segment.addDoubleBreak && index === words.length - 1
+          isExampleEnd: segment.addDoubleBreak && index === words.length - 1,
         });
       });
     });
@@ -104,20 +112,26 @@ export default function IntroSplash() {
 
   return (
     <div className="min-h-screen bg-[#111B22] relative flex items-center justify-center p-6 overflow-hidden">
-      
       {/* --- SKIP BUTTON --- */}
-      <button 
+      <button
         onClick={handleSkip}
         className="absolute bottom-8 right-8 z-50 flex items-center gap-3 px-6 py-2 rounded-full border border-[#00CE67]/30 text-[#00CE67] hover:bg-[#00CE67] hover:text-[#111B22] transition-all duration-300 group shadow-[0_0_20px_rgba(0,206,103,0.1)]"
       >
-        <span className="text-xs font-bold tracking-[0.2em] uppercase">Skip Intro</span>
-        <ArrowRight size={18} variant="Bold" className="group-hover:translate-x-1 transition-transform"/>
+        <span className="text-xs font-bold tracking-[0.2em] uppercase">
+          Skip Intro
+        </span>
+        <ArrowRight
+          size={18}
+          variant="Bold"
+          className="group-hover:translate-x-1 transition-transform"
+        />
       </button>
 
-      <div className="max-w-5xl w-full flex flex-col items-center justify-center">
-        
+      {/* Decorative Glow */}
+      <div className="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-[#324CEA]/5 to-transparent pointer-events-none" />
+
+      <div className="max-w-4xl w-full flex flex-col items-center justify-center relative z-10">
         <AnimatePresence mode="wait">
-          
           {/* --- STAGE 1: ANIMATED LOGO --- */}
           {stage === "logo" && (
             <motion.div
@@ -129,22 +143,13 @@ export default function IntroSplash() {
               className="flex flex-col items-center"
             >
               <div className="w-32 h-32 md:w-40 md:h-40 bg-gradient-to-tr from-[#324CEA] to-[#1c2a35] rounded-full border border-[#324CEA]/30 flex items-center justify-center shadow-[0_0_50px_rgba(50,76,234,0.3)] relative">
-                 <motion.div 
-                   animate={{ scale: [1, 1.2, 1], opacity: [0.5, 0, 0.5] }}
-                   transition={{ duration: 2, repeat: Infinity }}
-                   className="absolute inset-0 rounded-full border border-[#324CEA]"
-                 />
-                 <span className="text-4xl">🚀</span>
+                <motion.div
+                  animate={{ scale: [1, 1.2, 1], opacity: [0.5, 0, 0.5] }}
+                  transition={{ duration: 2, repeat: Infinity }}
+                  className="absolute inset-0 rounded-full border border-[#324CEA]"
+                />
+                <span className="text-4xl">🚀</span>
               </div>
-              
-              <motion.p 
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2, duration: 0.5 }}
-                className="mt-8 text-[#324CEA] tracking-[0.3em] uppercase text-xs md:text-sm font-bold"
-              >
-                Loading Experience...
-              </motion.p>
             </motion.div>
           )}
 
@@ -152,46 +157,61 @@ export default function IntroSplash() {
           {stage === "text" && (
             <motion.div
               key="text-stage"
-              variants={containerVariants}
+              className="w-full text-center"
               initial="hidden"
               animate="visible"
               exit="exit"
-              onAnimationComplete={handleTypingComplete}
-              className="text-center"
             >
-              <h1 className="text-base md:text-xl lg:text-2xl leading-relaxed md:leading-loose text-gray-300 font-light max-w-5xl">
+              {/* Heading appears first */}
+              <motion.div variants={headingVariants} className="mb-10">
+                <span className="text-[#324CEA] text-sm font-bold tracking-[0.3em] uppercase block mb-2">
+                  Welcome to
+                </span>
+                <h1 className="text-4xl md:text-6xl font-bold text-white tracking-tight">
+                  Our Philosophy
+                </h1>
+                <div className="w-20 h-1 bg-[#324CEA] mx-auto mt-6 rounded-full" />
+              </motion.div>
+
+              {/* Typing Paragraph Content */}
+              <motion.div
+                variants={containerVariants}
+                onAnimationComplete={handleTypingComplete}
+                className="text-base md:text-xl lg:text-2xl leading-relaxed md:leading-[2] text-gray-300 font-light max-w-4xl mx-auto"
+              >
                 {allWords.map((item, index) => (
                   <span key={index}>
                     <motion.span
                       variants={wordVariants}
                       className={`inline-block mr-[0.3em] ${
-                        item.isHighlight 
-                          ? "text-[#00CE67] font-bold" // Green + Bold
-                          : ""
+                        item.isHighlight ? "text-[#00CE67] font-medium" : ""
                       }`}
                     >
                       {item.text}
                     </motion.span>
-                    
-                    {/* Paragraph Breaks */}
+
+                    {/* Creative Paragraph Spacing */}
                     {item.isExampleEnd && (
-                      <span className="block w-full h-8 content-['']" />
+                      <span className="block w-full h-10 md:h-14 content-['']" />
                     )}
                   </span>
                 ))}
-                
+
                 {/* Blinking Cursor */}
                 <motion.span
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  transition={{ repeat: Infinity, duration: 0.7, repeatType: "reverse" }}
-                  className="inline-block w-[2px] h-[1em] bg-[#324CEA] align-middle ml-1 rounded-full"
+                  transition={{
+                    repeat: Infinity,
+                    duration: 0.7,
+                    repeatType: "reverse",
+                  }}
+                  className="inline-block w-[3px] h-[1.2em] bg-[#00CE67] align-middle ml-2"
                 />
-              </h1>
+              </motion.div>
             </motion.div>
           )}
         </AnimatePresence>
-
       </div>
     </div>
   );

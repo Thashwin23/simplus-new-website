@@ -2,158 +2,191 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { TrendingUp, ShieldCheck, BrainCircuit } from "lucide-react";
+import {
+  Clock,
+  RefreshCcw,
+  TrendingUp,
+  Minimize2,
+  PauseCircle,
+  BrainCircuit,
+  Quote,
+} from "lucide-react";
 
-// --- Data Pillars ---
-const pillars = [
+// --- Data ---
+const principles = [
   {
     id: "01",
-    tag: "Time & Discipline",
-    title: "Disciplined Compounding",
-    description: "Start early, invest regularly. We leverage time to let compounding generate wealth, ignoring short-term noise.",
-    icon: TrendingUp,
-    colSpan: "lg:col-span-5",
-    bgGradient: "from-blue-50/50 to-white"
+    title: "Invest early",
+    description: "Start as soon as you reasonably can.",
+    icon: Clock,
+    colSpan: "md:col-span-6 lg:col-span-4",
+    // Icon Logic: Grey initially -> Color on Group Hover
+    hoverClass: "group-hover:bg-blue-600 group-hover:text-white",
+    textAccent: "group-hover:text-blue-600",
+    shadowColor: "hover:shadow-blue-500/20",
   },
   {
     id: "02",
-    tag: "Focus & Clarity",
-    title: "Strategic Simplicity",
-    description: "We resist the urge to tinker. Avoiding complex, fashionable products minimizes errors and maximizes clarity.",
-    icon: ShieldCheck,
-    colSpan: "lg:col-span-7",
-    bgGradient: "from-indigo-50/50 to-white"
+    title: "Invest regularly",
+    description: "Make disciplined, periodic investments.",
+    icon: RefreshCcw,
+    colSpan: "md:col-span-6 lg:col-span-4",
+    hoverClass: "group-hover:bg-indigo-600 group-hover:text-white",
+    textAccent: "group-hover:text-indigo-600",
+    shadowColor: "hover:shadow-indigo-500/20",
   },
   {
     id: "03",
-    tag: "Mindset Guardrails",
-    title: "Behavioral Management",
-    description: "Our primary goal is ensuring emotional impulses don't make you your own worst enemy during market volatility.",
+    title: "Invest long term",
+    description: "Give compounding time to work.",
+    icon: TrendingUp,
+    colSpan: "md:col-span-6 lg:col-span-4",
+    hoverClass: "group-hover:bg-violet-600 group-hover:text-white",
+    textAccent: "group-hover:text-violet-600",
+    shadowColor: "hover:shadow-violet-500/20",
+  },
+  {
+    id: "04",
+    title: "Keep it simple",
+    description: "Avoid unnecessary complexity.",
+    icon: Minimize2,
+    colSpan: "md:col-span-6 lg:col-span-4",
+    hoverClass: "group-hover:bg-emerald-600 group-hover:text-white",
+    textAccent: "group-hover:text-emerald-600",
+    shadowColor: "hover:shadow-emerald-500/20",
+  },
+  {
+    id: "05",
+    title: "Do less",
+    description: "Resist the urge to trade frequently.",
+    icon: PauseCircle,
+    colSpan: "md:col-span-6 lg:col-span-4",
+    hoverClass: "group-hover:bg-amber-600 group-hover:text-white",
+    textAccent: "group-hover:text-amber-600",
+    shadowColor: "hover:shadow-amber-500/20",
+  },
+  {
+    id: "06",
+    title: "Manage behaviour",
+    description: "Work against emotional impulses.",
     icon: BrainCircuit,
-    colSpan: "lg:col-span-12", // Full width at bottom for emphasis
-    bgGradient: "from-violet-50/50 to-white"
-  }
+    colSpan: "md:col-span-6 lg:col-span-4",
+    hoverClass: "group-hover:bg-rose-600 group-hover:text-white",
+    textAccent: "group-hover:text-rose-600",
+    shadowColor: "hover:shadow-rose-500/20",
+  },
 ];
 
-// --- Animation Variants ---
-const gridContainerVariants = {
+// --- Animation Config ---
+const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: {
-      staggerChildren: 0.15,
-      delayChildren: 0.2
-    }
-  }
+    transition: { staggerChildren: 0.08, delayChildren: 0.1 },
+  },
 };
 
-// Spring animation for a "pop" effect
-const bentoItemVariants = {
-  hidden: { opacity: 0, y: 50, scale: 0.9 },
-  visible: { 
-    opacity: 1, 
-    y: 0, 
+const itemVariants = {
+  hidden: { opacity: 0, y: 30, scale: 0.95 },
+  visible: {
+    opacity: 1,
+    y: 0,
     scale: 1,
-    transition: { type: "spring", stiffness: 100, damping: 15 }
-  }
+    transition: { type: "spring", stiffness: 120, damping: 18 },
+  },
 };
 
-export default function HowWeWorkBento() {
+export default function HowWeWorkCreative() {
   return (
-    <section className="relative py-24 md:py-32 bg-[#F8F9FB] overflow-hidden font-sans px-6 md:px-12">
-      
-      {/* --- Ambient Background --- */}
-      <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-[#324CEA]/5 to-transparent pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-full h-1/2 bg-[radial-gradient(ellipse_at_bottom_left,_var(--tw-gradient-stops))] from-[#324CEA]/10 via-transparent to-transparent pointer-events-none" />
-
+    <section className="relative py-24 px-4 md:px-8 bg-[#F8F9FB] overflow-hidden font-sans">
+      {/* Background Decor */}
+      <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(#324CEA_1px,transparent_1px)] [background-size:24px_24px] opacity-[0.02] pointer-events-none" />
 
       <div className="max-w-[1200px] mx-auto relative z-10">
-        
-        <motion.div 
-          variants={gridContainerVariants}
+        <motion.div
+          variants={containerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-6 auto-rows-[minmax(180px,_auto)]"
+          viewport={{ once: true, margin: "-50px" }}
+          className="grid grid-cols-1 md:grid-cols-12 gap-5"
         >
-
-          {/* --- BENTO ITEM 1: Header Title Block (Top Left) --- */}
-          <motion.div 
-            variants={bentoItemVariants}
-            className="lg:col-span-7 bg-white p-8 md:p-12 rounded-[2.5rem] shadow-sm flex flex-col justify-end relative overflow-hidden"
+          {/* --- HEADER BLOCK (Top Left) --- */}
+          <motion.div
+            variants={itemVariants}
+            className="md:col-span-7 bg-white p-8 rounded-[2.5rem] shadow-sm border border-gray-100 flex flex-col justify-center relative overflow-hidden min-h-[220px]"
           >
-              <div className="absolute top-6 left-8">
-                <span className="inline-block px-4 py-1.5 rounded-full bg-[#324CEA]/10 text-[#324CEA] text-[10px] font-bold uppercase tracking-[0.3em] border border-[#324CEA]/20">
-                    Our Process
-                </span>
-              </div>
-              <h2 className="text-5xl md:text-7xl font-bold tracking-tighter text-[#111B22] leading-[0.95] mt-12">
-                How we <br />
-                <span className="text-[#324CEA] bg-clip-text bg-gradient-to-r from-[#324CEA] to-indigo-500 text-transparent">work</span>.
-              </h2>
+            <div className="mb-6">
+              <span className="px-4 py-2 rounded-full bg-[#324CEA]/10 text-[#324CEA] text-xs font-extrabold uppercase tracking-[0.25em] border border-[#324CEA]/20">
+                Our Philosophy
+              </span>
+            </div>
+            <h2 className="text-5xl md:text-6xl font-black tracking-tighter text-[#111B22] leading-[0.9]">
+              How we <br />
+              <span className="text-[#324CEA]">work</span>.
+            </h2>
           </motion.div>
 
-          {/* --- BENTO ITEM 2: The Quote Anchor (High Contrast) --- */}
-          <motion.div 
-            variants={bentoItemVariants}
-            className="lg:col-span-5 bg-[#324CEA] p-10 rounded-[2.5rem] shadow-xl shadow-[#324CEA]/20 flex items-center relative overflow-hidden group"
+          {/* --- QUOTE BLOCK (Top Right) --- */}
+          <motion.div
+            variants={itemVariants}
+            className="md:col-span-5 bg-[#324CEA] p-8 rounded-[2.5rem] shadow-xl shadow-[#324CEA]/30 flex flex-col justify-center relative overflow-hidden group min-h-[220px]"
           >
-            {/* Decorative Pattern overlay */}
             <div className="absolute inset-0 opacity-10 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjIiIGZpbGw9IiNGRkZGRkYiLz48L3N2Zz4=')] pattern-bg group-hover:scale-110 transition-transform duration-700" />
-            
-            <p className="text-white text-xl md:text-2xl leading-relaxed font-medium italic relative z-10 font-serif">
-              "We help you manage your own behaviour, so that you do not become your own worst enemy in financial matters."
+
+            <Quote className="absolute top-6 right-6 text-white/20 w-16 h-16 rotate-180 pointer-events-none" />
+
+            <p className="text-white text-xl md:text-2xl leading-relaxed font-bold relative z-10 font-serif">
+              "In other words, we try to help you manage your own behaviour."
             </p>
           </motion.div>
 
-          {/* --- BENTO CARDS: The 3 Pillars --- */}
-          {pillars.map((item) => (
-            <BentoCard key={item.id} item={item} />
+          {/* --- PRINCIPLE CARDS (Grid) --- */}
+          {principles.map((item) => (
+            <PrincipleCard key={item.id} item={item} />
           ))}
-
         </motion.div>
       </div>
     </section>
   );
 }
 
-// --- Sub-Component: Individual Bento Card ---
-function BentoCard({ item }) {
+// --- Component: Creative Card ---
+function PrincipleCard({ item }) {
   const Icon = item.icon;
-  return (
-    <motion.div 
-      variants={bentoItemVariants}
-      whileHover={{ scale: 1.02, y: -5 }}
-      className={`${item.colSpan} group relative bg-white rounded-[2.5rem] p-8 shadow-sm hover:shadow-2xl hover:shadow-[#324CEA]/10 transition-all duration-500 overflow-hidden border border-gray-100 flex flex-col justify-between`}
-    >
-      {/* Hover Gradient Background */}
-      <div className={`absolute inset-0 bg-gradient-to-br ${item.bgGradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none`} />
 
-      {/* Background Big Number */}
-      <div className="absolute -bottom-10 -right-6 text-[150px] font-black leading-none text-[#111B22]/[0.02] group-hover:text-[#324CEA]/[0.05] transition-colors duration-500 select-none z-0">
+  return (
+    <motion.div
+      variants={itemVariants}
+      // Reduced padding (p-6) and min-height (200px) for tighter layout
+      className={`${item.colSpan} group relative bg-white rounded-[2.5rem] p-6 border border-gray-100 shadow-sm ${item.shadowColor} transition-all duration-500 overflow-hidden flex flex-col justify-between min-h-[200px] hover:-translate-y-2`}
+    >
+      {/* Texture Number */}
+      <div className="absolute -bottom-8 -right-4 text-[120px] font-black leading-none text-gray-50 group-hover:text-gray-100/80 transition-colors duration-500 select-none pointer-events-none z-0 tracking-tighter">
         {item.id}
       </div>
 
-      {/* Top Section: Tag & Icon */}
-      <div className="relative z-10 flex justify-between items-start mb-6">
-        <div className="flex items-center gap-3">
-            <div className="w-8 h-[2px] bg-[#324CEA]" />
-            <span className="text-xs font-bold uppercase tracking-widest text-[#324CEA]">
-            {item.tag}
-            </span>
-        </div>
-        <div className="w-12 h-12 rounded-2xl bg-[#324CEA]/10 text-[#324CEA] flex items-center justify-center group-hover:scale-110 group-hover:bg-[#324CEA] group-hover:text-white transition-all duration-300">
-            <Icon className="w-6 h-6" />
+      {/* Header: Icon */}
+      <div className="relative z-10 mb-4">
+        {/* ICON CONTAINER: 
+            Initial: bg-gray-50 text-gray-400 (Light Grey)
+            Hover: Specific Color Background & White Text
+        */}
+        <div
+          className={`w-14 h-14 rounded-2xl flex items-center justify-center transition-all duration-300 shadow-sm bg-gray-50 text-gray-400 ${item.hoverClass}`}
+        >
+          <Icon className="w-7 h-7" strokeWidth={3} />
         </div>
       </div>
 
-      {/* Bottom Section: Content */}
-      <div className="relative z-10 mt-auto">
-        <h3 className="text-2xl font-bold text-[#111B22] mb-3 group-hover:text-[#324CEA] transition-colors duration-300">
-            {item.title}
-        </h3>
-        <p className="text-[#111B22]/70 text-lg leading-relaxed font-medium max-w-xl">
-            {item.description}
+      {/* Content */}
+      <div className="relative z-10">
+        <h4
+          className={`text-2xl font-black text-[#111B22] mb-2 leading-tight tracking-tight transition-colors duration-300 ${item.textAccent}`}
+        >
+          {item.title}
+        </h4>
+        <p className="text-gray-500 text-sm leading-relaxed font-medium max-w-[95%]">
+          {item.description}
         </p>
       </div>
     </motion.div>
