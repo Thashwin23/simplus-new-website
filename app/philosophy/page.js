@@ -13,7 +13,7 @@ export default function Page() {
       <OurPhilosophy />
       <OurPolicies />
       <ResourcesAndBlogs />
-      <CTA />
+      {/* <CTA /> */}
     </div>
   );
 }

@@ -1,8 +1,8 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import { Input } from "antd";
-import { CiMail } from "react-icons/ci";
 import { usePathname, useRouter } from "next/navigation";
+import { motion } from "framer-motion";
+import { Mail, Phone, MapPin } from "lucide-react";
 
 const Footer = () => {
   const router = useRouter();
@@ -25,226 +25,194 @@ const Footer = () => {
     <>
       {showFooter && (
         <>
-          <footer className="bg-themeDarkGray text-gray-300 py-16 px-4 sm:px-8 lg:px-16 z-10 relative">
-            <div className="aboveIpad:max-w-312 mx-auto aboveIpad:p- relative text-[#F6F7F8] border- ">
-              <div className="container mx-auto">
-                {/* Top Section */}
-                {/* <div className="flex flex-col lg:flex-row justify-between border- border-gray-700 pb-12 mb-12">
-                  <div className="mb-8 lg:mb-0 lg:w-1/2 pr-8">
-                    <h2 className="text-4xl sm:text-5xl font-bold text-white mb-4 leading-tight">
-                      Let's Make Something Great Work Together
-                    </h2>
-                    <p className="text-lg text-gray-400">
-                      It is a long established fact that a reader will be
-                      distracted by the readable content of a page when looking.
-                    </p>
-                  </div>
-                  {/* <div className="lg:w-1/2 lg:pl-8">
-                <h3 className="text-xl font-semibold text-white mb-4">
-                  Stay Up To Date
-                </h3>
-                <div className="flex flex-col sm:flex-row gap-4">
-                  <Input
-                    className=" !bg-[#2E4759] !border-none !border-transparent !p-3  !text-white !shadow-none "
-                    prefix={<CiMail size={25} color="#96A3AC" />}
-                    placeholder="Enter Your Email"
-                    classNames={{
-                      input:
-                        "placeholder:text-semibold! placeholder:text-[#F6F7F8]!",
-                    }}
-                  />
+          <footer className="bg-[#111B22] text-gray-300 relative z-10 overflow-hidden font-sans border-t border-[#324CEA]/20">
+            {/* Glossy Top Highlight */}
+            <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#324CEA]/50 to-transparent shadow-[0_0_10px_#324CEA]" />
 
-                  <div className=" bg-[#D9D9D9] cursor-pointer text-themeDarkGray font-medium p-3 rounded-xl shrink-0">
-                    Subscribe Now
-                  </div>
-                </div>
-                <p className="mt-4 text-gray-400">
-                  Join our newsletter to get the latest updates & resources
-                </p>
-              </div> */}
-                {/* </div> */} 
+            {/* Background Texture (Subtle) */}
+            <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.02] mix-blend-overlay pointer-events-none" />
 
-                {/* Bottom Section */}
-                <div className="flex flex-col lg:flex-row justify-between border-t-1 border-[#F6F7F8]">
-                  <div className="mb-8 lg:mb-0 lg:w-1/3">
-                    {/* Logo and Tag line  */}
-                    <div className=" mb-6">
+            <div className="max-w-[1400px] mx-auto px-6 md:px-12 py-16 relative z-10">
+              {/* --- MAIN GRID LAYOUT --- */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8">
+                {/* 1. LEFT COLUMN: Brand & CIN */}
+                <div className="lg:col-span-4 flex flex-col justify-between">
+                  <div>
+                    {/* Logo Area */}
+                    <div className="mb-6 inline-block">
                       <img
                         src="/assets/common/Logo2.png"
-                        alt=""
-                        className=" w-60 h-30 object-contain border-"
+                        alt="Simplus Wealth"
+                        className="w-48 h-auto object-contain brightness-110"
                       />
-                      {/* <div className=" text-[0.6rem] text-white">
-                        (Formerly Simplus Financial Consultancy Private Limited)
-                      </div> */}
-                      <div className=" text-[#83898D] text-lg mt-6">
-                        An educated investor is a successful investor.{" "}
-                      </div>
                     </div>
 
-                    {/* CIN  */}
-                    <p className="text-sm text-white">
-                      CIN: <br /> U67190KA2011PTC058778
+                    <p className="text-[#83898D] text-base leading-relaxed max-w-sm mb-8 font-medium">
+                      An educated investor is a successful investor. We guide
+                      you towards financial clarity and long-term growth.
                     </p>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:w-2/3 mt-8 lg:mt-0 border-l-1 pl-10 pt-7 border-[#F6F7F8]">
-                    <div>
-                      {/* Address  */}
-                      <div>
-                        <h4 className="text-white font-semibold mb-4">
-                          Address:
-                        </h4>
-                        <p className="text-gray-400 text-sm">
-                          No. 269, Ground Floor,
+                  {/* CIN - Single Line */}
+                  <div className="pt-6 border-t border-gray-800/50">
+                    <p className="text-sm text-gray-500 font-mono tracking-wide">
+                      <span className="text-[#324CEA] font-bold mr-2">
+                        CIN:
+                      </span>
+                      U67190KA2011PTC058778
+                    </p>
+                  </div>
+                </div>
+
+                {/* 2. RIGHT COLUMN: Links & Contact (Grid inside Grid) */}
+                <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10 lg:pl-12 lg:border-l lg:border-gray-800/50">
+                  {/* Column A: Contact Info */}
+                  <div className="space-y-6">
+                    <h4 className="text-white font-bold text-lg tracking-wide mb-6 relative inline-block">
+                      Get in Touch
+                      <span className="absolute -bottom-2 left-0 w-8 h-[2px] bg-[#324CEA]" />
+                    </h4>
+
+                    <div className="space-y-4">
+                      {/* Address */}
+                      <div className="flex gap-3 items-start group">
+                        <MapPin className="w-5 h-5 text-[#324CEA] shrink-0 mt-1 group-hover:text-white transition-colors" />
+                        <p className="text-sm text-gray-400 leading-relaxed group-hover:text-gray-300 transition-colors">
+                          No. 269, Ground Floor, 12th Cross,
                           <br />
-                          12th Cross, 9th Main, 2nd Block, Jayanagar,
+                          9th Main, 2nd Block, Jayanagar,
                           <br />
-                          Bangalore - 560 011,
-                          <br />
-                          Karnataka, India
+                          Bangalore - 560 011, Karnataka
                         </p>
                       </div>
 
-                      {/* Contact  */}
-                      <div className=" mt-10">
-                        <h4 className="text-white font-semibold mb-4">
-                          Contact:
-                        </h4>
-                        <p className="text-gray-400 text-sm">
-                          + 91 93792 15250,
-                          <br />
+                      {/* Phone */}
+                      <div className="flex gap-3 items-start group">
+                        <Phone className="w-5 h-5 text-[#324CEA] shrink-0 mt-1 group-hover:text-white transition-colors" />
+                        <p className="text-sm text-gray-400 group-hover:text-gray-300 transition-colors">
+                          +91 93792 15250 <br />
                           0824 - 4281155
-                          <br />
-                          contact@simpluswealth.com
                         </p>
                       </div>
-                    </div>
 
-                    {/* Quick Links  */}
-                    <div>
-                      <h4 className="text-white font-semibold mb-4">
-                        Quick Links:
-                      </h4>
-                      <ul className="space-y-2 text-sm">
-                        <li>
-                          <div
-                            onClick={() => send("/")}
-                            className="text-gray-400 hover:text-white cursor-pointer"
-                          >
-                            Home
-                          </div>
-                        </li>
-                        <li>
-                          <div
-                            onClick={() => send("/about")}
-                            className="text-gray-400 hover:text-white cursor-pointer"
-                          >
-                            About Us
-                          </div>
-                        </li>
-                        <li>
-                          <div
-                            onClick={() => send("/philosophy")}
-                            className="text-gray-400 hover:text-white cursor-pointer"
-                          >
-                            Our Philosophy
-                          </div>
-                        </li>
-                        <li>
-                          <a
-                            href="/brokerage"
-                            className="text-gray-400 hover:text-white"
-                          >
-                            Brokerage Structure
-                          </a>
-                        </li>
-                        <li>
-                          <a
-                            href="/disclosures"
-                            className="text-gray-400 hover:text-white"
-                          >
-                            Disclosures
-                          </a>
-                        </li>
-                        <li>
-                          <a
-                            href="#"
-                            className="text-gray-400 hover:text-white"
-                          >
-                            Member Login
-                          </a>
-                        </li>
-                      </ul>
+                      {/* Email */}
+                      <div className="flex gap-3 items-start group">
+                        <Mail className="w-5 h-5 text-[#324CEA] shrink-0 mt-1 group-hover:text-white transition-colors" />
+                        <a
+                          href="mailto:contact@simpluswealth.com"
+                          className="text-sm text-gray-400 hover:text-white transition-colors"
+                        >
+                          contact@simpluswealth.com
+                        </a>
+                      </div>
                     </div>
+                  </div>
 
-                    {/* Legal  */}
-                    <div>
-                      <h4 className="text-white font-semibold mb-4">Legal:</h4>
-                      <ul className="space-y-2 text-sm">
-                        <li>
+                  {/* Column B: Quick Links */}
+                  <div>
+                    <h4 className="text-white font-bold text-lg tracking-wide mb-6 relative inline-block">
+                      Quick Links
+                      <span className="absolute -bottom-2 left-0 w-8 h-[2px] bg-[#324CEA]" />
+                    </h4>
+                    <ul className="space-y-3 text-sm">
+                      {[
+                        "Home",
+                        "About Us",
+                        "Our Philosophy",
+                        "Brokerage Structure",
+                        "Disclosures",
+                        "Member Login",
+                      ].map((item, i) => {
+                        // Determine link/handler
+                        let clickHandler = null;
+                        let href = null;
+
+                        if (item === "Home") clickHandler = () => send("/");
+                        else if (item === "About Us")
+                          clickHandler = () => send("/about");
+                        else if (item === "Our Philosophy")
+                          clickHandler = () => send("/philosophy");
+                        else if (item === "Brokerage Structure")
+                          href = "/brokerage";
+                        else if (item === "Disclosures") href = "/disclosures";
+                        else href = "#"; // Member Login
+
+                        return (
+                          <li key={i}>
+                            {clickHandler ? (
+                              <button
+                                onClick={clickHandler}
+                                className="text-gray-400 hover:text-[#324CEA] hover:translate-x-1 transition-all duration-300 text-left"
+                              >
+                                {item}
+                              </button>
+                            ) : (
+                              <a
+                                href={href}
+                                className="text-gray-400 hover:text-[#324CEA] hover:translate-x-1 transition-all duration-300 block"
+                              >
+                                {item}
+                              </a>
+                            )}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+
+                  {/* Column C: Legal */}
+                  <div>
+                    <h4 className="text-white font-bold text-lg tracking-wide mb-6 relative inline-block">
+                      Legal
+                      <span className="absolute -bottom-2 left-0 w-8 h-[2px] bg-[#324CEA]" />
+                    </h4>
+                    <ul className="space-y-3 text-sm">
+                      {[
+                        "Disclaimer",
+                        "Privacy Policy",
+                        "Terms & Conditions",
+                        "Help & Support",
+                        "Security",
+                      ].map((item, i) => (
+                        <li key={i}>
                           <a
                             href="#"
-                            className="text-gray-400 hover:text-white"
+                            className="text-gray-400 hover:text-[#324CEA] hover:translate-x-1 transition-all duration-300 block"
                           >
-                            Disclaimer
+                            {item}
                           </a>
                         </li>
-                        <li>
-                          <a
-                            href="#"
-                            className="text-gray-400 hover:text-white"
-                          >
-                            Privacy Policy
-                          </a>
-                        </li>
-                        <li>
-                          <a
-                            href="#"
-                            className="text-gray-400 hover:text-white"
-                          >
-                            Terms & Conditions
-                          </a>
-                        </li>
-                        <li>
-                          <a
-                            href="#"
-                            className="text-gray-400 hover:text-white"
-                          >
-                            Help & Support
-                          </a>
-                        </li>
-                        <li>
-                          <a
-                            href="#"
-                            className="text-gray-400 hover:text-white"
-                          >
-                            Security
-                          </a>
-                        </li>
-                      </ul>
-                    </div>
+                      ))}
+                    </ul>
                   </div>
                 </div>
               </div>
             </div>
           </footer>
-          <div className="bg-[#D9D9D9] text-gray-800 p-10 z-10 relative">
-            <div className="aboveIpad:max-w-312 mx-auto aboveIpad:p- relative text-themeDarkGray border- text-sm  ">
-              <span className=" font-medium ">
-                ©2021–2025 Simplus Wealth Private Limited. All Rights Reserved.
-              </span>{" "}
-              <br /> <br />
-              We act as mutual fund distributors registered with AMFI
-              (ARN-XXXXX). We do not provide portfolio management services or
-              fee-based investment advisory services. Mutual fund investments
-              are subject to market risks. Read all scheme-related documents
-              carefully before investing. <br /> <br />
-              Past performance is not indicative of future results. The value of
-              your investments may go up or down, and you may receive back less
-              than you invest. Nothing on this website should be construed as a
-              promise, guarantee or assurance of any level of return, or as a
-              solicitation to buy or sell any specific financial product.
+
+          {/* --- BOTTOM DISCLAIMER BAR --- */}
+          <div className="bg-[#0D1419] text-gray-500 py-10 px-6 md:px-12 border-t border-gray-800">
+            <div className="max-w-[1400px] mx-auto text-xs leading-relaxed space-y-4">
+              <p className="font-semibold text-gray-400 text-sm">
+                © 2021–2025 Simplus Wealth Private Limited. All Rights Reserved.
+              </p>
+              <div className="h-[1px] w-full bg-gray-800/50 my-4" />{" "}
+              {/* Subtle Separator */}
+              <p>
+                We act as mutual fund distributors registered with AMFI
+                (ARN-XXXXX). We do not provide portfolio management services or
+                fee-based investment advisory services. Mutual fund investments
+                are subject to market risks. Read all scheme-related documents
+                carefully before investing.
+              </p>
+              <p>
+                Past performance is not indicative of future results. The value
+                of your investments may go up or down, and you may receive back
+                less than you invest. Nothing on this website should be
+                construed as a promise, guarantee or assurance of any level of
+                return, or as a solicitation to buy or sell any specific
+                financial product.
+              </p>
             </div>
           </div>
         </>
