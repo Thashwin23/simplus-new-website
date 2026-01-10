@@ -5,12 +5,15 @@ import { motion } from "framer-motion";
 
 export default function ProfessionalMissionVision() {
   return (
-    <section className="w-full py-24 px-4 md:px-8 bg-white flex flex-col items-center justify-center font-sans relative">
+    // 1. CHANGED: Background to Dark (#111B22)
+    <section className="w-full py-24 px-4 md:px-8 bg-[#111B22] flex flex-col items-center justify-center font-sans relative">
+      {/* Optional: Subtle background glow for depth */}
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#324CEA]/10 rounded-full blur-[120px] pointer-events-none" />
+
       <div className="max-w-[1274px] mx-auto w-full relative z-10">
         {/* --- 1. HEADER SECTION --- */}
-        {/* Layout: Left Title | Right Intro Text */}
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 mb-16 px-4">
-          {/* Left: Vision & Mission Title (Replacing Image 10) */}
+          {/* Left: Title */}
           <div className="relative pl-6 border-l-[6px] border-[#5A71FF]">
             <motion.div
               initial={{ opacity: 0, x: -20 }}
@@ -21,14 +24,14 @@ export default function ProfessionalMissionVision() {
               <span className="block text-[#324CEA] font-bold tracking-[0.3em] text-xs uppercase mb-4">
                 Our Foundation
               </span>
-              <h1 className="text-5xl md:text-7xl font-bold text-black text-[#111B22] leading-[0.9] tracking-tighter">
+              {/* CHANGED: Text color to White for visibility on dark bg */}
+              <h1 className="text-5xl md:text-7xl font-bold text-white leading-[0.9] tracking-tighter">
                 Vision & <br /> Mission.
               </h1>
             </motion.div>
           </div>
 
           {/* Right: Intro Description */}
-          {/* CSS Ref: width: 483px; font-weight: 500; size: 22px; */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -36,9 +39,11 @@ export default function ProfessionalMissionVision() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="max-w-[483px]"
           >
-            <p className="text-xl md:text-2xl text-gray-500 font-light leading-relaxed">
+            {/* CHANGED: Text color to gray-400 for contrast */}
+            <p className="text-xl md:text-2xl text-gray-400 font-light leading-relaxed">
               We model our company philosophy on this timeless passage from{" "}
-              <span className="text-[#111B22] font-medium">
+              {/* CHANGED: Highlight text to white */}
+              <span className="text-white font-medium">
                 Benjamin Graham’s{" "}
               </span>{" "}
               <br />{" "}
@@ -50,19 +55,15 @@ export default function ProfessionalMissionVision() {
         </div>
 
         {/* --- 2. MAIN CONTENT CARD --- */}
-        {/* CSS Ref: Frame 1597881089, Shadow, Radius 27px */}
+        {/* Kept BG White so it pops against the dark section */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="relative bg-white rounded-[27px] overflow-hidden flex flex-col lg:flex-row"
-          style={{
-            boxShadow: "0px 1px 39.3px 2px rgba(0, 0, 0, 0.25)", // Exact shadow from CSS
-          }}
+          className="relative bg-white rounded-[27px] overflow-hidden flex flex-col lg:flex-row shadow-2xl shadow-black/20"
         >
           {/* LEFT: IMAGE SECTION */}
-          {/* CSS Ref: width: 285px; height: 392px; */}
           <div className="relative w-full lg:w-[320px] h-[300px] lg:h-auto shrink-0">
             <img
               src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2670&auto=format&fit=crop"
@@ -73,8 +74,7 @@ export default function ProfessionalMissionVision() {
 
           {/* RIGHT: CONTENT SECTION */}
           <div className="relative p-8 md:p-10 lg:pl-12 lg:pr-16 flex flex-col justify-center flex-grow bg-white">
-            {/* MAIN TEXT: Benjamin Graham Quote */}
-            {/* CSS Ref: Font Italic, Medium, 14px (adjusted slightly for web readability to 15px), Color Black */}
+            {/* MAIN TEXT */}
             <div className="space-y-4 text-gray-700 italic text-base md:text-lg leading-relaxed mb-8">
               <p>
                 “The truly professional investment advisers are quite modest in
@@ -100,7 +100,6 @@ export default function ProfessionalMissionVision() {
             </div>
 
             {/* BOTTOM BOX: Jason Zweig */}
-            {/* CSS Ref: Gradient Background, Border Left 7px #5A71FF */}
             <div
               className="w-full p-6 md:px-[25px] md:py-[20px] border-l-[7px] border-[#5A71FF] flex flex-col justify-center gap-2"
               style={{

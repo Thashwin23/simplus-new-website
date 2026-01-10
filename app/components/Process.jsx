@@ -69,7 +69,7 @@ export default function Process() {
   }, [smoothProgress]);
 
   return (
-    <section className="bg-[#111B22] relative py-24 md:py-32">
+    <section className="bg-[#111B22] relative py-24 md:py-32 hidden md:block">
       {/* Premium Background Mesh */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
         <div className="absolute top-[10%] left-[-10%] w-[40vw] h-[40vw] bg-[#324CEA]/5 rounded-full blur-[120px]" />
@@ -97,7 +97,7 @@ export default function Process() {
         {/* --- CONTENT CONTAINER --- */}
         <div
           ref={containerRef}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start"
+          className="  grid grid-cols-1 lg:grid-cols-12 gap-12 items-start"
         >
           {/* --- LEFT COLUMN: STICKY IMAGE --- */}
           <div className="lg:col-span-6 hidden lg:flex sticky top-[20vh] h-[60vh] items-center justify-center">
@@ -121,7 +121,7 @@ export default function Process() {
                     animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
                     exit={{ opacity: 0, scale: 0.95, filter: "blur(4px)" }}
                     transition={{ duration: 0.6, ease: "easeInOut" }}
-                    className="absolute inset-0 w-full h-full object-contain p-8 z-10"
+                    className="absolute  w-full h-full object-fill  z-10"
                     onError={(e) => {
                       e.currentTarget.style.display = "none";
                     }}

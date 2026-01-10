@@ -10,6 +10,7 @@
   "dependencies": {
     "antd": "^5.27.6",
     "framer-motion": "^12.23.24",
+    "iconsax": "^0.0.1",
     "iconsax-react": "^0.0.8",
     "lucide-react": "^0.562.0",
     "next": "16.0.10",

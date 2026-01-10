@@ -3,9 +3,9 @@
 import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowRight, MessageCircle } from "lucide-react";
+import { ArrowRight, MessageCircle, CalendarDays } from "lucide-react";
 
-// --- Mock Data with Matched Unsplash Images ---
+// --- Mock Data ---
 const resources = [
   {
     id: 1,
@@ -14,7 +14,6 @@ const resources = [
     excerpt:
       "Both growth avenues of investment, real estate and direct equity portfolios generate income in the form of rental yields and dividends respectively...",
     comments: 0,
-    // Real Estate / Investment Theme
     image:
       "https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=1000&auto=format&fit=crop",
     category: "Investment",
@@ -26,7 +25,6 @@ const resources = [
     excerpt:
       "I'm a baby boomer. In my generation, you bought a home as quickly as you could, for stability,” said Laurie Goodman. And you didn't...",
     comments: 1,
-    // Freelancer / Laptop Theme
     image:
       "https://images.unsplash.com/photo-1664575602276-acd073f104c1?q=80&w=1000&auto=format&fit=crop",
     category: "Lifestyle",
@@ -38,7 +36,6 @@ const resources = [
     excerpt:
       "When was the last time you consulted a travel agent on your upcoming holiday? Chances are, years ago. Because the need to do so does not exist anymore...",
     comments: 1,
-    // Meeting / Consultation Theme
     image:
       "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=1000&auto=format&fit=crop",
     category: "Advisory",
@@ -65,10 +62,14 @@ const cardVariants = {
 
 export default function ResourcesAndBlogs() {
   return (
-    <div className="w-full bg-[#F8F9FB] py-24 px-4 md:px-8 relative overflow-hidden font-sans">
-      {/* Background Decor */}
-      <div className="absolute top-0 right-0 w-full h-full bg-[radial-gradient(#324CEA_1px,transparent_1px)] [background-size:32px_32px] opacity-[0.03] pointer-events-none" />
-      <div className="absolute top-20 left-[-10%] w-[500px] h-[500px] bg-[#324CEA]/5 rounded-full blur-[100px] pointer-events-none" />
+    // DARK THEME BACKGROUND
+    <div className="w-full bg-[#111B22] py-24 px-4 md:px-8 relative overflow-hidden font-sans">
+      {/* Background Decor: Subtle Mesh */}
+      <div className="absolute top-0 right-0 w-full h-full bg-[radial-gradient(rgba(255,255,255,0.05)_1px,transparent_1px)] [background-size:32px_32px] opacity-50 pointer-events-none" />
+
+      {/* Ambient Glow */}
+      <div className="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] bg-[#324CEA]/10 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-0 left-[-10%] w-[500px] h-[500px] bg-[#00CE67]/5 rounded-full blur-[100px] pointer-events-none" />
 
       <div className="max-w-[1300px] mx-auto relative z-10">
         {/* --- Header --- */}
@@ -82,7 +83,7 @@ export default function ResourcesAndBlogs() {
             <span className="block text-[#324CEA] font-bold tracking-[0.3em] text-xs uppercase mb-4">
               Latest Insights
             </span>
-            <h1 className="text-5xl md:text-7xl font-bold text-[#111B22] leading-[0.9] tracking-tighter">
+            <h1 className="text-5xl md:text-7xl font-bold text-white leading-[0.9] tracking-tighter">
               Resources & <br /> Blogs.
             </h1>
           </motion.div>
@@ -105,13 +106,15 @@ export default function ResourcesAndBlogs() {
   );
 }
 
-// --- Component: Glossy Blog Card ---
+// --- Component: Glossy Dark Blog Card ---
 function BlogCard({ post }) {
   return (
     <motion.div
       variants={cardVariants}
       whileHover={{ y: -10 }}
-      className="group bg-white rounded-[2rem] overflow-hidden shadow-lg border border-gray-100 hover:shadow-2xl hover:shadow-[#324CEA]/10 transition-all duration-500 flex flex-col h-full cursor-pointer"
+      // GLOSSY CARD STYLING:
+      // bg-white/5 (translucent) + backdrop-blur + border-white/10
+      className="group relative bg-white/5 backdrop-blur-xl rounded-[2.5rem] overflow-hidden border border-white/10 flex flex-col h-full cursor-pointer hover:border-[#324CEA]/50 hover:shadow-[0_20px_50px_-12px_rgba(50,76,234,0.15)] transition-all duration-500"
     >
       {/* 1. Image Container */}
       <div className="relative h-64 w-full overflow-hidden">
@@ -119,64 +122,69 @@ function BlogCard({ post }) {
           src={post.image}
           alt={post.title}
           fill
-          className="object-cover transition-transform duration-700 group-hover:scale-110"
+          className="object-cover transition-transform duration-700 group-hover:scale-110 opacity-90 group-hover:opacity-100"
         />
 
-        {/* Overlay Gradient */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-60" />
+        {/* Overlay: Gradient to seamless blend image into dark body */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#111B22] via-[#111B22]/60 to-transparent" />
 
-        {/* Date Badge (Floating) */}
-        <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-2 rounded-xl text-center shadow-lg border border-white/20">
-          <span className="block text-xl font-black text-[#111B22] leading-none">
+        {/* Date Badge (Glassy) */}
+        <div className="absolute top-5 left-5 bg-black/40 backdrop-blur-md px-4 py-3 rounded-2xl border border-white/10 shadow-lg group-hover:bg-[#324CEA] group-hover:border-[#324CEA] transition-colors duration-300">
+          <span className="block text-2xl font-black text-white leading-none mb-1">
             {post.date.day}
           </span>
-          <span className="block text-[10px] font-bold text-[#324CEA] uppercase tracking-wider">
+          <span className="block text-[10px] font-bold text-gray-300 uppercase tracking-widest group-hover:text-white/90">
             {post.date.month}
-          </span>
-          <span className="block text-[10px] font-medium text-gray-400">
-            {post.date.year}
           </span>
         </div>
 
         {/* Category Tag */}
-        <div className="absolute top-4 right-4 px-3 py-1 rounded-full bg-[#111B22]/80 backdrop-blur-md border border-white/10">
-          <span className="text-[10px] font-bold text-white uppercase tracking-wider">
+        <div className="absolute top-5 right-5 px-3 py-1.5 rounded-full bg-[#324CEA]/20 backdrop-blur-md border border-[#324CEA]/30">
+          <span className="text-[10px] font-bold text-[#324CEA] uppercase tracking-wider">
             {post.category}
           </span>
         </div>
       </div>
 
       {/* 2. Content Container */}
-      <div className="p-8 flex flex-col flex-grow relative">
+      <div className="p-8 pt-2 flex flex-col flex-grow relative z-10">
+        {/* Top Glow Line (Aesthetic detail) */}
+        <div className="absolute top-0 left-8 right-8 h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+
         {/* Meta Info */}
-        <div className="flex items-center gap-4 text-gray-400 text-xs font-medium mb-4">
-          <div className="flex items-center gap-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#324CEA]" />
-            <span>Blog</span>
+        <div className="flex items-center gap-4 text-gray-400 text-xs font-medium mb-5">
+          <div className="flex items-center gap-1.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#324CEA] shadow-[0_0_8px_#324CEA]" />
+            <span className="tracking-wide">Blog</span>
           </div>
-          <div className="flex items-center gap-1">
-            <MessageCircle className="w-3 h-3" />
-            <span>{post.comments} Comments</span>
+          <div className="flex items-center gap-1.5">
+            <MessageCircle className="w-3.5 h-3.5 text-gray-500" />
+            <span className="tracking-wide">{post.comments} Comments</span>
           </div>
         </div>
 
         {/* Title */}
-        <h3 className="text-2xl font-bold text-[#111B22] leading-tight mb-4 group-hover:text-[#324CEA] transition-colors duration-300">
+        <h3 className="text-2xl font-bold text-white leading-tight mb-4 group-hover:text-[#324CEA] transition-colors duration-300">
           {post.title}
         </h3>
 
         {/* Excerpt */}
-        <p className="text-gray-500 text-sm leading-relaxed mb-6 line-clamp-3">
+        <p className="text-gray-400 text-sm leading-relaxed mb-8 line-clamp-3 font-light">
           {post.excerpt}
         </p>
 
         {/* Footer / Read More */}
-        <div className="mt-auto pt-6 border-t border-gray-100 flex items-center justify-between">
-          <span className="text-xs font-bold text-gray-400 uppercase tracking-widest group-hover:text-[#111B22] transition-colors">
+        <div className="mt-auto pt-6 border-t border-white/5 flex items-center justify-between">
+          <span className="text-xs font-bold text-gray-500 uppercase tracking-widest group-hover:text-white transition-colors duration-300">
             Read Article
           </span>
-          <div className="w-10 h-10 rounded-full bg-[#F8F9FB] flex items-center justify-center group-hover:bg-[#324CEA] transition-colors duration-300">
-            <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-white transition-colors duration-300 -rotate-45 group-hover:rotate-0 transform transition-transform" />
+
+          {/* Animated Button */}
+          <div className="relative w-10 h-10 rounded-full bg-white/5 border border-white/5 flex items-center justify-center overflow-hidden group-hover:border-[#324CEA] transition-all duration-300">
+            {/* Hover Fill Background */}
+            <div className="absolute inset-0 bg-[#324CEA] translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
+
+            <ArrowRight className="relative z-10 w-4 h-4 text-gray-400 group-hover:text-white transition-colors duration-300 -rotate-45 group-hover:rotate-0 transform transition-transform" />
           </div>
         </div>
       </div>

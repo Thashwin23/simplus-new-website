@@ -14,8 +14,9 @@ export default function Page() {
     <div>
       <VideoSection />
       <OurPhilosophy />
-      <OurPolicies />
       <WhoWeAre />
+      <OurPolicies />
+
       <InvestmentApproach />
       <OurCommitment />
 
