@@ -9,12 +9,17 @@ import CustomerSatisfactionPolicy from "../components/about/CustomerSatisfaction
 
 export default function Page() {
   return (
-    <div>
+    <div className="scroll-smooth">
+      {" "}
+      {/* Add smooth scrolling here or in globals.css */}
       <IntroAbout />
       <WhoAreWe />
       <MissionVision />
-      <OurTeam />
-      <CustomerSatisfactionPolicy/>
+      {/* Added ID here for the scroll anchor */}
+      <div id="team">
+        <OurTeam />
+      </div>
+      <CustomerSatisfactionPolicy />
       <FAQ />
     </div>
   );

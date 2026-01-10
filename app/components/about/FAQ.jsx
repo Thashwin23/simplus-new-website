@@ -2,43 +2,65 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Plus, Minus, MessageCircleQuestion } from "lucide-react";
+import { Plus, Minus } from "lucide-react";
 
-// --- Mock Data ---
+// --- Data (Kept same as before) ---
 const faqData = [
   {
     id: 1,
-    q: "How does the investment verification process work?",
-    a: "We verify your identity using PAN and Aadhaar details to ensure compliance with regulatory standards. This process is seamless and ensures your investments are secure.",
+    q: "Who is Simplus?",
+    a: "Simplus is a financial consulting company; we provide simple, practical guidance rooted in knowledge and ethical practices. We are associates of Colaco & Aranha – a reputed investment services firm in Mangalore.",
   },
   {
     id: 2,
-    q: "Is my bank account information secure?",
-    a: "Absolutely. We use industry-grade encryption (AES-256) to link your bank account. We do not store your banking login credentials, and the link is used solely for secure deposits and withdrawals.",
+    q: "Who are your clients?",
+    a: "We serve only retail clients, not institutional investors. We offer only qualitative, long-term investment solutions, with no room for speculation or quick success schemes.",
   },
   {
     id: 3,
-    q: "Can I withdraw my money at any time?",
-    a: "Yes, most of our investment plans offer high liquidity. You can request a withdrawal at any time, and the funds will be credited to your linked bank account within 1-3 business days.",
+    q: "How can you help me?",
+    a: "We can help you assess and draw up a plan for meeting your family’s financial objectives.",
   },
   {
     id: 4,
-    q: "What kind of returns can I expect?",
-    a: "We aim for optimum returns by balancing risk and reward. While past performance is not a guarantee of future results, our philosophy focuses on beating inflation and generating long-term wealth.",
+    q: "What processes do you follow?",
+    a: "Our operations are ethical, transparent and follow well-planned, systematic processes. Before signing-up with a customer, we acquaint him or her with our guidance policy and business philosophy, and share introductory reading material. Only after the customer has read the information and is convinced about working with us, do we initiate the next steps.",
   },
   {
     id: 5,
-    q: "Do you offer advisory services for beginners?",
-    a: "Yes! Our platform is designed for both beginners and experts. We provide guided investment paths, educational resources, and behavioral coaching to help you avoid common financial pitfalls.",
+    q: "How can I truly benefit from your practical, ethical guidance?",
+    a: "Adhere to the plan suggested, review it periodically, and most importantly, don’t tinker with it due to peer-pressure or the temptation of making a quick buck. Remember, the plans are designed to fulfill a particular goal and at a particular time.",
   },
 ];
+
+// --- NEW: Entrance Animation Variants ---
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.15, // Delay between items appearing
+      delayChildren: 0.1,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 30, scale: 0.98 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: { duration: 0.5, ease: "easeOut" },
+  },
+};
 
 export default function FAQ() {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
     <section className="w-full py-24 px-4 md:px-8 bg-white relative overflow-hidden font-sans">
-      {/* --- 1. ANIMATED BACKGROUND BLOBS (Removes "Dullness") --- */}
+      {/* --- Ambient Background --- */}
       <div className="absolute inset-0 pointer-events-none">
         <motion.div
           animate={{
@@ -60,35 +82,32 @@ export default function FAQ() {
         />
       </div>
 
-      <div className="max-w-[900px] mx-auto relative z-10">
-        {/* --- Header --- */}
-        <div className="text-center mb-16">
+      <div className="max-w-[1300px] mx-auto relative z-10">
+        {/* --- Header (Strict Layout Kept) --- */}
+        <div className="relative pl-6 md:pl-8 border-l-4 border-[#324CEA] mb-16">
           <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-50 text-[#324CEA] text-[11px] font-extrabold uppercase tracking-[0.2em] border border-gray-100 mb-6 shadow-sm"
+            transition={{ duration: 0.6 }}
           >
-            <MessageCircleQuestion className="w-4 h-4" />
-            <span>Support</span>
-          </motion.div>
-
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-4xl md:text-6xl font-black text-[#111B22] tracking-tighter mb-4"
-          >
-            Common{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#324CEA] to-blue-400">
-              Questions
+            <span className="block text-[#324CEA] font-bold tracking-[0.3em] text-xs uppercase mb-4">
+              Support
             </span>
-          </motion.h2>
+            <h1 className="text-5xl md:text-7xl font-bold text-[#111B22] leading-[0.9] tracking-tighter">
+              Common <br /> Questions.
+            </h1>
+          </motion.div>
         </div>
 
-        {/* --- FAQ List --- */}
-        <div className="flex flex-col gap-4">
+        {/* --- FAQ List Container with Stagger Animation --- */}
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-50px" }}
+          className="flex flex-col gap-5 max-w-[950px]"
+        >
           {faqData.map((item, index) => (
             <FaqItem
               key={item.id}
@@ -97,32 +116,34 @@ export default function FAQ() {
               onToggle={() => setOpenIndex(openIndex === index ? null : index)}
             />
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );
 }
 
 /**
- * Single FAQ Item Component
- * Uses `layout` prop for smooth physics-based resizing
+ * Single FAQ Item Component with Leaf Style & Animation
  */
 function FaqItem({ item, isOpen, onToggle }) {
   return (
     <motion.div
-      layout // KEY: Allows the card to animate its layout changes smoothly
+      layout
+      variants={itemVariants} // Apply entrance animation variant
       onClick={onToggle}
       initial={false}
       animate={{
         backgroundColor: isOpen ? "#FFFFFF" : "#F8F9FB",
         borderColor: isOpen ? "#324CEA" : "transparent",
         boxShadow: isOpen
-          ? "0px 10px 40px -10px rgba(50, 76, 234, 0.15)"
+          ? "0px 15px 40px -10px rgba(50, 76, 234, 0.15)"
           : "none",
       }}
+      whileHover={{ scale: isOpen ? 1 : 1.01, y: isOpen ? 0 : -2 }} // Subtle hover lift when closed
       transition={{ duration: 0.3 }}
-      className={`relative border-2 rounded-[1.5rem] overflow-hidden cursor-pointer group ${
-        !isOpen && "hover:bg-gray-100"
+      // NEW: Leaf Style Border Radius (TL/BR small, TR/BL large)
+      className={`relative border-2 rounded-tl-2xl rounded-br-2xl rounded-tr-[3.5rem] rounded-bl-[3.5rem] overflow-hidden cursor-pointer group transition-all ${
+        !isOpen && "hover:bg-[#F0F2F5] hover:border-gray-200"
       }`}
     >
       {/* Question Header */}
@@ -131,45 +152,38 @@ function FaqItem({ item, isOpen, onToggle }) {
         className="p-6 md:p-8 flex items-center justify-between gap-6"
       >
         <h3
-          className={`text-lg md:text-xl font-bold leading-tight transition-colors duration-300 ${
-            isOpen ? "text-[#324CEA]" : "text-[#111B22]"
+          className={`text-lg md:text-xl font-bold leading-tight transition-colors duration-300 pr-8 ${
+            isOpen
+              ? "text-[#324CEA]"
+              : "text-[#111B22] group-hover:text-[#324CEA]"
           }`}
         >
           {item.q}
         </h3>
 
         {/* Animated Icon Button */}
-        <div className="shrink-0 relative w-10 h-10">
+        <div className="shrink-0 relative w-12 h-12">
           <motion.div
-            className={`absolute inset-0 rounded-full flex items-center justify-center border-2 transition-colors duration-300 ${
+            className={`absolute inset-0 rounded-full flex items-center justify-center border-2 transition-all duration-300 ${
               isOpen
-                ? "bg-[#324CEA] border-[#324CEA] text-white"
-                : "bg-white border-gray-200 text-gray-400 group-hover:border-[#324CEA]/50"
+                ? "bg-[#324CEA] border-[#324CEA] text-white rotate-180 shadow-md shadow-[#324CEA]/30"
+                : "bg-white border-gray-200 text-gray-400 group-hover:border-[#324CEA] group-hover:text-[#324CEA] group-hover:bg-[#324CEA]/5"
             }`}
           >
-            <AnimatePresence mode="wait">
-              {isOpen ? (
-                <motion.div
-                  key="minus"
-                  initial={{ rotate: -90, opacity: 0 }}
-                  animate={{ rotate: 0, opacity: 1 }}
-                  exit={{ rotate: 90, opacity: 0 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <Minus className="w-5 h-5" strokeWidth={3} />
-                </motion.div>
-              ) : (
-                <motion.div
-                  key="plus"
-                  initial={{ rotate: 90, opacity: 0 }}
-                  animate={{ rotate: 0, opacity: 1 }}
-                  exit={{ rotate: -90, opacity: 0 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <Plus className="w-5 h-5" strokeWidth={3} />
-                </motion.div>
-              )}
-            </AnimatePresence>
+            {/* Using just Minus and rotating the container is smoother than swapping icons */}
+            <Minus
+              className="w-5 h-5 transition-transform duration-300"
+              strokeWidth={3}
+            />
+            {/* Absolute Plus icon that fades out when open */}
+            <motion.div
+              initial={{ opacity: 1, rotate: 90 }}
+              animate={{ opacity: isOpen ? 0 : 1, rotate: isOpen ? 0 : 90 }}
+              transition={{ duration: 0.3 }}
+              className="absolute inset-0 flex items-center justify-center"
+            >
+              <Minus className="w-5 h-5" strokeWidth={3} />
+            </motion.div>
           </motion.div>
         </div>
       </motion.div>
@@ -181,15 +195,18 @@ function FaqItem({ item, isOpen, onToggle }) {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}
+            transition={{ duration: 0.4, ease: [0.04, 0.62, 0.23, 0.98] }} // Smoother spring-like ease
           >
-            <div className="px-6 md:px-8 pb-8 pt-0">
+            <div className="px-6 md:px-8 pb-8 pt-0 relative z-10">
+              {/* Decorative subtle background shape for open state */}
+              <div className="absolute bottom-0 left-0 w-full h-24 bg-gradient-to-t from-[#324CEA]/5 to-transparent -z-10 opacity-50 pointer-events-none rounded-bl-[3.5rem]" />
+
               {/* Decorative Line */}
               <motion.div
-                initial={{ width: 0 }}
-                animate={{ width: "100%" }}
+                initial={{ width: 0, opacity: 0 }}
+                animate={{ width: "100%", opacity: 1 }}
                 transition={{ duration: 0.5, delay: 0.1 }}
-                className="h-[1px] bg-gradient-to-r from-[#324CEA]/20 to-transparent mb-4"
+                className="h-[1px] bg-gradient-to-r from-[#324CEA]/30 via-[#324CEA]/10 to-transparent mb-5"
               />
               <p className="text-gray-600 text-base md:text-lg leading-relaxed font-medium">
                 {item.a}

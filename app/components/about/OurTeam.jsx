@@ -156,7 +156,7 @@ export default function OurTeam() {
       <div className="max-w-[1400px] mx-auto relative mt-20 px-6 md:px-12">
         {/* --- MAIN HEADER --- */}
         <div className="mb-20 flex flex-col lg:flex-row lg:items-end justify-between gap-10 border-b border-gray-100 pb-10">
-          <div className="relative pl-6 md:pl-8 border-l-4 border-[#324CEA]">
+          <div className="relative pl-6 md:pl-8 border-l-[6px] border-[#324CEA]">
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
