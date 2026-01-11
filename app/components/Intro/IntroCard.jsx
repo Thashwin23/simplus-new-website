@@ -130,8 +130,7 @@ export default function IntroCard() {
                 </motion.div>
               </AnimatePresence>
             </div>
-            {/* Buttons */}
-            // ... inside your IntroCard component return statement ...
+
             {/* Buttons */}
             <div className="flex flex-wrap gap-6 md:gap-8 items-center justify-center lg:justify-start pt-10 md:pt-16">
               <button className="bg-[#00CE67] hover:bg-[#00b058] transition text-[#111B22] text-base md:text-lg font-bold rounded-full px-8 py-3 shadow-[0_0_20px_rgba(0,206,103,0.3)]">
