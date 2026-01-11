@@ -16,7 +16,7 @@ const resources = [
     comments: 0,
     image:
       "https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=1000&auto=format&fit=crop",
-    category: "Investment",
+    // category: "Investment",
   },
   {
     id: 2,
@@ -27,7 +27,7 @@ const resources = [
     comments: 1,
     image:
       "https://images.unsplash.com/photo-1664575602276-acd073f104c1?q=80&w=1000&auto=format&fit=crop",
-    category: "Lifestyle",
+    // category: "Lifestyle",
   },
   {
     id: 3,
@@ -38,7 +38,7 @@ const resources = [
     comments: 1,
     image:
       "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=1000&auto=format&fit=crop",
-    category: "Advisory",
+    // category: "Advisory",
   },
 ];
 
@@ -139,11 +139,6 @@ function BlogCard({ post }) {
         </div>
 
         {/* Category Tag */}
-        <div className="absolute top-5 right-5 px-3 py-1.5 rounded-full bg-[#324CEA]/20 backdrop-blur-md border border-[#324CEA]/30">
-          <span className="text-[10px] font-bold text-[#324CEA] uppercase tracking-wider">
-            {post.category}
-          </span>
-        </div>
       </div>
 
       {/* 2. Content Container */}

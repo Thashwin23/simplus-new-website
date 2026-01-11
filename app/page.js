@@ -1,9 +1,16 @@
 "use client";
 
-import { useEffect, useState, useMemo } from "react";
+import { useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight } from "iconsax-react";
+import dynamic from "next/dynamic";
+
+// --- 1. Dynamic Import for Lottie (Fixes SSR/White Screen issues) ---
+const Lottie = dynamic(() => import("lottie-react"), { ssr: false });
+
+// --- 2. Correct Import Path (Based on your folder structure) ---
+import logoAnimation from "@/public/lottie/logo.json";
 
 // --- Configuration ---
 
@@ -30,7 +37,6 @@ const TEXT_SEGMENTS = [
   },
 ];
 
-const LOGO_DURATION_MS = 2000;
 const READ_DELAY_MS = 4000;
 
 // --- Animation Variants ---
@@ -39,7 +45,7 @@ const containerVariants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.08, // Typing speed
+      staggerChildren: 0.04, // Faster typing for better UX
       delayChildren: 0.5,
     },
   },
@@ -90,13 +96,12 @@ export default function IntroSplash() {
     return flatList;
   }, []);
 
-  // 1. Handle Logo Timer
-  useEffect(() => {
-    const timer = setTimeout(() => {
+  // 1. Handle Lottie Completion
+  const handleLogoComplete = () => {
+    setTimeout(() => {
       setStage("text");
-    }, LOGO_DURATION_MS);
-    return () => clearTimeout(timer);
-  }, []);
+    }, 500);
+  };
 
   // 2. Handle Auto-Redirection
   const handleTypingComplete = () => {
@@ -111,17 +116,18 @@ export default function IntroSplash() {
   };
 
   return (
-    <div className="min-h-screen bg-[#111B22] relative flex items-center justify-center p-6 overflow-hidden">
-      {/* --- SKIP BUTTON --- */}
+    // Updated: min-h-[100dvh] ensures it fits mobile screens perfectly including browser bars
+    <div className="min-h-[100dvh] bg-[#111B22] relative flex flex-col items-center justify-center p-6 overflow-hidden font-sans">
+      {/* --- SKIP BUTTON (Fixed to bottom-right) --- */}
       <button
         onClick={handleSkip}
-        className="absolute bottom-8 right-8 z-50 flex items-center gap-3 px-6 py-2 rounded-full border border-[#00CE67]/30 text-[#00CE67] hover:bg-[#00CE67] hover:text-[#111B22] transition-all duration-300 group shadow-[0_0_20px_rgba(0,206,103,0.1)]"
+        className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-5 py-2 md:px-6 md:py-2 rounded-full border border-[#00CE67]/30 text-[#00CE67] bg-[#111B22]/80 backdrop-blur-md hover:bg-[#00CE67] hover:text-[#111B22] transition-all duration-300 group shadow-[0_0_20px_rgba(0,206,103,0.1)]"
       >
-        <span className="text-xs font-bold tracking-[0.2em] uppercase">
+        <span className="text-[10px] md:text-xs font-bold tracking-[0.2em] uppercase">
           Skip Intro
         </span>
         <ArrowRight
-          size={18}
+          size={16}
           variant="Bold"
           className="group-hover:translate-x-1 transition-transform"
         />
@@ -130,25 +136,31 @@ export default function IntroSplash() {
       {/* Decorative Glow */}
       <div className="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-[#324CEA]/5 to-transparent pointer-events-none" />
 
-      <div className="max-w-4xl w-full flex flex-col items-center justify-center relative z-10">
+      {/* Main Content Wrapper */}
+      <div className="w-full max-w-5xl flex flex-col items-center justify-center relative z-10 h-full">
         <AnimatePresence mode="wait">
-          {/* --- STAGE 1: ANIMATED LOGO --- */}
+          {/* --- STAGE 1: LOTTIE ANIMATION --- */}
           {stage === "logo" && (
             <motion.div
               key="logo-stage"
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 1.1, filter: "blur(10px)" }}
+              exit={{ opacity: 0, scale: 1.1, filter: "blur(20px)" }}
               transition={{ duration: 0.8 }}
-              className="flex flex-col items-center"
+              className="flex flex-col items-center justify-center w-full"
             >
-              <div className="w-32 h-32 md:w-40 md:h-40 bg-gradient-to-tr from-[#324CEA] to-[#1c2a35] rounded-full border border-[#324CEA]/30 flex items-center justify-center shadow-[0_0_50px_rgba(50,76,234,0.3)] relative">
-                <motion.div
-                  animate={{ scale: [1, 1.2, 1], opacity: [0.5, 0, 0.5] }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                  className="absolute inset-0 rounded-full border border-[#324CEA]"
+              {/* Responsive Container for Lottie */}
+              <div className="w-full max-w-[300px] md:max-w-[600px] aspect-video relative flex items-center justify-center">
+                <Lottie
+                  animationData={logoAnimation}
+                  loop={false}
+                  autoplay={true}
+                  onComplete={handleLogoComplete}
+                  className="w-full h-auto"
+                  rendererSettings={{
+                    preserveAspectRatio: "xMidYMid slice",
+                  }}
                 />
-                <span className="text-4xl">🚀</span>
               </div>
             </motion.div>
           )}
@@ -157,27 +169,29 @@ export default function IntroSplash() {
           {stage === "text" && (
             <motion.div
               key="text-stage"
-              className="w-full text-center"
+              className="w-full text-center mt-4 md:mt-8 pb-20 md:pb-0" // Added pb-20 to prevent overlap with button on small screens
               initial="hidden"
               animate="visible"
               exit="exit"
             >
-              {/* Heading appears first */}
-              <motion.div variants={headingVariants} className="mb-10">
-                <span className="text-[#324CEA] text-sm font-bold tracking-[0.3em] uppercase block mb-2">
+              {/* Heading */}
+              <motion.div variants={headingVariants} className="mb-6 md:mb-10">
+                <span className="text-[#324CEA] text-[10px] md:text-sm font-bold tracking-[0.3em] uppercase block mb-2">
                   Welcome to
                 </span>
-                <h1 className="text-4xl md:text-6xl font-bold text-white tracking-tight">
+                {/* Scaled down heading for mobile (text-3xl) */}
+                <h1 className="text-3xl md:text-6xl font-bold text-white tracking-tight">
                   Our Philosophy
                 </h1>
-                <div className="w-20 h-1 bg-[#324CEA] mx-auto mt-6 rounded-full" />
+                <div className="w-16 md:w-20 h-1 bg-[#324CEA] mx-auto mt-4 md:mt-6 rounded-full" />
               </motion.div>
 
-              {/* Typing Paragraph Content */}
+              {/* Typing Content */}
               <motion.div
                 variants={containerVariants}
                 onAnimationComplete={handleTypingComplete}
-                className="text-base md:text-xl lg:text-2xl leading-relaxed md:leading-[2] text-gray-300 font-light max-w-4xl mx-auto"
+                // Scaled down text for mobile (text-sm/base)
+                className="text-sm sm:text-base md:text-xl lg:text-2xl leading-relaxed md:leading-[2] text-gray-300 font-light max-w-4xl mx-auto px-2"
               >
                 {allWords.map((item, index) => (
                   <span key={index}>
@@ -192,22 +206,10 @@ export default function IntroSplash() {
 
                     {/* Creative Paragraph Spacing */}
                     {item.isExampleEnd && (
-                      <span className="block w-full h-10 md:h-14 content-['']" />
+                      <span className="block w-full h-4 md:h-10 content-['']" />
                     )}
                   </span>
                 ))}
-
-                {/* Blinking Cursor */}
-                <motion.span
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{
-                    repeat: Infinity,
-                    duration: 0.7,
-                    repeatType: "reverse",
-                  }}
-                  className="inline-block w-[3px] h-[1.2em] bg-[#00CE67] align-middle ml-2"
-                />
               </motion.div>
             </motion.div>
           )}

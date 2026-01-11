@@ -2,7 +2,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { FileText, Download, ArrowUpRight } from "lucide-react";
+import { FileText, ArrowUpRight } from "lucide-react";
 
 // --- Mock Data ---
 const pdfData = [
@@ -65,27 +65,39 @@ export default function BrokeragePage() {
       <div className="absolute bottom-[10%] left-[-10%] w-[500px] h-[500px] bg-[#00CE67]/5 rounded-full blur-[100px] pointer-events-none" />
 
       <div className="max-w-[1400px] mx-auto px-6 md:px-12 pt-32 md:pt-40 pb-20 relative z-10">
-        {/* === Page Header === */}
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="mb-12 md:mb-16 max-w-2xl"
-        >
-          <div className="flex items-center gap-3 mb-4">
-            <div className="h-1 w-10 bg-[#324CEA] rounded-full" />
-            <span className="text-[#324CEA] font-bold tracking-widest text-xs uppercase">
-              Transparency First
-            </span>
+        {/* === UPDATED: Left-Border Split Header === */}
+        <div className="mb-20 flex flex-col lg:flex-row lg:items-end justify-between gap-10 border-b border-gray-200 pb-10">
+          <div className="relative pl-6 md:pl-8 border-l-[6px] border-[#324CEA]">
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6 }}
+            >
+              <span className="block text-[#324CEA] font-bold tracking-[0.3em] text-xs uppercase mb-4">
+                Transparency First
+              </span>
+              <h1 className="text-5xl md:text-7xl font-bold text-[#111B22] leading-[0.9] tracking-tighter">
+                Brokerage <br /> Structure.
+              </h1>
+            </motion.div>
           </div>
-          <h1 className="text-4xl md:text-5xl font-black text-[#111B22] tracking-tight mb-4">
-            Brokerage Structure
-          </h1>
-          <p className="text-gray-500 text-lg">
-            Access detailed breakdowns of all charges, fees, and taxes
-            associated with your trading and investment journey.
-          </p>
-        </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="max-w-xl"
+          >
+            <p className="text-xl md:text-2xl text-gray-500 font-light leading-relaxed">
+              Clear, upfront pricing with no hidden costs.{" "}
+              <span className="text-[#111B22] font-medium">
+                Detailed breakdowns
+              </span>{" "}
+              of all charges, fees, and taxes for your investment journey.
+            </p>
+          </motion.div>
+        </div>
+        {/* === END Header === */}
 
         {/* === Card Grid === */}
         <motion.div
@@ -103,13 +115,13 @@ export default function BrokeragePage() {
   );
 }
 
-// --- Sub-Component: Glossy PDF Card (No Link) ---
+// --- Sub-Component: Glossy PDF Card (View Only) ---
 function PdfCard({ data }) {
   return (
     <motion.div
       variants={cardVariants}
       whileHover={{ y: -8 }}
-      className="group relative bg-white rounded-[2rem] p-8 shadow-sm hover:shadow-[0_20px_40px_-15px_rgba(50,76,234,0.15)] border border-gray-100 hover:border-[#324CEA]/30 transition-all duration-300 flex flex-col justify-between h-full overflow-hidden cursor-default"
+      className="group relative bg-white rounded-[2rem] p-8 shadow-sm hover:shadow-[0_20px_40px_-15px_rgba(50,76,234,0.15)] border border-gray-100 hover:border-[#324CEA]/30 transition-all duration-300 flex flex-col justify-between h-full overflow-hidden cursor-pointer"
     >
       {/* Decorative Gradient Shine on Hover */}
       <div className="absolute inset-0 bg-gradient-to-br from-white via-transparent to-[#324CEA]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
@@ -138,21 +150,15 @@ function PdfCard({ data }) {
         </p>
       </div>
 
-      {/* Bottom Action Section (Visual Only) */}
+      {/* Bottom Action Section (View Only) */}
       <div className="relative z-10 mt-8 pt-6 border-t border-gray-100 group-hover:border-[#324CEA]/10 transition-colors duration-300 flex items-center justify-between">
         <span className="text-xs font-bold text-gray-400 group-hover:text-[#324CEA] uppercase tracking-widest transition-colors duration-300">
-          View Document
+          View Details
         </span>
 
-        <div className="relative w-8 h-8">
-          {/* Initial Arrow */}
-          <div className="absolute inset-0 flex items-center justify-center transition-all duration-300 group-hover:translate-x-4 group-hover:opacity-0">
-            <ArrowUpRight className="w-5 h-5 text-gray-300" />
-          </div>
-          {/* Hover Download Icon */}
-          <div className="absolute inset-0 flex items-center justify-center transition-all duration-300 -translate-x-4 opacity-0 group-hover:translate-x-0 group-hover:opacity-100">
-            <Download className="w-5 h-5 text-[#324CEA]" />
-          </div>
+        {/* Action Button */}
+        <div className="w-10 h-10 rounded-full bg-gray-50 border border-gray-100 flex items-center justify-center group-hover:bg-[#324CEA] group-hover:border-[#324CEA] transition-all duration-300">
+          <ArrowUpRight className="w-5 h-5 text-gray-400 group-hover:text-white transition-colors duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </div>
       </div>
     </motion.div>

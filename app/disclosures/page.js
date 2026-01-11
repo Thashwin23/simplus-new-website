@@ -6,7 +6,6 @@ import {
   ShieldAlert,
   FileText,
   Info,
-  AlertTriangle,
   DollarSign,
   MessageSquare,
   Briefcase,
@@ -228,12 +227,8 @@ export default function Disclosures() {
             <div className="absolute -inset-0.5 bg-gradient-to-r from-red-500/20 to-orange-500/20 rounded-[2rem] blur opacity-50 group-hover:opacity-100 transition duration-500"></div>
             <div className="relative bg-[#1A202C] rounded-[1.8rem] p-8 md:p-12 border border-red-500/20 shadow-2xl">
               <div className="flex items-start gap-5 mb-8">
-                <div className="w-14 h-14 rounded-2xl bg-red-500/10 text-red-500 flex items-center justify-center border border-red-500/20 shrink-0 mt-1">
-                  <AlertTriangle className="w-7 h-7" />
-                </div>
                 <h2 className="text-3xl font-bold text-white leading-tight">
-                  4. Risk, Risk Management, Past Performance and Investor
-                  Education:
+                  4.Risk Management, Past Performance and Investor Education:
                 </h2>
               </div>
 
@@ -797,20 +792,26 @@ export default function Disclosures() {
             </div>
           </motion.div>
 
-          {/* === Sign Off === */}
+          {/* === UPDATED Sign Off === */}
           <motion.div
             variants={itemVariants}
-            className="mt-24 pt-12 border-t border-white/10 flex flex-col items-center text-center"
+            className="mt-20 pt-10 border-t border-white/10 w-full"
           >
-            <p className="text-gray-400 text-lg mb-4">
-              For Simplus Wealth Private Limited,
-            </p>
-            <div className="font-serif text-4xl text-white italic mb-3">
-              Deepak Krishnamurty Rao
+            <div className="flex flex-col items-start">
+              <p className="text-gray-500 text-sm font-medium mb-6">
+                For Simplus Wealth Private Limited,
+              </p>
+
+              {/* Signature Block */}
+              <div>
+                <h3 className="text-white font-serif text-2xl italic mb-1">
+                  Deepak Krishnamurty Rao
+                </h3>
+                <p className="text-[#324CEA] text-xs font-bold uppercase tracking-widest">
+                  Founder & Director
+                </p>
+              </div>
             </div>
-            <p className="text-[#324CEA] font-bold text-base tracking-widest uppercase">
-              Founder & Director
-            </p>
           </motion.div>
         </motion.div>
       </div>
@@ -827,9 +828,6 @@ function DisclosureCard({ number, title, icon: Icon, children }) {
       className="bg-white/5 backdrop-blur-md border border-white/10 p-8 md:p-12 rounded-[2.5rem] hover:border-[#324CEA]/30 transition-all duration-500 shadow-xl group"
     >
       <div className="flex items-start gap-5 mb-8">
-        <div className="w-14 h-14 rounded-2xl bg-[#324CEA]/10 text-[#324CEA] flex items-center justify-center border border-[#324CEA]/20 shadow-[0_0_20px_rgba(50,76,234,0.1)] shrink-0 group-hover:bg-[#324CEA] group-hover:text-white transition-colors duration-300">
-          <Icon className="w-7 h-7" strokeWidth={2} />
-        </div>
         <h2 className="text-3xl font-bold text-white leading-tight">
           <span className="text-gray-500 font-medium mr-4 opacity-50">
             {number}.

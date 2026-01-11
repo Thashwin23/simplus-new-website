@@ -1,5 +1,7 @@
-import Image from "next/image";
+"use client";
 import React, { useState, useRef } from "react";
+import { motion } from "framer-motion";
+import { Play } from "lucide-react"; // Using Lucide icon for cleaner SVG
 
 export default function VideoSection() {
   const videoRef = useRef(null);
@@ -20,54 +22,69 @@ export default function VideoSection() {
   };
 
   return (
-    // 1. Removed min-h-screen, using padding for height
-    <div className=" w-full bg-[#F6F7F8] max-md:p-4 max-aboveIpad:p-10  py-16 overflow-hidden relative z-10 ">
-      <div className="aboveIpad:max-w-312 mx-auto aboveIpad:px-10 relative">
-        {/* --- Video Player Container --- */}
-        {/* Removed mt-16 */}
-        <div className="w-full h-[65vh] mt-20 max-w-5xl mx-auto aspect-video relative rounded-2xl overflow-hidden shadow-lg border- border-red-500">
+    // 1. Background: Dark Cinematic Gradient
+    <section className="w-full py-24 relative overflow-hidden bg-gradient-to-b from-[#111B22] via-[#0D1419] to-[#111B22]">
+      {/* 2. Ambient Light Glow (Behind the video) */}
+      {/* This creates that "YouTube Ambient Mode" feel */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] bg-[#324CEA]/30 blur-[120px] rounded-full opacity-60 pointer-events-none" />
+
+      {/* Container - Stretched wider (max-w-7xl) */}
+      <div className="container mx-auto px-4 md:px-8 relative z-10">
+        {/* Video Wrapper */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
+          className="relative w-full max-w-7xl mx-auto aspect-video rounded-3xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/10 group"
+        >
           {/* The HTML5 Video Element */}
           <video
             ref={videoRef}
-            // 2. Added z-10 for stacking
-            // 3. Added preload="metadata" to help load poster
-            className="w-full h-full object-cover relative z-10"
+            className="w-full h-full object-cover"
             src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
             poster="https://images.pexels.com/photos/91227/pexels-photo-91227.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
             onEnded={handleVideoEnd}
             controls={isPlaying}
-            preload="metadata" // <-- ADDED
+            preload="metadata"
+            playsInline
           >
             Your browser does not support the video tag.
           </video>
 
-          {/* Custom Play Button Overlay */}
-          {/* This renders only when isPlaying is false */}
-          {!isPlaying && (
-            <div
-              // 2. Added z-20 to ensure it's on top of the video
-              className="absolute inset-0 flex items-center justify-center cursor-pointer transition-opacity duration-300 z-20" // <-- ADDED Z-20
+          {/* Custom Overlay (Title & Play Button) */}
+          {/* Fades out when playing */}
+          <div
+            className={`absolute inset-0 bg-black/40 flex flex-col items-center justify-center transition-all duration-500 z-20 ${
+              isPlaying ? "opacity-0 pointer-events-none" : "opacity-100"
+            }`}
+          >
+            {/* Play Button - Glassmorphism Style */}
+            <button
               onClick={handlePlay}
+              className="relative group/btn"
+              aria-label="Play video"
             >
-              <button
-                aria-label="Play video"
-                className="w-20 h-20 bg-white bg-opacity-30 rounded-full flex items-center cursor-pointer justify-center backdrop-blur-sm transition-transform hover:scale-110"
-              >
-                {/* Play Triangle SVG Icon */}
-                <svg
-                  className="w-15 h-15 text-black mr-1"
-                  fill="currentColor"
-                  viewBox="0 0 24 24"
-                  xmlns="http://www.w3.org/2000/svg"
-                  style={{ transform: "translateX(2px)" }}
-                >
-                  <path d="M8 5v14l11-7z" />
-                </svg>
-              </button>
+              {/* Pulse Effect */}
+              <div className="absolute inset-0 bg-white/30 rounded-full blur-xl scale-75 group-hover/btn:scale-110 transition-transform duration-500" />
+
+              <div className="relative w-20 h-20 md:w-24 md:h-24 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center border border-white/30 shadow-2xl transition-transform duration-300 group-hover/btn:scale-105 group-hover/btn:bg-white/20">
+                <Play className="w-8 h-8 md:w-10 md:h-10 text-white fill-white ml-1" />
+              </div>
+            </button>
+
+            {/* Optional: Video Context Text */}
+            <div className="mt-8 text-center px-4">
+              <span className="inline-block py-1 px-3 rounded-full bg-[#324CEA]/20 border border-[#324CEA]/30 text-[#324CEA] text-xs font-bold tracking-widest uppercase mb-3 backdrop-blur-sm">
+                Watch the Film
+              </span>
+              <h3 className="text-2xl md:text-4xl font-bold text-white tracking-tight drop-shadow-lg">
+                Experience the Journey
+              </h3>
             </div>
-          )}
-        </div>
+          </div>
+        </motion.div>
       </div>
-    </div>
+    </section>
   );
 }

@@ -142,7 +142,7 @@ function FaqItem({ item, isOpen, onToggle }) {
       whileHover={{ scale: isOpen ? 1 : 1.01, y: isOpen ? 0 : -2 }} // Subtle hover lift when closed
       transition={{ duration: 0.3 }}
       // NEW: Leaf Style Border Radius (TL/BR small, TR/BL large)
-      className={`relative border-2 rounded-tl-2xl rounded-br-2xl rounded-tr-[3.5rem] rounded-bl-[3.5rem] overflow-hidden cursor-pointer group transition-all ${
+      className={`relative rounded-2xl shadow-lg overflow-hidden cursor-pointer group transition-all ${
         !isOpen && "hover:bg-[#F0F2F5] hover:border-gray-200"
       }`}
     >

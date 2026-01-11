@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Target, Compass, Clock, CheckCircle2 } from "lucide-react";
+import { Target, Compass, Clock } from "lucide-react";
 
 // --- Animation Variants ---
 const containerVariants = {
@@ -11,146 +11,132 @@ const containerVariants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.15,
+      staggerChildren: 0.2, // Stagger effect for cards
       delayChildren: 0.1,
     },
   },
 };
 
-const itemVariants = {
-  hidden: { opacity: 0, y: 30 },
+const cardVariants = {
+  hidden: { opacity: 0, x: -30 }, // Slide in from left
   visible: {
     opacity: 1,
-    y: 0,
-    transition: { type: "spring", stiffness: 50, damping: 20 },
+    x: 0,
+    transition: { type: "spring", stiffness: 60, damping: 20 },
   },
 };
 
-const imageVariants = {
-  hidden: { opacity: 0, scale: 0.9, rotate: -2 },
+const imageFloatVariants = {
+  hidden: { opacity: 0, scale: 0.9, x: 30 },
   visible: {
     opacity: 1,
     scale: 1,
-    rotate: 0,
+    x: 0,
     transition: { duration: 0.8, ease: "easeOut" },
+  },
+  float: {
+    y: [-10, 10, -10],
+    rotate: [0, 1, -1, 0],
+    transition: {
+      duration: 6,
+      repeat: Infinity,
+      ease: "easeInOut",
+    },
   },
 };
 
 export default function WhoAreWe() {
   return (
-    <section className="w-full min-h-screen bg-white py-24 px-6 md:px-12 relative overflow-hidden font-sans flex items-center">
+    <section className="w-full min-h-screen bg-white py-24 px-6 md:px-12 relative overflow-hidden font-sans flex flex-col justify-center">
       {/* --- Background Ambience --- */}
-      <div className="absolute top-0 right-0 w-[40%] h-[60%] bg-gradient-to-b from-[#324CEA]/5 to-transparent blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-[40%] h-[40%] bg-gradient-to-t from-[#324CEA]/5 to-transparent blur-3xl pointer-events-none" />
+      {/* Dynamic Gradient Mesh */}
+      <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-gradient-to-b from-[#324CEA]/5 via-[#00CE67]/5 to-transparent blur-[100px] pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-gradient-to-t from-[#324CEA]/5 to-transparent blur-[100px] pointer-events-none" />
 
-      <div className="max-w-[1300px] mx-auto w-full relative z-10">
-        {/* --- Header Tag --- */}
-        <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          className="mb-8 pl-6 border-l-[4px] border-[#324CEA]"
-        >
-          <span className="text-[#324CEA] text-sm font-bold uppercase tracking-[0.2em]">
-            Who are we?
-          </span>
-        </motion.div>
+      {/* Subtle Grid Pattern for texture */}
+      <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.03] mix-blend-overlay pointer-events-none" />
 
-        {/* --- Main Grid Layout --- */}
+      <div className="max-w-[1400px] mx-auto w-full relative z-10">
+        {/* --- HEADER --- */}
+        <div className="mb-20 flex flex-col lg:flex-row lg:items-end justify-between gap-10 border-b border-gray-100 pb-10">
+          <div className="relative pl-6 md:pl-8 border-l-[6px] border-[#324CEA]">
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+            >
+              <span className="block text-[#324CEA] font-bold tracking-[0.3em] text-xs uppercase mb-4">
+                Who are we?
+              </span>
+              <h1 className="text-4xl md:text-6xl font-bold text-[#111B22] leading-[1.1] tracking-tight">
+                We Simplify <br /> The Way You Pay.
+              </h1>
+            </motion.div>
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="max-w-xl"
+          >
+            <p className="text-xl text-gray-500 leading-relaxed font-light">
+              Our platform offers fast, secure, and convenient payment solutions
+              designed for the modern digital world.
+            </p>
+          </motion.div>
+        </div>
+
+        {/* --- MAIN CONTENT GRID --- */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center" // items-center aligns image to cards vertically
         >
-          {/* LEFT COLUMN: Content */}
-          <div className="col-span-12 lg:col-span-7 flex flex-col">
-            {/* Title */}
-            <motion.h2
-              variants={itemVariants}
-              className="text-3xl md:text-5xl font-bold text-[#111B22] leading-[1.2] mb-10 tracking-tight"
-            >
-              We Simplify The Way You Pay. <br />
-              <span className="text-gray-400 font-normal">
-                Our Platform Offers Fast, Secure, And Convenient Payment
-                Solutions.
-              </span>
-            </motion.h2>
-
-            {/* Feature List (Unified Blue Theme) */}
-            <div className="space-y-4">
+          {/* LEFT COLUMN: Feature Cards */}
+          <div className="col-span-12 lg:col-span-7 flex flex-col justify-center">
+            <div className="flex flex-col gap-5">
               <FeatureItem
                 icon={Target}
-                text="Empower you to understand, identify and plan to fulfill your financial goals. It's your money and you should take an active interest in managing it; we merely guide you in the right direction."
+                text="Empower you to understand, identify and plan to fulfill your financial goals. It's your money and you should take an active interest in managing it."
               />
 
               <FeatureItem
                 icon={Compass}
-                text="Guide you based on your needs and not ratings, short-lived market trends, etc. We know that one size doesn't fit all. Our primary objective is to help you define your own financial needs and plan according to them."
+                text="Guide you based on your needs and not ratings or short-lived market trends. We know that one size doesn't fit all solutions."
               />
 
               <FeatureItem
                 icon={Clock}
-                text="Plan for the long-term. We do not undertake short-term speculative investments, margin trading, intra-day trading, etc. We do not support clients with such requirements."
+                text="Plan for the long-term. We do not undertake short-term speculative investments, margin trading, or intra-day trading."
               />
             </div>
           </div>
 
-          {/* RIGHT COLUMN: Image (Glossy & Animated) */}
-          <div className="col-span-12 lg:col-span-5 relative flex justify-center lg:justify-end">
+          {/* RIGHT COLUMN: Image */}
+          <div className="col-span-12 lg:col-span-5 relative flex justify-center items-center">
             <motion.div
-              variants={imageVariants}
+              variants={imageFloatVariants}
+              animate="float"
               className="relative w-full max-w-[500px]"
             >
-              {/* Glossy Backdrop Blob */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[110%] h-[110%] bg-gradient-to-tr from-[#324CEA]/20 to-blue-200/20 rounded-full blur-[60px] animate-pulse" />
+              {/* Glow Behind Image */}
+              <div className="absolute inset-0 bg-gradient-to-tr from-[#324CEA]/30 to-purple-500/30 rounded-full blur-[80px] opacity-60 transform scale-90" />
 
-              {/* Image Container with Glass Effect */}
-              <div className="relative rounded-[2.5rem] overflow-hidden border border-gray-100 bg-white/50 backdrop-blur-sm shadow-2xl shadow-[#324CEA]/10 group">
-                {/* Gloss Sweep Animation */}
-                <div
-                  className="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/40 to-white/0 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
-                  style={{
-                    transform: "skewX(-20deg) translateX(-150%)",
-                    animation: "shine 2s infinite",
-                  }}
-                />
-
+              {/* Image with Glassy Border */}
+              <div className="relative rounded-[2.5rem] overflow-hidden border border-white/60 bg-white/20 backdrop-blur-sm shadow-2xl z-20">
                 <Image
-                  src="/assets/about/whoAreWe/img1.png"
+                  src="/assets/about/whoAreWe/img2.png"
                   alt="Payment app interface"
                   width={600}
-                  height={720}
-                  className="object-contain relative z-10 transition-transform duration-700 group-hover:scale-105"
+                  height={700}
+                  className="object-cover w-full h-auto"
                 />
-
-                {/* Subtle Gradient Overlay at bottom */}
-                <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-white via-white/80 to-transparent z-20 pointer-events-none" />
               </div>
-
-              {/* Floating Badge Decor */}
-              <motion.div
-                animate={{ y: [0, -10, 0] }}
-                transition={{
-                  duration: 4,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-                className="absolute -bottom-6 -left-6 bg-white p-4 rounded-2xl shadow-xl border border-gray-100 flex items-center gap-3 z-30"
-              >
-                <div className="w-10 h-10 rounded-full bg-[#324CEA]/10 flex items-center justify-center text-[#324CEA]">
-                  <CheckCircle2 className="w-6 h-6" />
-                </div>
-                <div>
-                  <p className="text-xs text-gray-400 font-bold uppercase tracking-wider">
-                    Status
-                  </p>
-                  <p className="text-sm font-bold text-[#111B22]">
-                    100% Secure
-                  </p>
-                </div>
-              </motion.div>
             </motion.div>
           </div>
         </motion.div>
@@ -159,22 +145,30 @@ export default function WhoAreWe() {
   );
 }
 
-// --- Helper: Feature Item Component (Fixed Blue Theme) ---
+// --- Helper: Gradient Feature Card (Wider & Shorter) ---
 function FeatureItem({ icon: Icon, text }) {
   return (
     <motion.div
-      variants={itemVariants}
-      className="group flex gap-5 p-6 rounded-3xl border border-transparent hover:border-gray-100 hover:bg-white hover:shadow-xl hover:shadow-[#324CEA]/5 transition-all duration-300"
+      variants={cardVariants}
+      // Layout: w-full to stretch width. reduced py-5 for "less height"
+      // Style: Gradient bg from very light gray to white. Hover changes to light blue tint.
+      className="group relative w-full flex items-center gap-6 px-8 py-5 rounded-2xl border border-gray-100 
+                 bg-gradient-to-r from-[#F5F7FA] to-white 
+                 hover:from-white hover:to-[#324CEA]/5 
+                 hover:border-[#324CEA]/30 hover:shadow-lg transition-all duration-300 cursor-default"
     >
-      {/* Icon Container: Fixed to Brand Blue */}
-      <div className="shrink-0 w-14 h-14 rounded-2xl flex items-center justify-center transition-transform duration-300 group-hover:scale-110 bg-[#324CEA]/10 text-[#324CEA] group-hover:bg-[#324CEA] group-hover:text-white">
-        <Icon className="w-7 h-7" strokeWidth={2} />
+      {/* Icon Container */}
+      <div className="shrink-0 w-12 h-12 rounded-xl flex items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6 bg-white shadow-sm text-[#324CEA] group-hover:bg-[#324CEA] group-hover:text-white border border-gray-100">
+        <Icon className="w-6 h-6" strokeWidth={2} />
       </div>
 
       {/* Text Content */}
-      <p className="text-gray-600 text-lg leading-relaxed font-medium group-hover:text-[#111B22] transition-colors">
+      <p className="text-gray-600 text-base md:text-lg leading-snug font-medium group-hover:text-[#111B22] transition-colors">
         {text}
       </p>
+
+      {/* Hover Line Indicator */}
+      {/* <div className="absolute left-0 top-1/2 -translate-y-1/2 h-0 w-1 bg-[#324CEA] group-hover:h-1/2 rounded-r-full transition-all duration-300 opacity-0 group-hover:opacity-100" /> */}
     </motion.div>
   );
 }
