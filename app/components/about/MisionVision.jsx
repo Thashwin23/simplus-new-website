@@ -14,18 +14,18 @@ export default function ProfessionalMissionVision() {
         {/* --- 1. HEADER SECTION --- */}
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 mb-16 px-4">
           {/* Left: Title */}
-          <div className="relative pl-6 border-l-[6px] border-[#5A71FF]">
+          <div className="relative pl-6 md:pl-8 border-l-[6px] border-[#324CEA]">
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              <span className="block text-[#324CEA] font-bold tracking-[0.3em] text-xs uppercase mb-4">
+              <span className="block text-[#324CEA] font-bold tracking-[0.25em] text-xs uppercase mb-3 md:mb-4">
                 Our Foundation
               </span>
               {/* CHANGED: Text color to White for visibility on dark bg */}
-              <h1 className="text-5xl md:text-7xl font-bold text-white leading-[0.9] tracking-tighter">
+              <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-white leading-[1.1] tracking-tight">
                 Vision & <br /> Mission.
               </h1>
             </motion.div>

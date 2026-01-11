@@ -10,7 +10,6 @@ export default function NavBar() {
   const router = useRouter();
   const pathname = usePathname();
 
-  // Navigation Links
   const navLinks = [
     { title: "About", href: "/about" },
     { title: "Philosophy", href: "/philosophy" },
@@ -18,53 +17,47 @@ export default function NavBar() {
     { title: "Disclosures", href: "/disclosures" },
   ];
 
-  // --- Logic: Handle Scroll & Page Changes ---
   useEffect(() => {
-    if (pathname === "/home") {
-      const handleScroll = () => {
-        // Reduced threshold to 20 for quicker response on mobile
-        if (window.scrollY > 20) {
-          setIsScrolled(true);
-        } else {
-          setIsScrolled(false);
-        }
-      };
+    const handleScroll = () => {
+      if (window.scrollY > 20) {
+        setIsScrolled(true);
+      } else {
+        setIsScrolled(false);
+      }
+    };
 
-      handleScroll();
-      window.addEventListener("scroll", handleScroll);
-      return () => window.removeEventListener("scroll", handleScroll);
-    } else {
-      setIsScrolled(true);
-    }
+    // Trigger once on mount to set initial state
+    handleScroll();
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, [pathname]);
 
   if (pathname === "/") {
     return null;
   }
 
-  // --- Styles based on state ---
-  const navBgClass = isScrolled
-    ? "bg-white/95 backdrop-blur-md shadow-sm py-3"
-    : "bg-transparent py-5";
+  // --- Logic for Appearance ---
+  const isHomePage = pathname === "/home";
 
-  // Icon Color: If menu is OPEN, force White (for Dark Menu).
-  // If closed: Dark if scrolled, White if transparent.
-  const menuIconColor = isOpen
-    ? "text-white"
-    : isScrolled
-    ? "text-[#111B22]"
-    : "text-white";
+  // Show Glass Effect if:
+  // 1. We are NOT on the home page (Always dark bar for visibility)
+  // 2. OR We are on home page AND have scrolled down
+  const showGlassNav = !isHomePage || isScrolled;
 
-  const logoSrc = isScrolled
-    ? "/assets/common/logo.png"
-    : "/assets/common/logo-white.png";
+  // --- Dynamic Styling ---
+  const navBgClass = showGlassNav
+    ? "bg-[#111B22]/85 backdrop-blur-xl border-b border-white/5 shadow-lg py-3" // Dark Glass
+    : "bg-transparent py-6"; // Transparent (Home Top)
+
+  // Icon color stays white to match the dark bar concept
+  const iconColor = "#FFFFFF";
 
   return (
     <nav
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ease-in-out px-6 md:px-12 flex justify-between items-center ${navBgClass}`}
+      className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ease-in-out px-6 md:px-12 flex justify-between items-center ${navBgClass}`}
     >
       {/* --- Logo --- */}
-      {/* Added z-50 to keep logo above the mobile menu overlay */}
       <div
         className="w-32 md:w-40 h-12 relative cursor-pointer shrink-0 z-50 transition-transform hover:scale-105"
         onClick={() => {
@@ -73,9 +66,7 @@ export default function NavBar() {
         }}
       >
         <img
-          key={isOpen ? "white-logo" : logoSrc} // Force re-render if menu opens
-          // If menu is open, force white logo to match Dark Theme
-          src={isOpen ? "/assets/common/logo-white.png" : logoSrc}
+          src="/assets/common/logo-white.png" // Always White Logo
           alt="Company Logo"
           className="object-contain w-full h-full transition-all duration-300"
           onError={(e) => {
@@ -96,12 +87,8 @@ export default function NavBar() {
               className="relative group cursor-pointer"
             >
               <span
-                className={`text-lg font-semibold tracking-wide transition-colors duration-300 ${
-                  isActive
-                    ? "text-[#324CEA]"
-                    : isScrolled
-                    ? "text-[#111B22] hover:text-[#324CEA]"
-                    : "text-white/90 hover:text-white"
+                className={`text-lg font-medium tracking-wide transition-colors duration-300 ${
+                  isActive ? "text-[#324CEA]" : "text-white/80 hover:text-white"
                 }`}
               >
                 {link.title}
@@ -118,11 +105,11 @@ export default function NavBar() {
         <a
           href="#login"
           className={`
-            px-8 py-2.5 rounded-full text-md font-bold tracking-wider transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5
+            px-7 py-2.5 rounded-full text-md font-bold tracking-wider transition-all duration-300 border
             ${
-              isScrolled
-                ? "bg-[#111B22] text-white hover:bg-[#324CEA]"
-                : "bg-white text-[#111B22] hover:bg-[#324CEA] hover:text-white"
+              showGlassNav
+                ? "bg-white/10 text-white border-white/20 hover:bg-[#324CEA] hover:border-[#324CEA]"
+                : "bg-white text-[#111B22] border-white hover:bg-[#324CEA] hover:text-white hover:border-[#324CEA]"
             }
           `}
         >
@@ -131,45 +118,45 @@ export default function NavBar() {
       </div>
 
       {/* --- Mobile Menu Button --- */}
-      <div className="lg:hidden z-50">
+      <div className="lg:hidden z-50 flex items-center">
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className={`p-1 rounded-md transition-colors duration-300 ${menuIconColor}`}
+          className="p-1 focus:outline-none transition-transform active:scale-95"
         >
           {isOpen ? (
-            <CloseCircle size={32} variant="Bold" />
+            <CloseCircle size="32" color={iconColor} variant="Bold" />
           ) : (
-            <HambergerMenu size={32} />
+            <HambergerMenu size="32" color={iconColor} variant="Linear" />
           )}
         </button>
       </div>
 
-      {/* --- Mobile Menu (Dark Theme & Animated) --- */}
+      {/* --- Mobile Menu (Glossy Dark Glass) --- */}
       <div
         className={`
-          fixed inset-0 w-full h-screen bg-[#111B22] z-40 flex flex-col items-center justify-center gap-8 transition-all duration-500 cubic-bezier(0.4, 0, 0.2, 1)
+          fixed inset-0 w-full h-screen z-40 flex flex-col items-center justify-center gap-8 transition-all duration-500 cubic-bezier(0.4, 0, 0.2, 1)
           ${
             isOpen
               ? "opacity-100 translate-y-0 visible"
               : "opacity-0 -translate-y-full invisible"
           }
+          bg-[#111B22]/90 backdrop-blur-2xl border-b border-white/5
         `}
       >
-        {/* Decorative Blur Blob */}
-        <div className="absolute top-[-10%] right-[-10%] w-64 h-64 bg-[#324CEA]/20 rounded-full blur-[80px] pointer-events-none" />
-        <div className="absolute bottom-[-10%] left-[-10%] w-64 h-64 bg-[#00CE67]/10 rounded-full blur-[80px] pointer-events-none" />
+        {/* Background Decor */}
+        <div className="absolute top-0 right-0 w-[80%] h-[50%] bg-[#324CEA]/20 rounded-full blur-[120px] pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-[80%] h-[50%] bg-[#00CE67]/10 rounded-full blur-[120px] pointer-events-none" />
 
         {navLinks.map((link, i) => (
           <div
             key={link.title}
-            // Reduced text size to text-lg/xl for mobile
-            className={`text-xl font-medium tracking-wide cursor-pointer transition-all duration-300 transform hover:scale-105 ${
+            className={`text-xl font-medium tracking-wide cursor-pointer transition-all duration-300 transform hover:scale-105 relative z-10 ${
               pathname === link.href
                 ? "text-[#324CEA]"
-                : "text-gray-300 hover:text-white"
+                : "text-gray-200 hover:text-white"
             }`}
             style={{
-              transitionDelay: isOpen ? `${i * 100}ms` : "0ms", // Staggered animation
+              transitionDelay: isOpen ? `${i * 100}ms` : "0ms",
             }}
             onClick={() => {
               setIsOpen(false);
@@ -182,7 +169,7 @@ export default function NavBar() {
 
         <a
           href="#login"
-          className="bg-[#324CEA] text-white px-8 py-3 rounded-full text-lg font-bold shadow-[0_10px_20px_rgba(50,76,234,0.2)] mt-6 active:scale-95 transition-transform"
+          className="bg-[#324CEA] text-white px-9 py-3 rounded-full text-lg font-bold shadow-[0_10px_30px_rgba(50,76,234,0.3)] mt-6 active:scale-95 transition-transform relative z-10"
           onClick={() => setIsOpen(false)}
         >
           Member Login

@@ -1,13 +1,11 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle2, Star, ShieldCheck } from "lucide-react";
 
-// --- DATA CONFIGURATION ---
-
-// 1. MENTORS & ASSOCIATES
+// --- DATA CONFIGURATION (Same as before) ---
 const mentorsAssociatesData = [
   {
     name: "Gerard Colaco",
@@ -23,7 +21,6 @@ const mentorsAssociatesData = [
   },
 ];
 
-// 2. MENTORS & TRAINERS
 const mentorsTrainersData = [
   {
     name: "Amit Trivedi",
@@ -40,7 +37,6 @@ const mentorsTrainersData = [
   },
 ];
 
-// 3. LEADERSHIP
 const leadershipData = [
   {
     name: "Deepak K Rao",
@@ -57,7 +53,6 @@ const leadershipData = [
   },
 ];
 
-// 4. CLIENT SERVICE TEAM
 const clientServiceData = [
   {
     name: "Deeksha Shetty",
@@ -85,7 +80,6 @@ const clientServiceData = [
   },
 ];
 
-// 5. TECHNOLOGY PARTNERS
 const techPartnersData = [
   {
     name: "Tech Solutions Inc",
@@ -101,7 +95,6 @@ const techPartnersData = [
   },
 ];
 
-// 6. IT CONSULTANTS
 const consultantsData = [
   {
     name: "Russel",
@@ -154,8 +147,8 @@ export default function OurTeam() {
   return (
     <div className="w-full min-h-screen bg-white pb-20 overflow-hidden relative z-10 font-sans">
       <div className="max-w-[1400px] mx-auto relative mt-20 px-6 md:px-12">
-        {/* --- MAIN HEADER --- */}
-        <div className="mb-20 flex flex-col lg:flex-row lg:items-end justify-between gap-10 border-b border-gray-100 pb-10">
+        {/* --- MAIN HEADER (UPDATED STYLE) --- */}
+        <div className="mb-20 flex flex-col lg:flex-row lg:items-end justify-between gap-6 md:gap-10 border-b border-gray-100 pb-10">
           <div className="relative pl-6 md:pl-8 border-l-[6px] border-[#324CEA]">
             <motion.div
               initial={{ opacity: 0, x: -20 }}
@@ -163,10 +156,11 @@ export default function OurTeam() {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              <span className="block text-[#324CEA] font-bold tracking-[0.3em] text-xs uppercase mb-4">
+              <span className="block text-[#324CEA] font-bold tracking-[0.25em] text-xs uppercase mb-3 md:mb-4">
                 The People
               </span>
-              <h1 className="text-5xl md:text-7xl font-bold text-[#111B22] leading-[0.9] tracking-tighter">
+              {/* UPDATED FONT SIZES HERE */}
+              <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-[#111B22] leading-[1.1] tracking-tight">
                 Our <br /> Team.
               </h1>
             </motion.div>
@@ -178,7 +172,7 @@ export default function OurTeam() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="max-w-xl"
           >
-            <p className="text-xl md:text-2xl text-gray-500 font-light leading-relaxed">
+            <p className="text-base md:text-2xl text-gray-500 font-light leading-relaxed">
               Meet the minds behind the mission.{" "}
               <span className="text-[#111B22] font-medium">
                 A collective of experts
@@ -194,19 +188,17 @@ export default function OurTeam() {
           data={mentorsAssociatesData}
         />
 
-        {/* --- NEW SECTION: COLACO & ARANHA --- */}
+        {/* --- COLACO & ARANHA SECTION --- */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="bg-[#F8F9FA] rounded-[3rem] p-8 md:p-14 mb-24 border border-gray-100 relative overflow-hidden shadow-lg"
+          className="bg-[#F8F9FA] rounded-[2rem] md:rounded-[3rem] p-6 md:p-14 mb-24 border border-gray-100 relative overflow-hidden shadow-lg"
         >
-          {/* Subtle decoration */}
           <div className="absolute top-0 right-0 w-64 h-64 bg-[#324CEA]/5 rounded-bl-full pointer-events-none" />
 
           <div className="relative z-10">
-            {/* Header */}
             <div className="mb-10 max-w-3xl">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-8 h-[2px] bg-[#324CEA]"></div>
@@ -214,25 +206,24 @@ export default function OurTeam() {
                   Strategic Partners
                 </span>
               </div>
-              <h2 className="text-3xl md:text-4xl font-bold text-[#111B22] mb-6">
+              <h2 className="text-2xl md:text-4xl font-bold text-[#111B22] mb-6">
                 Colaco & Aranha
               </h2>
-              <p className="text-gray-600 text-lg md:text-xl leading-relaxed">
+              <p className="text-gray-600 text-base md:text-xl leading-relaxed">
                 Colaco & Aranha is a reputed investment services firm in
                 Mangalore, which keeps things clear, honest and simple. Since
                 1985, the firm has been:
               </p>
             </div>
 
-            <div className="grid lg:grid-cols-2 gap-12">
-              {/* Left Col: Core Values */}
-              <div className="bg-white p-8 rounded-3xl shadow-sm border border-gray-100">
+            <div className="grid lg:grid-cols-2 gap-8 md:gap-12">
+              <div className="bg-white p-6 md:p-8 rounded-3xl shadow-sm border border-gray-100">
                 <ul className="space-y-6">
                   <li className="flex gap-4">
                     <div className="w-10 h-10 rounded-full bg-[#324CEA]/10 flex items-center justify-center text-[#324CEA] shrink-0">
                       <Star className="w-5 h-5" />
                     </div>
-                    <p className="text-gray-700 text-base md:text-lg leading-relaxed">
+                    <p className="text-gray-700 text-sm md:text-lg leading-relaxed">
                       Providing simple, practical, ethical guidance solely based
                       on the single most important criterion:{" "}
                       <strong className="text-[#111B22]">
@@ -244,7 +235,7 @@ export default function OurTeam() {
                     <div className="w-10 h-10 rounded-full bg-[#324CEA]/10 flex items-center justify-center text-[#324CEA] shrink-0">
                       <ShieldCheck className="w-5 h-5" />
                     </div>
-                    <p className="text-gray-700 text-base md:text-lg leading-relaxed">
+                    <p className="text-gray-700 text-sm md:text-lg leading-relaxed">
                       Empowering common investors through financial literacy and
                       financial responsibility.
                     </p>
@@ -264,9 +255,8 @@ export default function OurTeam() {
                 </div>
               </div>
 
-              {/* Right Col: Guidance Services */}
               <div>
-                <h3 className="text-xl font-bold text-[#111B22] mb-6">
+                <h3 className="text-lg md:text-xl font-bold text-[#111B22] mb-6">
                   The firm’s guidance services are:
                 </h3>
                 <ul className="space-y-4">
@@ -279,7 +269,7 @@ export default function OurTeam() {
                   ].map((item, idx) => (
                     <li key={idx} className="flex gap-4 items-start group">
                       <CheckCircle2 className="w-5 h-5 text-[#324CEA] mt-1 shrink-0 group-hover:scale-110 transition-transform" />
-                      <span className="text-gray-600 leading-relaxed text-base">
+                      <span className="text-gray-600 leading-relaxed text-sm md:text-base">
                         {item}
                       </span>
                     </li>
@@ -290,16 +280,11 @@ export default function OurTeam() {
           </div>
         </motion.div>
 
-        {/* 2. Mentors & Trainers */}
+        {/* Sections */}
         <SectionGrid title="Mentors & Trainers" data={mentorsTrainersData} />
-
-        {/* 3. Leadership */}
         <SectionGrid title="Leadership" data={leadershipData} />
-
-        {/* 4. Client Service */}
         <SectionGrid title="Client Service Team" data={clientServiceData} />
 
-        {/* 5. Partners & Consultants (Split Grid) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-16 mt-24 border-t border-gray-100 pt-16">
           <SectionGrid
             title="Technology Partners"
@@ -326,7 +311,9 @@ function SectionGrid({ title, data, isNested = false }) {
     <div className={isNested ? "mb-0" : "mb-20"}>
       <div className="flex items-center gap-4 mb-10">
         {!isNested && <div className="h-[1px] w-8 bg-[#324CEA]"></div>}
-        <h3 className="text-2xl font-bold text-[#111B22]">{title}</h3>
+        <h3 className="text-xl md:text-2xl font-bold text-[#111B22]">
+          {title}
+        </h3>
         <div className="h-[1px] flex-1 bg-gray-100"></div>
       </div>
 
@@ -349,20 +336,28 @@ function SectionGrid({ title, data, isNested = false }) {
   );
 }
 
+// --- UPDATED TEAM CARD COMPONENT (Click to Toggle) ---
 function TeamCard({ member }) {
+  const [isClicked, setIsClicked] = useState(false);
   const imgPosition = member.objectPosition || "center top";
+
+  // Toggle function for click (mobile)
+  const handleClick = () => {
+    setIsClicked(!isClicked);
+  };
 
   return (
     <motion.div
       variants={cardVariants}
-      whileHover={{ y: -8, transition: { duration: 0.3 } }}
       className="w-full max-w-[320px] bg-white rounded-2xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 hover:shadow-[0_8px_30px_rgb(50,76,234,0.12)] transition-shadow duration-300"
+      onMouseEnter={() => setIsClicked(true)}
+      onMouseLeave={() => setIsClicked(false)}
+      onClick={handleClick} // Triggers toggle on tap for mobile
     >
       <motion.div
         className="relative w-full h-[360px] overflow-hidden bg-gray-100 cursor-pointer"
         initial="rest"
-        whileHover="hover"
-        animate="rest"
+        animate={isClicked ? "hover" : "rest"} // Animates based on state
       >
         <motion.div
           className="relative w-full h-full"
@@ -380,7 +375,7 @@ function TeamCard({ member }) {
           />
         </motion.div>
 
-        {/* UPDATED OVERLAY: Theme Blue Gradient */}
+        {/* OVERLAY: Appears when isClicked is true */}
         <motion.div
           variants={overlayVariants}
           className="absolute inset-0 bg-gradient-to-br from-[#324CEA] to-[#1e2a9e] p-6 flex flex-col justify-center items-center text-center z-10 opacity-95"

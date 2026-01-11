@@ -33,10 +33,11 @@ export default function PartnerSlider() {
   const sliderContent = [...partners, ...partners];
 
   return (
-    <section className="w-full bg-white py-24 overflow-hidden relative font-sans border-b border-gray-100">
-      <div className="container mx-auto px-4 relative z-10">
-        {/* --- EXACT HEADING STYLE (UNCHANGED) --- */}
-        <div className="mb-20 flex flex-col lg:flex-row lg:items-end justify-between gap-10 border-b border-gray-100 pb-10">
+    // Reduced py-24 to py-16 for mobile
+    <section className="w-full bg-white py-16 md:py-24 overflow-hidden relative font-sans border-b border-gray-100">
+      <div className="container mx-auto px-6 md:px-8 relative z-10">
+        {/* --- HEADER --- */}
+        <div className="mb-12 md:mb-20 flex flex-col lg:flex-row lg:items-end justify-between gap-8 md:gap-10 border-b border-gray-100 pb-8 md:pb-10">
           <div className="relative pl-6 md:pl-8 border-l-[6px] border-[#324CEA]">
             <motion.div
               initial={{ opacity: 0, x: -20 }}
@@ -44,10 +45,11 @@ export default function PartnerSlider() {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              <span className="block text-[#324CEA] font-bold tracking-[0.3em] text-xs uppercase mb-4">
+              <span className="block text-[#324CEA] font-bold tracking-[0.25em] text-[10px] md:text-xs uppercase mb-3 md:mb-4">
                 Our Ecosystem
               </span>
-              <h1 className="text-5xl md:text-7xl font-bold text-[#111B22] leading-[0.9] tracking-tighter">
+              {/* Scaled Heading: text-3xl mobile -> text-7xl desktop */}
+              <h1 className="text-3xl md:text-5xl lg:text-7xl font-bold text-[#111B22] leading-[1.1] md:leading-[0.9] tracking-tighter">
                 Our <br /> Partners.
               </h1>
             </motion.div>
@@ -59,7 +61,8 @@ export default function PartnerSlider() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="max-w-xl"
           >
-            <p className="text-xl md:text-2xl text-gray-500 font-light leading-relaxed">
+            {/* Scaled Text: text-base mobile -> text-2xl desktop */}
+            <p className="text-base md:text-2xl text-gray-500 font-light leading-relaxed">
               Collaborating with industry giants.{" "}
               <span className="text-[#111B22] font-medium">
                 A network of innovation
@@ -72,14 +75,14 @@ export default function PartnerSlider() {
 
         {/* --- Slider Container --- */}
         <div className="relative w-full">
-          {/* Gradient Masks */}
-          <div className="absolute top-0 left-0 w-24 md:w-40 h-full bg-gradient-to-r from-white via-white/90 to-transparent z-20 pointer-events-none" />
-          <div className="absolute top-0 right-0 w-24 md:w-40 h-full bg-gradient-to-l from-white via-white/90 to-transparent z-20 pointer-events-none" />
+          {/* Gradient Masks - Smaller on mobile (w-12) to show more content */}
+          <div className="absolute top-0 left-0 w-12 md:w-40 h-full bg-gradient-to-r from-white via-white/90 to-transparent z-20 pointer-events-none" />
+          <div className="absolute top-0 right-0 w-12 md:w-40 h-full bg-gradient-to-l from-white via-white/90 to-transparent z-20 pointer-events-none" />
 
           {/* Infinite Track */}
           <div className="flex overflow-hidden py-4">
             <motion.div
-              className="flex items-center gap-6 md:gap-8"
+              className="flex items-center gap-4 md:gap-8"
               animate={{ x: ["0%", "-50%"] }}
               transition={{
                 duration: 40,
@@ -100,30 +103,21 @@ export default function PartnerSlider() {
   );
 }
 
-// --- Individual Logo Component (UPDATED HOVER) ---
+// --- Individual Logo Component ---
 function LogoItem({ Icon, name }) {
   return (
     <motion.div
-      // Added hover:bg-gradient... and hover:border-[#324CEA]
-      className="group relative flex items-center gap-4 px-6 py-5 rounded-xl cursor-pointer bg-white border border-gray-200 transition-all duration-300 min-w-[220px] hover:border-[#324CEA] hover:shadow-xl hover:bg-gradient-to-br hover:from-[#324CEA] hover:to-[#6074F9]"
-      whileHover={{
-        y: -5,
-      }}
+      className="group relative flex items-center gap-3 md:gap-4 px-5 py-4 md:px-6 md:py-5 rounded-xl cursor-pointer bg-white border border-gray-200 transition-all duration-300 min-w-[180px] md:min-w-[220px] hover:border-[#324CEA] hover:shadow-xl hover:bg-gradient-to-br hover:from-[#324CEA] hover:to-[#6074F9]"
+      whileHover={{ y: -5 }}
       transition={{ type: "spring", stiffness: 300, damping: 20 }}
     >
-      {/* Icon Wrapper 
-          Default: Gray 100 BG, Gray 600 Icon
-          Hover: White/20 BG (Semi-transparent white), White Icon
-      */}
-      <div className="p-3 rounded-lg bg-gray-100 text-gray-600 group-hover:bg-white/20 group-hover:text-white transition-colors duration-300">
-        <Icon className="w-6 h-6" strokeWidth={2} />
+      {/* Icon Wrapper */}
+      <div className="p-2 md:p-3 rounded-lg bg-gray-100 text-gray-600 group-hover:bg-white/20 group-hover:text-white transition-colors duration-300">
+        <Icon className="w-5 h-5 md:w-6 md:h-6" strokeWidth={2} />
       </div>
 
-      {/* Text Name 
-          Default: Gray 600
-          Hover: White
-      */}
-      <span className="text-lg font-bold text-gray-600 group-hover:text-white transition-colors duration-300">
+      {/* Text Name */}
+      <span className="text-base md:text-lg font-bold text-gray-600 group-hover:text-white transition-colors duration-300">
         {name}
       </span>
     </motion.div>

@@ -11,14 +11,14 @@ const containerVariants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.2, // Stagger effect for cards
+      staggerChildren: 0.2,
       delayChildren: 0.1,
     },
   },
 };
 
 const cardVariants = {
-  hidden: { opacity: 0, x: -30 }, // Slide in from left
+  hidden: { opacity: 0, x: -30 },
   visible: {
     opacity: 1,
     x: 0,
@@ -47,18 +47,16 @@ const imageFloatVariants = {
 
 export default function WhoAreWe() {
   return (
-    <section className="w-full min-h-screen bg-white py-24 px-6 md:px-12 relative overflow-hidden font-sans flex flex-col justify-center">
+    // Updated: Increased mobile px-4 -> px-6 to prevent edge hugging
+    <section className="w-full min-h-screen bg-white py-16 md:py-24 px-6 md:px-12 relative overflow-hidden font-sans flex flex-col justify-center">
       {/* --- Background Ambience --- */}
-      {/* Dynamic Gradient Mesh */}
-      <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-gradient-to-b from-[#324CEA]/5 via-[#00CE67]/5 to-transparent blur-[100px] pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-gradient-to-t from-[#324CEA]/5 to-transparent blur-[100px] pointer-events-none" />
-
-      {/* Subtle Grid Pattern for texture */}
+      <div className="absolute top-0 right-0 w-[400px] md:w-[800px] h-[400px] md:h-[800px] bg-gradient-to-b from-[#324CEA]/5 via-[#00CE67]/5 to-transparent blur-[80px] md:blur-[100px] pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-[300px] md:w-[600px] h-[300px] md:h-[600px] bg-gradient-to-t from-[#324CEA]/5 to-transparent blur-[80px] md:blur-[100px] pointer-events-none" />
       <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.03] mix-blend-overlay pointer-events-none" />
 
       <div className="max-w-[1400px] mx-auto w-full relative z-10">
         {/* --- HEADER --- */}
-        <div className="mb-20 flex flex-col lg:flex-row lg:items-end justify-between gap-10 border-b border-gray-100 pb-10">
+        <div className="mb-12 md:mb-20 flex flex-col lg:flex-row lg:items-end justify-between gap-6 md:gap-10 border-b border-gray-100 pb-8 md:pb-10">
           <div className="relative pl-6 md:pl-8 border-l-[6px] border-[#324CEA]">
             <motion.div
               initial={{ opacity: 0, x: -20 }}
@@ -66,10 +64,10 @@ export default function WhoAreWe() {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              <span className="block text-[#324CEA] font-bold tracking-[0.3em] text-xs uppercase mb-4">
+              <span className="block text-[#324CEA] font-bold tracking-[0.25em] text-xs uppercase mb-3 md:mb-4">
                 Who are we?
               </span>
-              <h1 className="text-4xl md:text-6xl font-bold text-[#111B22] leading-[1.1] tracking-tight">
+              <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-[#111B22] leading-[1.1] tracking-tight">
                 We Simplify <br /> The Way You Pay.
               </h1>
             </motion.div>
@@ -82,7 +80,7 @@ export default function WhoAreWe() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="max-w-xl"
           >
-            <p className="text-xl text-gray-500 leading-relaxed font-light">
+            <p className="text-base md:text-xl text-gray-500 leading-relaxed font-light">
               Our platform offers fast, secure, and convenient payment solutions
               designed for the modern digital world.
             </p>
@@ -95,11 +93,11 @@ export default function WhoAreWe() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center" // items-center aligns image to cards vertically
+          className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center"
         >
           {/* LEFT COLUMN: Feature Cards */}
-          <div className="col-span-12 lg:col-span-7 flex flex-col justify-center">
-            <div className="flex flex-col gap-5">
+          <div className="col-span-12 lg:col-span-7 flex flex-col justify-center order-1 lg:order-1">
+            <div className="flex flex-col gap-4 md:gap-5">
               <FeatureItem
                 icon={Target}
                 text="Empower you to understand, identify and plan to fulfill your financial goals. It's your money and you should take an active interest in managing it."
@@ -118,17 +116,17 @@ export default function WhoAreWe() {
           </div>
 
           {/* RIGHT COLUMN: Image */}
-          <div className="col-span-12 lg:col-span-5 relative flex justify-center items-center">
+          <div className="col-span-12 lg:col-span-5 relative flex justify-center items-center order-2 lg:order-2 mt-8 lg:mt-0">
             <motion.div
               variants={imageFloatVariants}
               animate="float"
-              className="relative w-full max-w-[500px]"
+              className="relative w-full max-w-[350px] md:max-w-[500px]"
             >
               {/* Glow Behind Image */}
-              <div className="absolute inset-0 bg-gradient-to-tr from-[#324CEA]/30 to-purple-500/30 rounded-full blur-[80px] opacity-60 transform scale-90" />
+              <div className="absolute inset-0 bg-gradient-to-tr from-[#324CEA]/30 to-purple-500/30 rounded-full blur-[60px] md:blur-[80px] opacity-60 transform scale-90" />
 
-              {/* Image with Glassy Border */}
-              <div className="relative rounded-[2.5rem] overflow-hidden border border-white/60 bg-white/20 backdrop-blur-sm shadow-2xl z-20">
+              {/* Image Container */}
+              <div className="relative rounded-[2rem] md:rounded-[2.5rem] overflow-hidden border border-white/60 bg-white/20 backdrop-blur-sm shadow-xl md:shadow-2xl z-20">
                 <Image
                   src="/assets/about/whoAreWe/img2.png"
                   alt="Payment app interface"
@@ -145,30 +143,30 @@ export default function WhoAreWe() {
   );
 }
 
-// --- Helper: Gradient Feature Card (Wider & Shorter) ---
+// --- Helper: Gradient Feature Card ---
 function FeatureItem({ icon: Icon, text }) {
   return (
     <motion.div
       variants={cardVariants}
-      // Layout: w-full to stretch width. reduced py-5 for "less height"
-      // Style: Gradient bg from very light gray to white. Hover changes to light blue tint.
-      className="group relative w-full flex items-center gap-6 px-8 py-5 rounded-2xl border border-gray-100 
+      // Updated Layout:
+      // 1. Added 'mr-2 md:mr-0' -> Adds external right margin on mobile so it doesn't touch screen edge
+      // 2. Added 'pr-4 md:pr-8' -> Adds internal right padding so text doesn't touch card border
+      className="group relative w-full flex items-start md:items-center gap-4 md:gap-6 px-5 py-5 md:px-8 md:py-5 mr-2 md:mr-0 rounded-2xl border border-gray-100 
                  bg-gradient-to-r from-[#F5F7FA] to-white 
                  hover:from-white hover:to-[#324CEA]/5 
                  hover:border-[#324CEA]/30 hover:shadow-lg transition-all duration-300 cursor-default"
     >
       {/* Icon Container */}
-      <div className="shrink-0 w-12 h-12 rounded-xl flex items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6 bg-white shadow-sm text-[#324CEA] group-hover:bg-[#324CEA] group-hover:text-white border border-gray-100">
-        <Icon className="w-6 h-6" strokeWidth={2} />
+      <div className="shrink-0 w-10 h-10 md:w-12 md:h-12 rounded-xl flex items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6 bg-white shadow-sm text-[#324CEA] group-hover:bg-[#324CEA] group-hover:text-white border border-gray-100 mt-1 md:mt-0">
+        <Icon className="w-5 h-5 md:w-6 md:h-6" strokeWidth={2} />
       </div>
 
-      {/* Text Content */}
-      <p className="text-gray-600 text-base md:text-lg leading-snug font-medium group-hover:text-[#111B22] transition-colors">
+      {/* Text Content - Increased size & Contrast for Mobile */}
+      {/* Changed text-sm -> text-base for mobile visibility */}
+      {/* Added pr-2 to ensure text wraps before hitting the edge */}
+      <p className="text-gray-700 md:text-gray-600 text-base md:text-lg leading-snug font-medium group-hover:text-[#111B22] transition-colors pr-2">
         {text}
       </p>
-
-      {/* Hover Line Indicator */}
-      {/* <div className="absolute left-0 top-1/2 -translate-y-1/2 h-0 w-1 bg-[#324CEA] group-hover:h-1/2 rounded-r-full transition-all duration-300 opacity-0 group-hover:opacity-100" /> */}
     </motion.div>
   );
 }
