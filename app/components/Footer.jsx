@@ -1,7 +1,6 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { motion } from "framer-motion";
 import { Mail, Phone, MapPin } from "lucide-react";
 
 const Footer = () => {
@@ -56,7 +55,8 @@ const Footer = () => {
                   {/* CIN - Single Line */}
                   <div className="pt-6 border-t border-gray-800/50">
                     <p className="text-sm text-gray-500 font-mono tracking-wide">
-                      <span className="text-[#324CEA] font-bold mr-2">
+                      {/* Changed CIN label to Green for accent */}
+                      <span className="text-[#10B981] font-bold mr-2">
                         CIN:
                       </span>
                       U67190KA2011PTC058778
@@ -73,10 +73,13 @@ const Footer = () => {
                       <span className="absolute -bottom-2 left-0 w-8 h-[2px] bg-[#324CEA]" />
                     </h4>
 
-                    <div className="space-y-4">
+                    <div className="space-y-5">
                       {/* Address */}
-                      <div className="flex gap-3 items-start group">
-                        <MapPin className="w-5 h-5 text-[#324CEA] shrink-0 mt-1 group-hover:text-white transition-colors" />
+                      <div className="flex gap-4 items-start group">
+                        {/* Green Icon */}
+                        <div className="p-2 rounded-lg bg-[#10B981]/10 shrink-0 mt-1">
+                          <MapPin className="w-5 h-5 text-[#10B981]" />
+                        </div>
                         <p className="text-sm text-gray-400 leading-relaxed group-hover:text-gray-300 transition-colors">
                           No. 269, Ground Floor, 12th Cross,
                           <br />
@@ -87,20 +90,26 @@ const Footer = () => {
                       </div>
 
                       {/* Phone */}
-                      <div className="flex gap-3 items-start group">
-                        <Phone className="w-5 h-5 text-[#324CEA] shrink-0 mt-1 group-hover:text-white transition-colors" />
-                        <p className="text-sm text-gray-400 group-hover:text-gray-300 transition-colors">
+                      <div className="flex gap-4 items-start group">
+                        {/* Green Icon */}
+                        <div className="p-2 rounded-lg bg-[#10B981]/10 shrink-0 mt-1">
+                          <Phone className="w-5 h-5 text-[#10B981]" />
+                        </div>
+                        <p className="text-sm text-gray-400 group-hover:text-gray-300 transition-colors pt-1">
                           +91 93792 15250 <br />
                           0824 - 4281155
                         </p>
                       </div>
 
                       {/* Email */}
-                      <div className="flex gap-3 items-start group">
-                        <Mail className="w-5 h-5 text-[#324CEA] shrink-0 mt-1 group-hover:text-white transition-colors" />
+                      <div className="flex gap-4 items-start group">
+                        {/* Green Icon */}
+                        <div className="p-2 rounded-lg bg-[#10B981]/10 shrink-0 mt-1">
+                          <Mail className="w-5 h-5 text-[#10B981]" />
+                        </div>
                         <a
                           href="mailto:contact@simpluswealth.com"
-                          className="text-sm text-gray-400 hover:text-white transition-colors"
+                          className="text-sm text-gray-400 hover:text-white transition-colors pt-2"
                         >
                           contact@simpluswealth.com
                         </a>
@@ -123,7 +132,6 @@ const Footer = () => {
                         "Disclosures",
                         "Member Login",
                       ].map((item, i) => {
-                        // Determine link/handler
                         let clickHandler = null;
                         let href = null;
 
@@ -135,7 +143,7 @@ const Footer = () => {
                         else if (item === "Brokerage Structure")
                           href = "/brokerage";
                         else if (item === "Disclosures") href = "/disclosures";
-                        else href = "#"; // Member Login
+                        else href = "#";
 
                         return (
                           <li key={i}>
@@ -191,13 +199,13 @@ const Footer = () => {
           </footer>
 
           {/* --- BOTTOM DISCLAIMER BAR --- */}
-          <div className="bg-[#0D1419] text-gray-500 py-10 px-6 md:px-12 border-t border-gray-800">
-            <div className="max-w-[1400px] mx-auto text-xs leading-relaxed space-y-4">
-              <p className="font-semibold text-gray-400 text-sm">
+          <div className="bg-[#0D1419] text-gray-400 py-10 px-6 md:px-12 border-t border-gray-800">
+            {/* UPDATED: Increased text size to text-sm and brightness */}
+            <div className="max-w-[1400px] mx-auto text-sm leading-7 space-y-4">
+              <p className="font-semibold text-gray-300">
                 © 2021–2025 Simplus Wealth Private Limited. All Rights Reserved.
               </p>
-              <div className="h-[1px] w-full bg-gray-800/50 my-4" />{" "}
-              {/* Subtle Separator */}
+              <div className="h-[1px] w-full bg-gray-800/50 my-4" />
               <p>
                 We act as mutual fund distributors registered with AMFI
                 (ARN-XXXXX). We do not provide portfolio management services or
