@@ -122,11 +122,11 @@ export default function OurPhilosophyPage() {
                   className="inline-flex items-center gap-3 group/btn"
                 >
                   {/* UPDATED: Button Text Size (text-sm mobile -> text-base desktop) */}
-                  <span className="text-sm md:text-base font-bold text-[#111B22] uppercase tracking-widest group-hover/btn:text-[#324CEA] transition-colors duration-300">
+                  <span className="text-sm md:text-md font-bold text-[#111B22] uppercase tracking-widest group-hover/btn:text-[#324CEA] transition-colors duration-300">
                     Read Policy
                   </span>
 
-                  <div className="relative w-10 h-10 md:w-12 md:h-12 flex items-center justify-center">
+                  <div className="relative w-8 h-8 md:w-10 md:h-10 flex items-center justify-center">
                     <div className="absolute inset-0 rounded-full border border-gray-200 bg-white group-hover/btn:border-[#324CEA] group-hover/btn:bg-[#324CEA] transition-all duration-300 shadow-sm" />
                     <ArrowRight className="w-4 h-4 md:w-5 md:h-5 text-gray-400 relative z-10 group-hover/btn:text-white group-hover/btn:translate-x-1 transition-all duration-300" />
                   </div>

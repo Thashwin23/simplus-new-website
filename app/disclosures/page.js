@@ -36,9 +36,6 @@ const itemVariants = {
 
 export default function Disclosures() {
   return (
-    // UPDATED LAYOUT:
-    // 1. Mobile: pt-28 (Top Padding) to clear Navbar, pb-16 (Bottom Padding)
-    // 2. Desktop: py-32 (Vertical Padding)
     <div className="min-h-screen bg-[#111B22] relative font-sans overflow-hidden pt-28 pb-16 px-6 md:py-32 md:px-12">
       {/* --- Background Ambience --- */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
@@ -48,39 +45,33 @@ export default function Disclosures() {
       </div>
 
       <div className="max-w-6xl mx-auto relative z-10">
-        {/* === Header (Refined Typography) === */}
+        {/* === Header === */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="mb-16 md:mb-24 border-l-[4px] md:border-l-[6px] border-[#324CEA] pl-5 md:pl-8"
+          // Updated container: 6px border, consistent padding/margins
+          className="relative pl-6 md:pl-8 border-l-[6px] border-[#324CEA] mb-12 md:mb-20"
         >
-          {/* UPDATED HEADING:
-              - Reduced sizes to balance the UPPERCASE style.
-              - Mobile: text-2xl | Desktop: text-5xl/6xl
-          */}
-          <h1 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-4 md:mb-6 leading-tight uppercase tracking-wide">
+          {/* UPDATED: Exact font sizes and leading from 'Our Team' (White text for Dark Mode) */}
+          <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-white leading-[1.1] tracking-tight mb-6">
             Statutory, Brokerage, <br /> Risk & Other Disclosures
           </h1>
 
-          {/* UPDATED SUBTITLE:
-              - Reduced size for better hierarchy.
-              - Mobile: text-sm | Desktop: text-xl
-          */}
-          <p className="text-gray-400 text-sm md:text-xl font-medium leading-relaxed max-w-4xl tracking-wide uppercase opacity-80">
-            AND COMMUNICATION OF GENERAL POLICIES TO MUTUAL FUND INVESTORS OF
-            THIS COMPANY
+          {/* Subtitle */}
+          <p className="text-gray-400 text-sm md:text-xl font-medium leading-relaxed max-w-4xl tracking-wide">
+            And Communication of General Policies to Mutual Fund Investors of
+            This Company
           </p>
         </motion.div>
-
         <motion.div
           variants={containerVariants}
           initial="hidden"
           animate="visible"
           className="space-y-8 md:space-y-12"
         >
-          {/* === Section 1: Introduction === */}
-          <DisclosureCard number="1" title="Introduction:" icon={Info}>
+          {/* === Section 1 === */}
+          <DisclosureCard number="1" title="Introduction">
             <p>
               All mutual fund distributors have to pass an examination conducted
               by the National Institute of Securities Markets (NISM).
@@ -106,11 +97,10 @@ export default function Disclosures() {
             </p>
           </DisclosureCard>
 
-          {/* === Section 2: AMFI Code === */}
+          {/* === Section 2 === */}
           <DisclosureCard
             number="2"
-            title="AMFI Code of Conduct for Distributors of Mutual Funds:"
-            icon={FileText}
+            title="AMFI Code of Conduct for Distributors of Mutual Funds"
           >
             <p>
               We are bound by a code of conduct prescribed by AMFI, which is
@@ -150,11 +140,10 @@ export default function Disclosures() {
             <p>This is in your own interest.</p>
           </DisclosureCard>
 
-          {/* === Section 3: Documentation === */}
+          {/* === Section 3 === */}
           <DisclosureCard
             number="3"
-            title="Important documentation pertaining to mutual fund investment plans advised by us for you, or chosen by you:"
-            icon={FileText}
+            title="Important documentation pertaining to mutual fund investment plans advised by us for you, or chosen by you"
           >
             <p>
               Comprehensive documentation about specific mutual fund investment
@@ -233,230 +222,214 @@ export default function Disclosures() {
             </p>
           </DisclosureCard>
 
-          {/* === Section 4: Risk === */}
-          <motion.div variants={itemVariants} className="relative group">
-            {/* Highlight Glow for Risk Section */}
-            <div className="absolute -inset-0.5 bg-gradient-to-r from-red-500/20 to-orange-500/20 rounded-[2rem] blur opacity-50 group-hover:opacity-100 transition duration-500"></div>
-            <div className="relative bg-[#1A202C] rounded-[1.5rem] md:rounded-[2.5rem] p-6 md:p-12 border border-red-500/20 shadow-2xl">
-              <div className="flex items-start gap-3 md:gap-5 mb-6 md:mb-8">
-                {/* UPDATED: text-xl mobile -> text-3xl desktop */}
-                <h2 className="text-xl md:text-3xl font-bold text-white leading-tight">
-                  <span className="text-red-500 mr-3">4.</span>
-                  Risk Management, Past Performance and Investor Education:
-                </h2>
-              </div>
+          {/* === Section 4: Risk (Fixed Visibility) === */}
+          <DisclosureCard
+            number="4"
+            title="Risk Management, Past Performance and Investor Education"
+          >
+            <p>
+              All investments, including mutual fund investments, are fraught
+              with risk.
+            </p>
+            <p>
+              This is the first and most important point that you as a mutual
+              fund investor must understand and accept.
+            </p>
 
-              <div className="space-y-6 text-gray-300 leading-relaxed text-sm md:text-lg">
-                <p>
-                  All investments, including mutual fund investments, are
-                  fraught with risk.
-                </p>
-                <p>
-                  This is the first and most important point that you as a
-                  mutual fund investor must understand and accept.
-                </p>
-
-                {/* Specific Risk Block */}
-                <div className="bg-red-500/5 border border-red-500/10 p-5 md:p-8 rounded-2xl my-6 md:my-8">
-                  <h3 className="text-red-400 font-bold mb-4 text-base md:text-xl uppercase tracking-wide flex items-center gap-2">
-                    <ShieldAlert className="w-5 h-5" /> RISK DISCLOSURE
-                  </h3>
-                  <p className="text-gray-200 mb-4 font-medium text-xs md:text-base">
-                    We specifically bring to your attention that in the Scheme
-                    Information Documents, Statements of Additional Information
-                    and Key Information Memorandum, known commonly by their
-                    acronyms SID, SAI and KIM, disclosures are made relating to
-                    general risks of investing through mutual fund schemes as
-                    well as scheme specific risks such as:
-                  </p>
-                  <ul className="list-disc pl-5 space-y-3 text-gray-300 text-xs md:text-base">
-                    <li>
-                      (i) Returns being subject to market risk including loss of
-                      capital on account of market volatility, force majeure
-                      events, changes in political and economic environment,
-                      default by issuers of securities to mutual funds,
-                      bankruptcy or insolvency of issuers and potential
-                      segregation of portfolio by AMC in such circumstances;
-                    </li>
-                    <li>
-                      (ii) Suspension of redemption facility in case the scheme
-                      faces liquidity crisis;
-                    </li>
-                    <li>
-                      (iii) Risks associated with subscription to new fund
-                      offering of the scheme such as price volatility risk,
-                      liquidity risk and delisting risk;
-                    </li>
-                    <li>
-                      (iv) Winding up of schemes on account of illiquid
-                      instruments, higher volume of redemption requests from the
-                      investors or on account of unforeseen market events.
-                    </li>
-                  </ul>
-                </div>
-
-                <p>
-                  In equity investments, it would be instructive to note that
-                  stock markets can go down significantly, even in
-                  well-diversified equity investments such as index funds.
-                </p>
-                <p>
-                  It would be useful to remember that stock markets fell by
-                  about 54% between April 1992 and April 1993, following the
-                  Harshad Mehta scam.
-                </p>
-                <p>
-                  From February 2000 to September 2001, they fell by about 56%,
-                  following the Ketan Parekh scam, the bursting of the tech
-                  bubble and the 9/11 terrorist attacks in New York.
-                </p>
-                <p>
-                  And the Global Financial Crisis of 2007 succeeded in driving
-                  down stock prices by 60%, peak to bottom, between January 2008
-                  and March 2009.
-                </p>
-                <p>
-                  Systematic investment can mitigate risk, but certainly not
-                  eliminate it.
-                </p>
-                <p>
-                  It would be useful to know what kind of risks an investor can
-                  face in systematic investments.
-                </p>
-                <p>
-                  Those risk can be as high as thirty percent, twenty percent
-                  and ten percent in the first, second and third years of equity
-                  investing.
-                </p>
-                <p>
-                  As an example, take an SIP of Rs 1,000/- per month in an
-                  NSE-100 index fund.
-                </p>
-                <p>
-                  In one year you would have invested Rs 12,000/-. If you
-                  started at the market peak, you can see your investment fall
-                  by thirty percent of Rs 12,000/-, that is, Rs 3,600/-.
-                </p>
-                <p>
-                  Let’s round it off to Rs 4,000/-. So your Rs 12,000/-
-                  systematic investment can have a value of Rs 8,000/- after a
-                  year of uninterrupted systematic investment in a serious stock
-                  market crash.
-                </p>
-                <p>
-                  Similarly, your Rs 24,000/- systematic investment can have a
-                  value of Rs 19,000/- after two years of sustained systematic
-                  investment.
-                </p>
-                <p>
-                  Your Rs 36,000/- systematic investment can have a value of Rs
-                  32,000/- after three years of continuous systematic
-                  investment.
-                </p>
-                <p>But this need not be bad news.</p>
-                <p>
-                  In fact, seasoned investors pray for negative returns during
-                  their first few years of systematic investment.
-                </p>
-                <p>
-                  Only then can they be confident that they are buying
-                  securities cheap and will get above-average returns when the
-                  stock markets rebound.
-                </p>
-                <p>
-                  Four hundred and twenty years of stock market history teaches
-                  us that no boom lasts for ever and no recession too lasts for
-                  ever.
-                </p>
-                <p>
-                  Second, risk is of two types –{" "}
-                  <strong className="text-white">
-                    risk that cannot be managed
-                  </strong>{" "}
-                  (for example, betting, gambling, speculation in financial,
-                  currency, cryptocurrency and commodity markets and games of
-                  pure chance) and{" "}
-                  <strong className="text-white">
-                    risk that can be managed
-                  </strong>
-                  .
-                </p>
-                <p>
-                  The risk in equity and mutual fund investments can very
-                  definitely be managed.
-                </p>
-                <p>
-                  This is achieved by employing time-tested risk management
-                  tools which can control and significantly reduce risk.
-                </p>
-                <p>
-                  Some of these risk management tools are diversification, asset
-                  allocation, the setting of investment time horizons,
-                  systematic investment and regular reviews.
-                </p>
-                <p>
-                  Third, past performance of any mutual fund investment plans is
-                  neither a predictor nor a guarantee of future returns.
-                </p>
-                <p>
-                  No one can predict future returns. By investing wisely
-                  however, you can increase the probability that you will obtain
-                  optimum returns and manage risk.
-                </p>
-                <p>
-                  Investment author Frank L Netti points out that, “Poor
-                  investors seek the highest possible returns, while great
-                  investors seek the highest probability of good returns”.
-                </p>
-                <p>
-                  Fourth, educating yourself about investment is important. You
-                  can read our basic papers on personal finance and investment.
-                </p>
-                <p>Our papers give you:</p>
-                <ul className="list-disc pl-5 space-y-2">
-                  <li>
-                    A brief overview of personal investment (separate document
-                    sent)
-                  </li>
-                  <li>
-                    A simple guide to personal financial planning (separate
-                    document sent)
-                  </li>
-                  <li>
-                    Sound general investment strategies for mutual fund
-                    investments (separate document sent)
-                  </li>
-                  <li>
-                    Insights into real estate investment (separate document
-                    sent)
-                  </li>
-                  <li>
-                    Insights into equity (stock market) investment (separate
-                    document sent)
-                  </li>
-                  <li>
-                    An explanation of objective-oriented investing (separate
-                    document sent)
-                  </li>
-                  <li>A few useful notes on personal finance and investment</li>
-                </ul>
-                <p>
-                  Finally, we also urge you to take steps to increase your own
-                  knowledge of personal investment and personal finance.
-                </p>
-                <p>
-                  For this, we have a list of recommended reading, which
-                  contains the world’s best books and literature on investment.
-                </p>
-              </div>
+            {/* Sub-heading within the flow */}
+            <div className="flex items-center gap-2 mt-4 mb-2">
+              <ShieldAlert className="w-5 h-5 text-[#324CEA]" />
+              <span className="text-white font-bold uppercase tracking-wide">
+                Risk Disclosure
+              </span>
             </div>
-          </motion.div>
+
+            <p>
+              We specifically bring to your attention that in the Scheme
+              Information Documents, Statements of Additional Information and
+              Key Information Memorandum, known commonly by their acronyms SID,
+              SAI and KIM, disclosures are made relating to general risks of
+              investing through mutual fund schemes as well as scheme specific
+              risks such as:
+            </p>
+
+            {/* UPDATED: List visibility fixed. Inherits readable text size/color from parent */}
+            <ul className="list-disc pl-6 space-y-2 mt-2 mb-4">
+              <li>
+                (i) Returns being subject to market risk including loss of
+                capital on account of market volatility, force majeure events,
+                changes in political and economic environment, default by
+                issuers of securities to mutual funds, bankruptcy or insolvency
+                of issuers and potential segregation of portfolio by AMC in such
+                circumstances;
+              </li>
+              <li>
+                (ii) Suspension of redemption facility in case the scheme faces
+                liquidity crisis;
+              </li>
+              <li>
+                (iii) Risks associated with subscription to new fund offering of
+                the scheme such as price volatility risk, liquidity risk and
+                delisting risk;
+              </li>
+              <li>
+                (iv) Winding up of schemes on account of illiquid instruments,
+                higher volume of redemption requests from the investors or on
+                account of unforeseen market events.
+              </li>
+            </ul>
+
+            <p>
+              In equity investments, it would be instructive to note that stock
+              markets can go down significantly, even in well-diversified equity
+              investments such as index funds.
+            </p>
+            <p>
+              It would be useful to remember that stock markets fell by about
+              54% between April 1992 and April 1993, following the Harshad Mehta
+              scam.
+            </p>
+            <p>
+              From February 2000 to September 2001, they fell by about 56%,
+              following the Ketan Parekh scam, the bursting of the tech bubble
+              and the 9/11 terrorist attacks in New York.
+            </p>
+            <p>
+              And the Global Financial Crisis of 2007 succeeded in driving down
+              stock prices by 60%, peak to bottom, between January 2008 and
+              March 2009.
+            </p>
+            <p>
+              Systematic investment can mitigate risk, but certainly not
+              eliminate it.
+            </p>
+            <p>
+              It would be useful to know what kind of risks an investor can face
+              in systematic investments.
+            </p>
+            <p>
+              Those risk can be as high as thirty percent, twenty percent and
+              ten percent in the first, second and third years of equity
+              investing.
+            </p>
+            <p>
+              As an example, take an SIP of Rs 1,000/- per month in an NSE-100
+              index fund.
+            </p>
+            <p>
+              In one year you would have invested Rs 12,000/-. If you started at
+              the market peak, you can see your investment fall by thirty
+              percent of Rs 12,000/-, that is, Rs 3,600/-.
+            </p>
+            <p>
+              Let’s round it off to Rs 4,000/-. So your Rs 12,000/- systematic
+              investment can have a value of Rs 8,000/- after a year of
+              uninterrupted systematic investment in a serious stock market
+              crash.
+            </p>
+            <p>
+              Similarly, your Rs 24,000/- systematic investment can have a value
+              of Rs 19,000/- after two years of sustained systematic investment.
+            </p>
+            <p>
+              Your Rs 36,000/- systematic investment can have a value of Rs
+              32,000/- after three years of continuous systematic investment.
+            </p>
+            <p>But this need not be bad news.</p>
+            <p>
+              In fact, seasoned investors pray for negative returns during their
+              first few years of systematic investment.
+            </p>
+            <p>
+              Only then can they be confident that they are buying securities
+              cheap and will get above-average returns when the stock markets
+              rebound.
+            </p>
+            <p>
+              Four hundred and twenty years of stock market history teaches us
+              that no boom lasts for ever and no recession too lasts for ever.
+            </p>
+            <p>
+              Second, risk is of two types –{" "}
+              <strong className="text-white">
+                risk that cannot be managed
+              </strong>{" "}
+              (for example, betting, gambling, speculation in financial,
+              currency, cryptocurrency and commodity markets and games of pure
+              chance) and{" "}
+              <strong className="text-white">risk that can be managed</strong>.
+            </p>
+            <p>
+              The risk in equity and mutual fund investments can very definitely
+              be managed.
+            </p>
+            <p>
+              This is achieved by employing time-tested risk management tools
+              which can control and significantly reduce risk.
+            </p>
+            <p>
+              Some of these risk management tools are diversification, asset
+              allocation, the setting of investment time horizons, systematic
+              investment and regular reviews.
+            </p>
+            <p>
+              Third, past performance of any mutual fund investment plans is
+              neither a predictor nor a guarantee of future returns.
+            </p>
+            <p>
+              No one can predict future returns. By investing wisely however,
+              you can increase the probability that you will obtain optimum
+              returns and manage risk.
+            </p>
+            <p>
+              Investment author Frank L Netti points out that, “Poor investors
+              seek the highest possible returns, while great investors seek the
+              highest probability of good returns”.
+            </p>
+            <p>
+              Fourth, educating yourself about investment is important. You can
+              read our basic papers on personal finance and investment.
+            </p>
+            <p>Our papers give you:</p>
+            <ul className="list-disc pl-6 space-y-2">
+              <li>
+                A brief overview of personal investment (separate document sent)
+              </li>
+              <li>
+                A simple guide to personal financial planning (separate document
+                sent)
+              </li>
+              <li>
+                Sound general investment strategies for mutual fund investments
+                (separate document sent)
+              </li>
+              <li>
+                Insights into real estate investment (separate document sent)
+              </li>
+              <li>
+                Insights into equity (stock market) investment (separate
+                document sent)
+              </li>
+              <li>
+                An explanation of objective-oriented investing (separate
+                document sent)
+              </li>
+              <li>A few useful notes on personal finance and investment</li>
+            </ul>
+            <p>
+              Finally, we also urge you to take steps to increase your own
+              knowledge of personal investment and personal finance.
+            </p>
+            <p>
+              For this, we have a list of recommended reading, which contains
+              the world’s best books and literature on investment.
+            </p>
+          </DisclosureCard>
 
           {/* === Section 5: Commissions === */}
           <DisclosureCard
             number="5"
-            title="Disclosure about commissions earned by us on your investments:"
-            icon={DollarSign}
+            title="Disclosure about commissions earned by us on your investments"
           >
             <p>
               We do not charge advisory fees or transaction fees to any of our
@@ -510,45 +483,43 @@ export default function Disclosures() {
             <p>
               The actual brokerages we receive on these funds are as follows:
             </p>
-            <div className="p-4 md:p-6 bg-white/5 rounded-2xl border border-white/10 mt-4">
-              <ul className="list-disc pl-5 space-y-3 text-gray-300">
-                <li>
-                  On overnight, liquid, ultra-short term, money market and low
-                  duration funds:{" "}
-                  <span className="text-[#324CEA] font-bold">
-                    Between 0.04% and 0.65%
-                  </span>
-                </li>
-                <li>
-                  On equity savings funds:{" "}
-                  <span className="text-[#324CEA] font-bold">
-                    Between 0.4% and 1.10%
-                  </span>
-                </li>
-                <li>
-                  On equity index funds:{" "}
-                  <span className="text-[#324CEA] font-bold">
-                    Between 0.15% and 0.3%
-                  </span>{" "}
-                  on NSE-50 funds,{" "}
-                  <span className="text-[#324CEA] font-bold">
-                    between 0.3% and 0.45%
-                  </span>{" "}
-                  on Nifty Next 50 funds and{" "}
-                  <span className="text-[#324CEA] font-bold">
-                    0.42% and 0.65%
-                  </span>{" "}
-                  on Nifty Midcap 150 and Nifty Total Market index funds.
-                </li>
-              </ul>
-            </div>
+            {/* Standard list */}
+            <ul className="list-disc pl-6 space-y-2 mt-2">
+              <li>
+                On overnight, liquid, ultra-short term, money market and low
+                duration funds:{" "}
+                <span className="text-[#324CEA] font-bold">
+                  Between 0.04% and 0.65%
+                </span>
+              </li>
+              <li>
+                On equity savings funds:{" "}
+                <span className="text-[#324CEA] font-bold">
+                  Between 0.4% and 1.10%
+                </span>
+              </li>
+              <li>
+                On equity index funds:{" "}
+                <span className="text-[#324CEA] font-bold">
+                  Between 0.15% and 0.3%
+                </span>{" "}
+                on NSE-50 funds,{" "}
+                <span className="text-[#324CEA] font-bold">
+                  between 0.3% and 0.45%
+                </span>{" "}
+                on Nifty Next 50 funds and{" "}
+                <span className="text-[#324CEA] font-bold">
+                  0.42% and 0.65%
+                </span>{" "}
+                on Nifty Midcap 150 and Nifty Total Market index funds.
+              </li>
+            </ul>
           </DisclosureCard>
 
           {/* === Section 6: Complaints === */}
           <DisclosureCard
             number="6"
-            title="Complaints and investor grievance redressal:"
-            icon={MessageSquare}
+            title="Complaints and investor grievance redressal"
           >
             <p>
               If you have any grievances against our company, please address the
@@ -604,11 +575,10 @@ export default function Disclosures() {
             </p>
           </DisclosureCard>
 
-          {/* === Section 7: Company Activities === */}
+          {/* === Section 7: Activities === */}
           <DisclosureCard
             number="7"
-            title="Disclosure about the company’s own activities and investments:"
-            icon={Briefcase}
+            title="Disclosure about the company’s own activities and investments"
           >
             <p>
               The principal activity of this company is to provide personal
@@ -704,7 +674,6 @@ export default function Disclosures() {
           <motion.div variants={itemVariants} className="pt-8">
             <div className="flex items-center gap-4 mb-6 md:mb-10">
               <div className="h-8 md:h-10 w-2 bg-[#324CEA] rounded-full" />
-              {/* UPDATED: text-xl mobile -> text-4xl desktop */}
               <h2 className="text-xl md:text-4xl font-bold text-white">
                 8. Important Links
               </h2>
@@ -810,7 +779,7 @@ export default function Disclosures() {
             </div>
           </motion.div>
 
-          {/* === UPDATED Sign Off === */}
+          {/* === Sign Off === */}
           <motion.div
             variants={itemVariants}
             className="mt-16 md:mt-20 pt-8 md:pt-10 border-t border-white/10 w-full"
@@ -839,17 +808,17 @@ export default function Disclosures() {
 
 // --- Helper Components ---
 
-function DisclosureCard({ number, title, icon: Icon, children }) {
+function DisclosureCard({ number, title, children }) {
   return (
     <motion.div
       variants={itemVariants}
-      // Padding: p-6 mobile -> p-12 desktop
+      // Standardized padding and styling for ALL cards
       className="bg-white/5 backdrop-blur-md border border-white/10 p-6 md:p-12 rounded-[1.5rem] md:rounded-[2.5rem] hover:border-[#324CEA]/30 transition-all duration-500 shadow-xl group"
     >
       <div className="flex items-start gap-4 md:gap-5 mb-6 md:mb-8">
-        {/* Title: text-xl mobile -> text-3xl desktop */}
+        {/* Title & Number Styling: Fully Visible & Consistent */}
         <h2 className="text-xl md:text-3xl font-bold text-white leading-tight">
-          <span className="text-gray-500 font-medium mr-3 md:mr-4 opacity-50">
+          <span className="text-[#324CEA] font-bold mr-3 md:mr-4 opacity-100">
             {number}.
           </span>
           {title}

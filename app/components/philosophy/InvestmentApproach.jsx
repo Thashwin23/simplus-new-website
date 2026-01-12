@@ -228,15 +228,16 @@ export default function InvestmentApproach() {
         </div>
 
         {/* --- BOTTOM CTA --- */}
-        <div className="mt-16 md:mt-24 flex justify-center">
-          {/* UPDATED LINK: Points back to the 'How We Do' section on Home */}
+        <div className="mt-20 md:mt-28 flex justify-center">
           <Link href="/home#how-we-do">
-            <button className="group relative px-8 py-4 md:px-10 md:py-5 bg-transparent border border-[#324CEA] text-white rounded-full text-xs md:text-sm font-bold uppercase tracking-widest overflow-hidden transition-all hover:border-[#00CE67] hover:shadow-[0_0_30px_rgba(50,76,234,0.3)]">
-              <span className="relative z-10 flex items-center gap-2 group-hover:text-[#111B22] transition-colors duration-300">
-                Back to Home <ArrowRight size={16} />
+            <button className="group relative px-8 py-3 md:px-10 md:py-4 bg-transparent border border-[#324CEA] text-white rounded-full font-bold transition-all shadow-[0_0_20px_rgba(50,76,234,0.1)] hover:shadow-[0_0_40px_rgba(50,76,234,0.6)] hover:-translate-y-1 overflow-hidden text-sm md:text-base">
+              {/* Glossy Sheen Effect (Passing through) */}
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 ease-in-out" />
+
+              <span className="relative z-10 flex items-center gap-2 group-hover:text-white transition-colors duration-300">
+                Back to Home
+                <ArrowRight className="w-4 h-4" />
               </span>
-              {/* Hover Effect: Gradient Slide */}
-              <div className="absolute inset-0 bg-gradient-to-r from-[#324CEA] to-[#00CE67] -translate-x-full group-hover:translate-x-0 transition-transform duration-300 ease-out" />
             </button>
           </Link>
         </div>

@@ -110,10 +110,6 @@ export default function HowWeDo() {
                     <h2 className="text-2xl md:text-5xl font-black text-white tracking-tight drop-shadow-lg">
                       The Problem
                     </h2>
-                    <p className="text-rose-400 font-bold tracking-widest mt-2 text-[10px] md:text-xs uppercase flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-rose-500 animate-ping" />
-                      Critical System Failures
-                    </p>
                   </div>
                 </div>
               </div>
@@ -133,9 +129,6 @@ export default function HowWeDo() {
                             Industry Plagues
                           </h3>
                         </div>
-                        <span className="text-[10px] font-bold text-white/40 border border-white/10 px-3 py-1.5 rounded-full bg-black/20 backdrop-blur-sm w-fit">
-                          EXTERNAL
-                        </span>
                       </div>
                       <p className="text-slate-300 text-sm md:text-base mb-6 md:mb-8 leading-relaxed font-medium">
                         The financial services industry is riddled with
@@ -179,9 +172,6 @@ export default function HowWeDo() {
                             Human Behavior
                           </h3>
                         </div>
-                        <span className="text-[10px] font-bold text-white/40 border border-white/10 px-3 py-1.5 rounded-full bg-black/20 backdrop-blur-sm w-fit">
-                          INTERNAL
-                        </span>
                       </div>
                       <p className="text-slate-300 text-sm md:text-base mb-6 md:mb-8 leading-relaxed font-medium">
                         Your own psychology presents obstacles that are just as
@@ -284,7 +274,6 @@ export default function HowWeDo() {
                     <span className="text-base md:text-xl tracking-tight">
                       That is what we seek to provide
                     </span>
-                    <ArrowRight className="w-5 h-5 md:w-6 md:h-6 transform group-hover:translate-x-2 transition-transform" />
                   </div>
                 </div>
               </div>

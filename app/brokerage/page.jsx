@@ -1,35 +1,43 @@
 "use client";
 
 import React from "react";
+import Link from "next/link"; // 1. Import Link
 import { motion } from "framer-motion";
 import { FileText, ArrowUpRight } from "lucide-react";
 
 // --- Mock Data ---
+// 2. Added 'url' property to point to non-existent pages (triggers 404)
 const pdfData = [
   {
     name: "Equity Brokerage",
     description: "Detailed structure for all equity trading charges.",
     tag: "POPULAR",
+    url: "/documents/equity-brokerage",
   },
   {
     name: "Futures & Options",
     description: "Brokerage details for F&O (Derivatives) segments.",
+    url: "/documents/futures-options",
   },
   {
     name: "Commodity Charges",
     description: "Complete charge list for commodity trading.",
+    url: "/documents/commodity",
   },
   {
     name: "Currency Derivatives",
     description: "Fee structure for currency (FX) derivatives.",
+    url: "/documents/currency",
   },
   {
     name: "Depository (DP) Charges",
     description: "All Depository Participant charges explained.",
+    url: "/documents/dp-charges",
   },
   {
     name: "Mutual Fund Fees",
     description: "Fee schedule for mutual fund investments.",
+    url: "/documents/mutual-funds",
   },
 ];
 
@@ -78,7 +86,7 @@ export default function BrokeragePage() {
                 Transparency First
               </span>
 
-              {/* UPDATED: text-4xl mobile -> text-7xl desktop */}
+              {/* text-4xl mobile -> text-7xl desktop */}
               <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold text-[#111B22] leading-[1] md:leading-[0.9] tracking-tighter">
                 Brokerage <br /> Structure.
               </h1>
@@ -91,7 +99,6 @@ export default function BrokeragePage() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="max-w-xl"
           >
-            {/* UPDATED: text-base mobile -> text-2xl desktop */}
             <p className="text-base md:text-2xl text-gray-500 font-light leading-relaxed">
               Clear, upfront pricing with no hidden costs.{" "}
               <span className="text-[#111B22] font-medium">
@@ -122,50 +129,53 @@ export default function BrokeragePage() {
 // --- Sub-Component: Glossy PDF Card ---
 function PdfCard({ data }) {
   return (
-    <motion.div
-      variants={cardVariants}
-      whileHover={{ y: -8 }}
-      // Padding: p-6 mobile -> p-8 desktop
-      className="group relative bg-white rounded-[1.5rem] md:rounded-[2rem] p-6 md:p-8 shadow-sm hover:shadow-[0_20px_40px_-15px_rgba(50,76,234,0.15)] border border-gray-100 hover:border-[#324CEA]/30 transition-all duration-300 flex flex-col justify-between h-full overflow-hidden cursor-pointer"
-    >
-      {/* Decorative Gradient Shine on Hover */}
-      <div className="absolute inset-0 bg-gradient-to-br from-white via-transparent to-[#324CEA]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+    // 3. Wrapped in Link component to make it clickable
+    <Link href={data.url} className="block h-full">
+      <motion.div
+        variants={cardVariants}
+        whileHover={{ y: -8 }}
+        // Padding: p-6 mobile -> p-8 desktop
+        className="group relative bg-white rounded-[1.5rem] md:rounded-[2rem] p-6 md:p-8 shadow-sm hover:shadow-[0_20px_40px_-15px_rgba(50,76,234,0.15)] border border-gray-100 hover:border-[#324CEA]/30 transition-all duration-300 flex flex-col justify-between h-full overflow-hidden cursor-pointer"
+      >
+        {/* Decorative Gradient Shine on Hover */}
+        <div className="absolute inset-0 bg-gradient-to-br from-white via-transparent to-[#324CEA]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
-      {/* Top Section */}
-      <div className="relative z-10">
-        <div className="flex justify-between items-start mb-5 md:mb-6">
-          {/* Glassy Icon Container */}
-          <div className="w-12 h-12 md:w-14 md:h-14 rounded-xl md:rounded-2xl bg-[#F8F9FB] border border-gray-200 group-hover:bg-[#324CEA] group-hover:border-[#324CEA] transition-colors duration-300 flex items-center justify-center text-[#324CEA] group-hover:text-white shadow-inner">
-            <FileText className="w-6 h-6 md:w-7 md:h-7" strokeWidth={2} />
+        {/* Top Section */}
+        <div className="relative z-10">
+          <div className="flex justify-between items-start mb-5 md:mb-6">
+            {/* Glassy Icon Container */}
+            <div className="w-12 h-12 md:w-14 md:h-14 rounded-xl md:rounded-2xl bg-[#F8F9FB] border border-gray-200 group-hover:bg-[#324CEA] group-hover:border-[#324CEA] transition-colors duration-300 flex items-center justify-center text-[#324CEA] group-hover:text-white shadow-inner">
+              <FileText className="w-6 h-6 md:w-7 md:h-7" strokeWidth={2} />
+            </div>
+
+            {/* Optional Tag */}
+            {data.tag && (
+              <span className="px-2 md:px-3 py-1 bg-[#00CE67]/10 text-[#00CE67] text-[9px] md:text-[10px] font-bold tracking-wider uppercase rounded-full border border-[#00CE67]/20">
+                {data.tag}
+              </span>
+            )}
           </div>
 
-          {/* Optional Tag */}
-          {data.tag && (
-            <span className="px-2 md:px-3 py-1 bg-[#00CE67]/10 text-[#00CE67] text-[9px] md:text-[10px] font-bold tracking-wider uppercase rounded-full border border-[#00CE67]/20">
-              {data.tag}
-            </span>
-          )}
+          <h3 className="text-lg md:text-xl font-bold text-[#111B22] mb-2 group-hover:text-[#324CEA] transition-colors duration-300">
+            {data.name}
+          </h3>
+          <p className="text-gray-500 text-sm leading-relaxed">
+            {data.description}
+          </p>
         </div>
 
-        <h3 className="text-lg md:text-xl font-bold text-[#111B22] mb-2 group-hover:text-[#324CEA] transition-colors duration-300">
-          {data.name}
-        </h3>
-        <p className="text-gray-500 text-sm leading-relaxed">
-          {data.description}
-        </p>
-      </div>
+        {/* Bottom Action Section */}
+        <div className="relative z-10 mt-6 md:mt-8 pt-5 md:pt-6 border-t border-gray-100 group-hover:border-[#324CEA]/10 transition-colors duration-300 flex items-center justify-between">
+          <span className="text-[10px] md:text-xs font-bold text-gray-400 group-hover:text-[#324CEA] uppercase tracking-widest transition-colors duration-300">
+            View Details
+          </span>
 
-      {/* Bottom Action Section */}
-      <div className="relative z-10 mt-6 md:mt-8 pt-5 md:pt-6 border-t border-gray-100 group-hover:border-[#324CEA]/10 transition-colors duration-300 flex items-center justify-between">
-        <span className="text-[10px] md:text-xs font-bold text-gray-400 group-hover:text-[#324CEA] uppercase tracking-widest transition-colors duration-300">
-          View Details
-        </span>
-
-        {/* Action Button */}
-        <div className="w-8 h-8 md:w-10 md:h-10 rounded-full bg-gray-50 border border-gray-100 flex items-center justify-center group-hover:bg-[#324CEA] group-hover:border-[#324CEA] transition-all duration-300">
-          <ArrowUpRight className="w-4 h-4 md:w-5 md:h-5 text-gray-400 group-hover:text-white transition-colors duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          {/* Action Button */}
+          <div className="w-8 h-8 md:w-10 md:h-10 rounded-full bg-gray-50 border border-gray-100 flex items-center justify-center group-hover:bg-[#324CEA] group-hover:border-[#324CEA] transition-all duration-300">
+            <ArrowUpRight className="w-4 h-4 md:w-5 md:h-5 text-gray-400 group-hover:text-white transition-colors duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </div>
         </div>
-      </div>
-    </motion.div>
+      </motion.div>
+    </Link>
   );
 }

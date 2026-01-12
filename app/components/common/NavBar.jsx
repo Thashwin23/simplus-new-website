@@ -26,9 +26,7 @@ export default function NavBar() {
       }
     };
 
-    // Trigger once on mount to set initial state
     handleScroll();
-
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, [pathname]);
@@ -37,21 +35,36 @@ export default function NavBar() {
     return null;
   }
 
-  // --- Logic for Appearance ---
+  // --- Theme Logic ---
   const isHomePage = pathname === "/home";
 
-  // Show Glass Effect if:
-  // 1. We are NOT on the home page (Always dark bar for visibility)
-  // 2. OR We are on home page AND have scrolled down
-  const showGlassNav = !isHomePage || isScrolled;
+  // 1. Background Logic
+  let navBgClass;
+  if (isHomePage) {
+    // HOME: Transparent at top, Dark Glass on scroll
+    navBgClass = isScrolled
+      ? "bg-[#111B22]/85 backdrop-blur-xl border-b border-white/5 shadow-lg py-3"
+      : "bg-transparent py-6";
+  } else {
+    // OTHERS: Always White Glass
+    navBgClass =
+      "bg-white/85 backdrop-blur-xl border-b border-gray-200 shadow-sm py-3";
+  }
 
-  // --- Dynamic Styling ---
-  const navBgClass = showGlassNav
-    ? "bg-[#111B22]/85 backdrop-blur-xl border-b border-white/5 shadow-lg py-3" // Dark Glass
-    : "bg-transparent py-6"; // Transparent (Home Top)
+  // 2. Text Color Logic
+  const textColorClass = isHomePage ? "text-white" : "text-[#111B22]";
+  const hoverColorClass = isHomePage
+    ? "hover:text-white"
+    : "hover:text-[#324CEA]";
+  const navLinkBorderColor = isHomePage ? "bg-[#324CEA]" : "bg-[#111B22]";
 
-  // Icon color stays white to match the dark bar concept
-  const iconColor = "#FFFFFF";
+  // 3. Icon Color Logic
+  const iconColor = isHomePage ? "#FFFFFF" : "#111B22";
+
+  // 4. Logo Logic (UPDATED)
+  const logoSrc = isHomePage
+    ? "/assets/common/logo-white.png" // White Logo for Home
+    : "/assets/common/logo.png"; // Standard Logo for other pages
 
   return (
     <nav
@@ -66,7 +79,7 @@ export default function NavBar() {
         }}
       >
         <img
-          src="/assets/common/logo-white.png" // Always White Logo
+          src={logoSrc}
           alt="Company Logo"
           className="object-contain w-full h-full transition-all duration-300"
           onError={(e) => {
@@ -88,28 +101,35 @@ export default function NavBar() {
             >
               <span
                 className={`text-lg font-medium tracking-wide transition-colors duration-300 ${
-                  isActive ? "text-[#324CEA]" : "text-white/80 hover:text-white"
+                  isActive
+                    ? "text-[#324CEA]"
+                    : `${textColorClass} ${hoverColorClass} opacity-90 hover:opacity-100`
                 }`}
               >
                 {link.title}
               </span>
               <span
-                className={`absolute -bottom-1 left-0 h-[2px] bg-[#324CEA] transition-all duration-300 ease-out ${
-                  isActive ? "w-full" : "w-0 group-hover:w-full"
+                className={`absolute -bottom-1 left-0 h-[2px] transition-all duration-300 ease-out ${
+                  isActive
+                    ? `w-full bg-[#324CEA]`
+                    : `w-0 group-hover:w-full ${navLinkBorderColor}`
                 }`}
               />
             </div>
           );
         })}
 
+        {/* Member Login Button */}
         <a
           href="#login"
           className={`
             px-7 py-2.5 rounded-full text-md font-bold tracking-wider transition-all duration-300 border
             ${
-              showGlassNav
-                ? "bg-white/10 text-white border-white/20 hover:bg-[#324CEA] hover:border-[#324CEA]"
-                : "bg-white text-[#111B22] border-white hover:bg-[#324CEA] hover:text-white hover:border-[#324CEA]"
+              isHomePage
+                ? isScrolled
+                  ? "bg-white/10 text-white border-white/20 hover:bg-[#324CEA] hover:border-[#324CEA]"
+                  : "bg-white text-[#111B22] border-white hover:bg-[#324CEA] hover:text-white hover:border-[#324CEA]"
+                : "bg-[#111B22] text-white border-[#111B22] hover:bg-[#324CEA] hover:border-[#324CEA]" // Style for White Pages
             }
           `}
         >
@@ -124,14 +144,14 @@ export default function NavBar() {
           className="p-1 focus:outline-none transition-transform active:scale-95"
         >
           {isOpen ? (
-            <CloseCircle size="32" color={iconColor} variant="Bold" />
+            <CloseCircle size="32" color="#FFFFFF" variant="Bold" />
           ) : (
             <HambergerMenu size="32" color={iconColor} variant="Linear" />
           )}
         </button>
       </div>
 
-      {/* --- Mobile Menu (Glossy Dark Glass) --- */}
+      {/* --- Mobile Menu (Always Dark Glass) --- */}
       <div
         className={`
           fixed inset-0 w-full h-screen z-40 flex flex-col items-center justify-center gap-8 transition-all duration-500 cubic-bezier(0.4, 0, 0.2, 1)
@@ -140,7 +160,7 @@ export default function NavBar() {
               ? "opacity-100 translate-y-0 visible"
               : "opacity-0 -translate-y-full invisible"
           }
-          bg-[#111B22]/90 backdrop-blur-2xl border-b border-white/5
+          bg-[#111B22]/95 backdrop-blur-2xl border-b border-white/5
         `}
       >
         {/* Background Decor */}
@@ -169,10 +189,17 @@ export default function NavBar() {
 
         <a
           href="#login"
-          className="bg-[#324CEA] text-white px-9 py-3 rounded-full text-lg font-bold shadow-[0_10px_30px_rgba(50,76,234,0.3)] mt-6 active:scale-95 transition-transform relative z-10"
           onClick={() => setIsOpen(false)}
+          className="group relative px-9 py-3 mt-6 rounded-full bg-transparent border border-[#324CEA] text-white text-lg font-bold shadow-[0_0_20px_rgba(50,76,234,0.3)] overflow-hidden transition-all hover:shadow-[0_0_40px_rgba(50,76,234,0.6)] active:scale-95 z-10"
         >
-          Member Login
+          <button className="group relative px-8 py-3 md:px-10 md:py-4 bg-[#111B22] text-white rounded-full font-bold transition-all shadow-[0_0_20px_rgba(17,27,34,0.1)] hover:shadow-[0_0_30px_rgba(50,76,234,0.3)] hover:-translate-y-1 overflow-hidden text-sm md:text-base">
+            {/* Glossy Sheen */}
+            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 ease-in-out" />
+
+            <span className="relative z-10 flex items-center gap-2 group-hover:text-white transition-colors duration-300">
+              Member Login
+            </span>
+          </button>
         </a>
       </div>
     </nav>

@@ -1,37 +1,32 @@
 "use client";
 
 import React from "react";
-import Link from "next/link"; // Import Link
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { Dices, Wand2, Sparkles, XCircle, ArrowRight } from "lucide-react"; // Import ArrowRight
+import { ArrowRight, XCircle } from "lucide-react";
 
+// Updated Data with your Asset Links
 const items = [
   {
     id: 1,
     title: "We are not a Casino",
     subtitle: "Investing vs. Gambling",
     desc: "We do not 'play' with your money. We do not treat investing as entertainment, nor do we take speculative bets that depend purely on luck. Speculation is an expensive way to handle life savings.",
-    icon: Dices,
-    image:
-      "https://images.unsplash.com/photo-1596838132731-3301c3fd4317?q=80&w=2070&auto=format&fit=crop",
+    image: "/assets/introCard/img1.png",
   },
   {
     id: 2,
     title: "We are not Magicians",
     subtitle: "Reality vs. Illusion",
     desc: "We cannot make anyone rich overnight. There are no secret formulas or guaranteed paths to quick wealth. We focus on reducing risk and managing volatility for sensible long-term returns.",
-    icon: Wand2,
-    image:
-      "https://images.unsplash.com/photo-1505330622279-bf7d7fc918f4?q=80&w=2070&auto=format&fit=crop",
+    image: "/assets/introCard/img2.png",
   },
   {
     id: 3,
     title: "We are not Astrologers",
     subtitle: "Data vs. Prediction",
     desc: "We do not claim to predict short-term stock market movements. No one can reliably forecast markets over days. Instead, we rely on history, data, and asset allocation.",
-    icon: Sparkles,
-    image:
-      "https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=2094&auto=format&fit=crop",
+    image: "/assets/introCard/img3.png",
   },
 ];
 
@@ -43,7 +38,7 @@ export default function WhoWeAre() {
       <div className="absolute top-0 right-0 w-[300px] md:w-[500px] h-[300px] md:h-[500px] bg-[#324CEA]/5 rounded-full blur-[80px] md:blur-[120px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
-        {/* --- 1. CONSTANT HEADER THEME --- */}
+        {/* --- 1. HEADER --- */}
         <div className="mb-12 md:mb-24 flex flex-col lg:flex-row lg:items-end justify-between gap-6 md:gap-10 border-b border-white/10 pb-8 md:pb-10">
           <div className="relative pl-6 md:pl-8 border-l-[6px] border-[#324CEA]">
             <motion.div
@@ -79,8 +74,8 @@ export default function WhoWeAre() {
           </motion.div>
         </div>
 
-        {/* --- 2. IMAGE LAYOUT --- */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 md:gap-8 lg:gap-12">
+        {/* --- 2. ILLUSTRATION LAYOUT --- */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 md:gap-8 lg:gap-16">
           {items.map((item, index) => (
             <motion.div
               key={item.id}
@@ -88,61 +83,48 @@ export default function WhoWeAre() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: index * 0.2 }}
-              className="group flex flex-col"
+              className="group flex flex-col h-full"
             >
-              {/* Image Container */}
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] md:rounded-[2rem] mb-6 md:mb-8 bg-white/5 border border-white/5">
-                <div className="absolute inset-0 bg-gradient-to-t from-[#111B22] via-transparent to-transparent opacity-80 z-10 group-hover:opacity-60 transition-opacity duration-500" />
+              {/* Illustration Container */}
+              <div className="relative h-[250px] md:h-[300px] w-full mb-8 flex items-center justify-center bg-white/5 border border-white/5 rounded-[2rem] p-6 overflow-hidden group-hover:border-[#324CEA]/30 transition-all duration-500">
+                {/* Background Glow inside card */}
+                <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#111B22]/80 z-0" />
 
-                {/* Badge */}
-                <div className="absolute top-4 left-4 md:top-6 md:left-6 z-20 bg-black/40 backdrop-blur-md border border-white/10 text-white px-3 py-1.5 md:px-4 md:py-2 rounded-full flex items-center gap-2">
-                  <XCircle size={14} className="text-[#EF4444]" />
-                  <span className="text-[10px] md:text-xs font-bold tracking-widest uppercase text-white/90">
-                    Not {item.title.split(" ").pop()}
-                  </span>
-                </div>
-
-                <img
+                {/* Illustration Image */}
+                <motion.img
                   src={item.image}
                   alt={item.title}
-                  className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-all duration-700 ease-out group-hover:scale-110 grayscale group-hover:grayscale-0"
+                  className="relative z-10 w-auto h-full max-h-[220px] object-contain drop-shadow-2xl transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3"
                 />
               </div>
 
               {/* Text Content */}
-              <div className="pr-2 md:pr-4">
-                <div className="flex items-center gap-3 mb-3 md:mb-4">
-                  <item.icon
-                    className="text-[#324CEA]"
-                    size={20}
-                    strokeWidth={1.5}
-                  />
-                  <span className="text-[#324CEA] font-bold tracking-widest text-[10px] md:text-xs uppercase">
-                    {item.subtitle}
-                  </span>
-                </div>
-
-                <h3 className="text-2xl md:text-3xl font-bold text-white mb-3 md:mb-4 leading-tight group-hover:text-[#324CEA] transition-colors duration-300">
+              <div className="flex flex-col flex-grow px-2">
+                <h3 className="text-2xl md:text-3xl font-bold text-white mb-4 leading-tight group-hover:text-[#324CEA] transition-colors duration-300">
                   {item.title}
                 </h3>
 
-                <p className="text-gray-400 leading-relaxed font-light text-base md:text-lg border-l-2 border-white/5 pl-4 group-hover:border-[#324CEA] transition-colors duration-300">
-                  {item.desc}
-                </p>
+                <div className="border-l-2 border-white/10 pl-5 group-hover:border-[#324CEA] transition-colors duration-300">
+                  <p className="text-gray-400 leading-relaxed font-light text-base md:text-lg">
+                    {item.desc}
+                  </p>
+                </div>
               </div>
             </motion.div>
           ))}
         </div>
 
-        {/* --- BOTTOM CTA (White/Dark Theme Style) --- */}
-        <div className="mt-16 md:mt-24 flex justify-center">
-          <Link href="/home">
-            <button className="group relative px-8 py-4 md:px-10 md:py-5 bg-transparent border border-[#324CEA] text-white rounded-full text-xs md:text-sm font-bold uppercase tracking-widest overflow-hidden transition-all hover:border-[#00CE67] hover:shadow-[0_0_30px_rgba(50,76,234,0.3)]">
-              <span className="relative z-10 flex items-center gap-2 group-hover:text-[#111B22] transition-colors duration-300">
-                Back to Home <ArrowRight size={16} />
+        {/* --- BOTTOM CTA (GLOW EFFECT + SHEEN) --- */}
+        <div className="mt-20 md:mt-28 flex justify-center">
+          <Link href="/home#how-we-do">
+            <button className="group relative px-8 py-3 md:px-10 md:py-4 bg-transparent border border-[#324CEA] text-white rounded-full font-bold transition-all shadow-[0_0_20px_rgba(50,76,234,0.1)] hover:shadow-[0_0_40px_rgba(50,76,234,0.6)] hover:-translate-y-1 overflow-hidden text-sm md:text-base">
+              {/* Glossy Sheen Effect (Passing through) */}
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 ease-in-out" />
+
+              <span className="relative z-10 flex items-center gap-2 group-hover:text-white transition-colors duration-300">
+                Back to Home
+                <ArrowRight className="w-4 h-4" />
               </span>
-              {/* Gradient fill on hover */}
-              <div className="absolute inset-0 bg-gradient-to-r from-[#324CEA] to-[#00CE67] -translate-x-full group-hover:translate-x-0 transition-transform duration-300 ease-out" />
             </button>
           </Link>
         </div>

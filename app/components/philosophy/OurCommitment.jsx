@@ -226,15 +226,16 @@ export default function OurCommitment() {
 
         {/* --- BOTTOM CTA (LIGHT THEME STYLE) --- */}
         <div className="mt-16 md:mt-24 flex justify-center">
-          {/* Linked to #how-we-do on Home Page */}
           <Link href="/home#how-we-do">
-            <button className="group relative px-8 py-4 md:px-10 md:py-5 bg-transparent border border-[#111B22] text-[#111B22] rounded-full text-xs md:text-sm font-bold uppercase tracking-widest overflow-hidden transition-all hover:border-[#324CEA] hover:shadow-[0_0_30px_rgba(50,76,234,0.2)]">
-              {/* Text turns white on hover */}
-              <span className="relative z-10 flex items-center gap-2 group-hover:text-white transition-colors duration-300">
-                Back to Home <ArrowRight size={16} />
+            <button className="group relative px-8 py-3 md:px-10 md:py-4 bg-transparent border border-[#111B22] text-[#111B22] rounded-full font-bold transition-all shadow-[0_0_20px_rgba(0,0,0,0.05)] hover:shadow-[0_0_30px_rgba(50,76,234,0.2)] hover:-translate-y-1 overflow-hidden text-sm md:text-base">
+              {/* Glossy Sheen Effect (Adapted for Light Background) */}
+              {/* Uses Brand Blue sheen instead of White so it pops against the white bg */}
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#324CEA]/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 ease-in-out" />
+
+              <span className="relative z-10 flex items-center gap-2 group-hover:text-[#324CEA] transition-colors duration-300">
+                Back to Home
+                <ArrowRight className="w-4 h-4" />
               </span>
-              {/* Dark Fill on Hover */}
-              <div className="absolute inset-0 bg-[#111B22] -translate-x-full group-hover:translate-x-0 transition-transform duration-300 ease-out" />
             </button>
           </Link>
         </div>
