@@ -15,6 +15,7 @@ import {
   Flag,
 } from "lucide-react";
 import { ChartSquare, Lovely, ShieldTick } from "iconsax-react";
+import Link from "next/link"; // Import Link
 
 // --- Animation Config ---
 const containerVariants = {
@@ -291,8 +292,8 @@ export default function HowWeDo() {
           </motion.div>
 
           {/* ========================================================
-              3. SMALLER CARDS
-             ======================================================== */}
+    3. SMALLER CARDS (UPDATED WITH LINKS)
+   ======================================================== */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
             {[
               {
@@ -303,6 +304,7 @@ export default function HowWeDo() {
                 hexColor: "#ea580c",
                 hoverBorder: "group-hover:border-orange-200",
                 bgGradientColor: "orange",
+                link: "/philosophy?section=investment-approach", // LINK 1
               },
               {
                 title: "Risk",
@@ -312,6 +314,7 @@ export default function HowWeDo() {
                 hexColor: "#2563eb",
                 hoverBorder: "group-hover:border-blue-200",
                 bgGradientColor: "blue",
+                link: "/philosophy?section=investment-approach", // LINK 2
               },
               {
                 title: "Return",
@@ -321,6 +324,7 @@ export default function HowWeDo() {
                 hexColor: "#4f46e5",
                 hoverBorder: "group-hover:border-indigo-200",
                 bgGradientColor: "indigo",
+                link: "/philosophy?section=investment-approach", // LINK 3
               },
               {
                 title: "Our agenda",
@@ -330,51 +334,53 @@ export default function HowWeDo() {
                 hexColor: "#059669",
                 hoverBorder: "group-hover:border-emerald-200",
                 bgGradientColor: "emerald",
+                link: "/philosophy?section=our-commitment", // LINK 4
               },
             ].map((item, index) => (
-              <motion.div
-                variants={itemVariants}
-                whileHover={{ scale: 1.02, y: -5 }}
-                key={index}
-                className={`group relative bg-white p-5 md:p-8 rounded-2xl md:rounded-[2rem] border border-gray-100 shadow-sm transition-all duration-300 cursor-pointer flex items-center justify-between hover:shadow-[0_20px_50px_-12px_rgba(0,0,0,0.1)] ${item.hoverBorder} overflow-hidden`}
-              >
-                {/* Background tint */}
-                <div
-                  className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-br from-transparent to-${item.bgGradientColor}-50/30`}
-                ></div>
-
-                <div className="relative z-10 flex items-center gap-4 md:gap-6">
-                  {/* ICON BOX: Scaled down */}
+              <Link href={item.link} key={index} className="block">
+                <motion.div
+                  variants={itemVariants}
+                  whileHover={{ scale: 1.02, y: -5 }}
+                  className={`group relative bg-white p-5 md:p-8 rounded-2xl md:rounded-[2rem] border border-gray-100 shadow-sm transition-all duration-300 cursor-pointer flex items-center justify-between hover:shadow-[0_20px_50px_-12px_rgba(0,0,0,0.1)] ${item.hoverBorder} overflow-hidden h-full`}
+                >
+                  {/* Background tint */}
                   <div
-                    className={`w-14 h-14 md:w-20 md:h-20 rounded-xl md:rounded-2xl ${item.iconBg} flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-hover:shadow-md shrink-0`}
-                  >
-                    <item.icon
-                      variant="Bulk"
-                      color={item.hexColor}
-                      className="w-6 h-6 md:w-9 md:h-9 transition-transform duration-300"
+                    className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-br from-transparent to-${item.bgGradientColor}-50/30`}
+                  ></div>
+
+                  <div className="relative z-10 flex items-center gap-4 md:gap-6">
+                    {/* ICON BOX */}
+                    <div
+                      className={`w-14 h-14 md:w-20 md:h-20 rounded-xl md:rounded-2xl ${item.iconBg} flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-hover:shadow-md shrink-0`}
+                    >
+                      <item.icon
+                        variant="Bulk"
+                        color={item.hexColor}
+                        className="w-6 h-6 md:w-9 md:h-9 transition-transform duration-300"
+                      />
+                    </div>
+
+                    {/* TEXT CONTENT */}
+                    <div>
+                      <h3 className="text-lg md:text-3xl font-bold text-[#111B22] mb-0.5 md:mb-1 group-hover:text-[#324CEA] transition-colors duration-300 tracking-tight">
+                        {item.title}
+                      </h3>
+                      <p className="text-sm md:text-lg font-medium text-slate-600 group-hover:text-slate-800 transition-colors duration-300">
+                        {item.subtitle}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* ARROW BUTTON */}
+                  <div className="hidden sm:flex w-10 h-10 md:w-12 md:h-12 rounded-full border border-gray-100 bg-white items-center justify-center group-hover:bg-[#324CEA] group-hover:border-[#324CEA] transition-all duration-300 shadow-sm z-10 shrink-0">
+                    <ArrowRight
+                      size={18}
+                      variant="Linear"
+                      className="text-gray-400 group-hover:text-white transform group-hover:-rotate-45 transition-transform duration-300"
                     />
                   </div>
-
-                  {/* TEXT CONTENT */}
-                  <div>
-                    <h3 className="text-lg md:text-3xl font-bold text-[#111B22] mb-0.5 md:mb-1 group-hover:text-[#324CEA] transition-colors duration-300 tracking-tight">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm md:text-lg font-medium text-slate-600 group-hover:text-slate-800 transition-colors duration-300">
-                      {item.subtitle}
-                    </p>
-                  </div>
-                </div>
-
-                {/* ARROW BUTTON */}
-                <div className="hidden sm:flex w-10 h-10 md:w-12 md:h-12 rounded-full border border-gray-100 bg-white items-center justify-center group-hover:bg-[#324CEA] group-hover:border-[#324CEA] transition-all duration-300 shadow-sm z-10 shrink-0">
-                  <ArrowRight
-                    size={18}
-                    variant="Linear"
-                    className="text-gray-400 group-hover:text-white transform group-hover:-rotate-45 transition-transform duration-300"
-                  />
-                </div>
-              </motion.div>
+                </motion.div>
+              </Link>
             ))}
           </div>
         </motion.div>

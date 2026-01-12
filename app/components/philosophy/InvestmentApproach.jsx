@@ -14,8 +14,12 @@ import {
 
 export default function InvestmentApproach() {
   return (
-    // Updated Padding: py-16 on mobile, py-32 on desktop
-    <section className="bg-[#111B22] py-16 md:py-32 relative overflow-hidden font-sans">
+    // Added ID for scrolling: id="investment-approach"
+    // Padding: py-16 on mobile, py-32 on desktop
+    <section
+      id="investment-approach"
+      className="bg-[#111B22] py-16 md:py-32 relative overflow-hidden font-sans"
+    >
       {/* --- Background Ambient Glow --- */}
       <div className="absolute top-20 left-0 w-[300px] md:w-[500px] h-[300px] md:h-[500px] bg-[#324CEA]/10 rounded-full blur-[80px] md:blur-[120px] pointer-events-none" />
       <div className="absolute bottom-0 right-0 w-[300px] md:w-[500px] h-[300px] md:h-[500px] bg-[#00CE67]/5 rounded-full blur-[80px] md:blur-[120px] pointer-events-none" />
@@ -33,7 +37,7 @@ export default function InvestmentApproach() {
               <span className="block text-[#324CEA] font-bold tracking-[0.25em] text-[10px] md:text-xs uppercase mb-3 md:mb-4">
                 Our Philosophy
               </span>
-              {/* UPDATED: text-4xl mobile -> text-7xl desktop */}
+              {/* Heading: text-4xl mobile -> text-7xl desktop */}
               <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold text-white leading-[1] md:leading-[0.9] tracking-tighter">
                 Investment <br /> Approach.
               </h1>
@@ -225,11 +229,13 @@ export default function InvestmentApproach() {
 
         {/* --- BOTTOM CTA --- */}
         <div className="mt-16 md:mt-24 flex justify-center">
-          <Link href="/home">
+          {/* UPDATED LINK: Points back to the 'How We Do' section on Home */}
+          <Link href="/home#how-we-do">
             <button className="group relative px-8 py-4 md:px-10 md:py-5 bg-transparent border border-[#324CEA] text-white rounded-full text-xs md:text-sm font-bold uppercase tracking-widest overflow-hidden transition-all hover:border-[#00CE67] hover:shadow-[0_0_30px_rgba(50,76,234,0.3)]">
               <span className="relative z-10 flex items-center gap-2 group-hover:text-[#111B22] transition-colors duration-300">
                 Back to Home <ArrowRight size={16} />
               </span>
+              {/* Hover Effect: Gradient Slide */}
               <div className="absolute inset-0 bg-gradient-to-r from-[#324CEA] to-[#00CE67] -translate-x-full group-hover:translate-x-0 transition-transform duration-300 ease-out" />
             </button>
           </Link>

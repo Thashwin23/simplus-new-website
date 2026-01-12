@@ -1,7 +1,9 @@
 "use client";
 
 import React from "react";
+import Link from "next/link"; // Import Link
 import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react"; // Import Arrow for button
 import {
   Gps,
   ShieldTick,
@@ -28,19 +30,17 @@ const itemVariants = {
 
 export default function OurCommitment() {
   return (
-    // Updated Padding: py-16 mobile, py-32 desktop
     <section className="bg-white py-16 md:py-32 overflow-hidden relative font-sans">
       {/* Decorative Background Gradients */}
       <div className="absolute top-0 right-0 w-[400px] md:w-[800px] h-[400px] md:h-[800px] bg-gradient-to-b from-blue-50/50 to-transparent rounded-full blur-[60px] md:blur-[100px] pointer-events-none -translate-y-1/2 translate-x-1/3" />
       <div className="absolute bottom-0 left-0 w-[300px] md:w-[600px] h-[300px] md:h-[600px] bg-gradient-to-t from-slate-50 to-transparent rounded-full blur-[60px] md:blur-[80px] pointer-events-none translate-y-1/3 -translate-x-1/4" />
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
-        {/* =========================================================
-            SECTION 1: OUR SINGLE AGENDA
-           ========================================================= */}
-        {/* Updated Margin: mb-20 mobile -> mb-40 desktop */}
+        {/* ... [SECTION 1 & 2 CONTENT REMAINS EXACTLY THE SAME] ... */}
+        {/* I am omitting the middle content here to save space, paste your existing content for Section 1 and 2 here */}
+
         <div className="mb-20 md:mb-40">
-          {/* Header */}
+          {/* ... (Your existing "Our Single Agenda" code) ... */}
           <div className="mb-10 md:mb-16 border-b border-gray-100 pb-8 md:pb-10">
             <div className="pl-6 md:pl-8 border-l-[6px] border-[#324CEA]">
               <motion.div
@@ -52,7 +52,6 @@ export default function OurCommitment() {
                 <span className="block text-[#324CEA] font-bold tracking-[0.25em] text-[10px] md:text-xs uppercase mb-3 md:mb-4">
                   The Objective
                 </span>
-                {/* Updated Heading: text-4xl mobile -> text-7xl desktop */}
                 <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold text-[#111B22] leading-[1] md:leading-[0.9] tracking-tighter">
                   Our Single <br /> Agenda.
                 </h1>
@@ -60,11 +59,8 @@ export default function OurCommitment() {
             </div>
           </div>
 
-          {/* Content */}
           <div className="grid lg:grid-cols-12 gap-10 md:gap-12 lg:gap-20">
-            {/* Left: Text & Quote */}
             <div className="lg:col-span-5 flex flex-col justify-center">
-              {/* Updated Text: text-lg mobile -> text-2xl desktop */}
               <p className="text-lg md:text-2xl text-gray-500 font-light leading-relaxed mb-8 md:mb-10">
                 Our overarching objective is simple: to help our investors move
                 towards a{" "}
@@ -73,7 +69,6 @@ export default function OurCommitment() {
                 </span>
               </p>
 
-              {/* Stylized Note */}
               <div className="relative p-6 md:p-8 rounded-2xl md:rounded-3xl bg-[#111B22] text-white shadow-xl shadow-blue-900/10">
                 <QuoteDown
                   size={32}
@@ -87,7 +82,6 @@ export default function OurCommitment() {
               </div>
             </div>
 
-            {/* Right: Premium List Cards */}
             <motion.div
               variants={containerVariants}
               initial="hidden"
@@ -122,25 +116,18 @@ export default function OurCommitment() {
                   key={i}
                   variants={itemVariants}
                   whileHover={{ scale: 1.02, x: 10 }}
-                  // Card Styles: Compact p-4 on mobile, p-6 on desktop
                   className={`group flex items-center gap-4 md:gap-6 p-4 md:p-6 rounded-xl md:rounded-2xl bg-gradient-to-r ${item.bgGradient} border border-white shadow-sm hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.05)] ${item.border} transition-all duration-300 cursor-default relative overflow-hidden`}
                 >
-                  {/* Icon Box: Smaller on mobile */}
                   <div className="relative z-10 w-10 h-10 md:w-14 md:h-14 rounded-lg md:rounded-xl bg-white shadow-sm flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300">
-                    {/* Icon Size: 20 mobile, 28 desktop */}
                     <item.icon
                       variant="Bulk"
                       color={item.color}
                       className="w-5 h-5 md:w-7 md:h-7"
                     />
                   </div>
-
-                  {/* Text: Smaller on mobile */}
                   <span className="relative z-10 text-sm md:text-xl font-medium text-[#111B22] group-hover:text-slate-900 transition-colors">
                     {item.text}
                   </span>
-
-                  {/* Hover Shine Effect */}
                   <div className="absolute inset-0 bg-white/40 skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out" />
                 </motion.div>
               ))}
@@ -148,11 +135,7 @@ export default function OurCommitment() {
           </div>
         </div>
 
-        {/* =========================================================
-            SECTION 2: RESEARCH & INFLUENCES
-           ========================================================= */}
         <div>
-          {/* Header */}
           <div className="mb-10 md:mb-16 border-b border-gray-100 pb-8 md:pb-10">
             <div className="pl-6 md:pl-8 border-l-[6px] border-[#324CEA]">
               <motion.div
@@ -171,7 +154,6 @@ export default function OurCommitment() {
             </div>
           </div>
 
-          {/* Premium 3-Column Grid */}
           <div className="grid md:grid-cols-3 gap-5 md:gap-8">
             {[
               {
@@ -202,16 +184,12 @@ export default function OurCommitment() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.15 }}
-                // Card Styles: Compact p-5 on mobile, p-8 on desktop. Smaller Radius.
                 className="group relative h-full bg-white p-5 md:p-8 rounded-[1.5rem] md:rounded-[2.5rem] border border-gray-100 shadow-sm hover:shadow-[0_30px_60px_-15px_rgba(50,76,234,0.15)] hover:border-[#324CEA]/30 transition-all duration-500 overflow-hidden"
               >
-                {/* Subtle Gradient Background */}
                 <div
                   className={`absolute inset-0 bg-gradient-to-br ${item.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500`}
                 />
-
                 <div className="relative z-10">
-                  {/* Floating Icon: Smaller on mobile */}
                   <div className="w-12 h-12 md:w-16 md:h-16 bg-white rounded-xl md:rounded-2xl shadow-sm border border-gray-50 flex items-center justify-center mb-5 md:mb-8 group-hover:-translate-y-2 group-hover:shadow-md transition-all duration-300">
                     <item.icon
                       variant="Bulk"
@@ -219,25 +197,18 @@ export default function OurCommitment() {
                       className="w-6 h-6 md:w-8 md:h-8"
                     />
                   </div>
-
-                  {/* Title: text-xl mobile */}
                   <h3 className="text-xl md:text-2xl font-bold text-[#111B22] mb-3 md:mb-4 group-hover:text-[#324CEA] transition-colors duration-300">
                     {item.title}
                   </h3>
-
-                  {/* Desc: text-sm mobile */}
                   <p className="text-gray-500 leading-relaxed font-light text-sm md:text-lg">
                     {item.desc}
                   </p>
                 </div>
-
-                {/* Bottom Line Animation */}
                 <div className="absolute bottom-0 left-0 w-full h-1 bg-[#324CEA] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" />
               </motion.div>
             ))}
           </div>
 
-          {/* Footer Banner */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -251,6 +222,21 @@ export default function OurCommitment() {
               </span>
             </p>
           </motion.div>
+        </div>
+
+        {/* --- BOTTOM CTA (LIGHT THEME STYLE) --- */}
+        <div className="mt-16 md:mt-24 flex justify-center">
+          {/* Linked to #how-we-do on Home Page */}
+          <Link href="/home#how-we-do">
+            <button className="group relative px-8 py-4 md:px-10 md:py-5 bg-transparent border border-[#111B22] text-[#111B22] rounded-full text-xs md:text-sm font-bold uppercase tracking-widest overflow-hidden transition-all hover:border-[#324CEA] hover:shadow-[0_0_30px_rgba(50,76,234,0.2)]">
+              {/* Text turns white on hover */}
+              <span className="relative z-10 flex items-center gap-2 group-hover:text-white transition-colors duration-300">
+                Back to Home <ArrowRight size={16} />
+              </span>
+              {/* Dark Fill on Hover */}
+              <div className="absolute inset-0 bg-[#111B22] -translate-x-full group-hover:translate-x-0 transition-transform duration-300 ease-out" />
+            </button>
+          </Link>
         </div>
       </div>
     </section>

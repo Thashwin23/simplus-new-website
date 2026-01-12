@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, Suspense } from "react";
-import { useSearchParams } from "next/navigation"; // Import hook
+import { useSearchParams } from "next/navigation";
 import VideoSection from "../components/philosophy/VideoSection";
 import OurPhilosophy from "../components/philosophy/OurPhilosophy";
 import OurPolicies from "../components/philosophy/OurPolicies";
@@ -10,20 +10,15 @@ import WhoWeAre from "../components/philosophy/WhoWeAre";
 import InvestmentApproach from "../components/philosophy/InvestmentApproach";
 import OurCommitment from "../components/philosophy/OurCommitment";
 
-// 1. Create a component to handle the scrolling logic
+// Scroll Handler
 function ScrollHandler() {
   const searchParams = useSearchParams();
 
   useEffect(() => {
-    // Check if the 'section' param exists
     const section = searchParams.get("section");
-
     if (section) {
-      // Find the element with that ID
       const element = document.getElementById(section);
       if (element) {
-        // Scroll to it smoothly
-        // Slight timeout ensures DOM is fully painted before scrolling
         setTimeout(() => {
           element.scrollIntoView({ behavior: "smooth", block: "start" });
         }, 100);
@@ -31,13 +26,12 @@ function ScrollHandler() {
     }
   }, [searchParams]);
 
-  return null; // This component renders nothing
+  return null;
 }
 
 export default function Page() {
   return (
     <div>
-      {/* 2. Wrap ScrollHandler in Suspense (Best practice for searchParams) */}
       <Suspense fallback={null}>
         <ScrollHandler />
       </Suspense>
@@ -45,14 +39,23 @@ export default function Page() {
       <VideoSection />
       <OurPhilosophy />
 
-      {/* 3. Add the ID 'who-we-are' here */}
+      {/* ID: Who We Are (from Home > IntroCard) */}
       <div id="who-we-are">
         <WhoWeAre />
       </div>
 
       <OurPolicies />
-      <InvestmentApproach />
-      <OurCommitment />
+
+      {/* ID: Investment Approach (from Home > HowWeDo > Suitability, Risk, Return) */}
+      <div id="investment-approach">
+        <InvestmentApproach />
+      </div>
+
+      {/* ID: Our Commitment (from Home > HowWeDo > Our Agenda) */}
+      <div id="our-commitment">
+        <OurCommitment />
+      </div>
+
       <ResourcesAndBlogs />
     </div>
   );
