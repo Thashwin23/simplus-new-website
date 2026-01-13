@@ -140,9 +140,9 @@ export default function HowWeDo() {
                       <ul className="space-y-3 md:space-y-5 mt-auto">
                         {[
                           "Frightening complexity",
-                          "Conflicts of interest",
+                          "Conflicts of interest and questionable ethics",
                           "High-pressure selling",
-                          "Misaligned incentives",
+                          "A poor understanding of, and at times disregard for, investors’ real interests",
                         ].map((item, i) => (
                           <li
                             key={i}
@@ -163,7 +163,7 @@ export default function HowWeDo() {
                 </div>
 
                 {/* Card 2: Internal */}
-                <div className="relative group/card h-full">
+                <div className="relative group/card h-full mb-4 md:mb-0">
                   <div className="absolute -inset-[1px] bg-gradient-to-b from-amber-500/30 to-transparent rounded-[2.2rem] opacity-50 group-hover/card:opacity-100 transition duration-500 blur-sm"></div>
                   <div className="relative h-full bg-white/5 backdrop-blur-xl rounded-[2rem] border-t border-l border-white/10 p-6 md:p-10 flex flex-col shadow-2xl">
                     <div className="relative z-10">
@@ -184,10 +184,11 @@ export default function HowWeDo() {
                       </p>
                       <ul className="space-y-3 md:space-y-5 mt-auto">
                         {[
-                          "Unlimited wants & greed",
-                          "Lack of patience",
-                          "Stress-based decisions",
-                          "Insufficient discipline",
+                          "Unlimited wants",
+                          "Excessive greed and fear",
+                          "Lack of common sense and patience",
+                          "Poor decision-making under stress",
+                          "Insufficient self-discipline",
                         ].map((item, i) => (
                           <li
                             key={i}
@@ -211,18 +212,18 @@ export default function HowWeDo() {
 
             {/* === LIGHT SECTION (Solution) === */}
             <div className="relative bg-white p-6 md:p-16 border-t border-slate-100">
-              <div className="absolute top-0 left-0 right-0 -translate-y-1/2 z-20 flex justify-center px-4 w-full">
+              <div className="absolute top-4 left-0 right-0 -translate-y-1/2 z-20 flex justify-center px-4 w-full">
                 <motion.div
                   initial={{ y: 20, opacity: 0 }}
                   whileInView={{ y: 0, opacity: 1 }}
                   transition={{ delay: 0.5 }}
                   className="bg-white border border-slate-100 p-6 md:p-8 rounded-3xl shadow-[0_20px_60px_-15px_rgba(0,0,0,0.1)] max-w-4xl flex flex-col sm:flex-row gap-4 md:gap-8 items-center w-full"
                 >
-                  <div className="shrink-0 bg-[#324CEA]/10 p-3 md:p-4 rounded-2xl border border-[#324CEA]/20">
+                  <div className="hidden md:block shrink-0 bg-[#324CEA]/10 p-3 md:p-4 rounded-2xl border border-[#324CEA]/20">
                     <Quote className="w-6 h-6 md:w-8 md:h-8 text-[#324CEA] fill-[#324CEA]/20" />
                   </div>
                   {/* UPDATED: text-sm -> text-base (16px) */}
-                  <p className="text-[#111B22] text-base md:text-xl font-medium leading-relaxed text-center sm:text-left italic">
+                  <p className="text-[#111B22] text-sm md:text-xl font-medium leading-relaxed text-center sm:text-left italic">
                     "The real challenge is to safeguard people’s life savings
                     not only from markets and mis-selling, but also from their
                     own behavioural biases."
