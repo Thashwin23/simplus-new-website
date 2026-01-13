@@ -1,9 +1,9 @@
 "use client";
 
 import React from "react";
-import Link from "next/link"; // Import Link
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react"; // Import Arrow for button
+import { ArrowRight } from "lucide-react";
 import {
   Gps,
   ShieldTick,
@@ -36,11 +36,8 @@ export default function OurCommitment() {
       <div className="absolute bottom-0 left-0 w-[300px] md:w-[600px] h-[300px] md:h-[600px] bg-gradient-to-t from-slate-50 to-transparent rounded-full blur-[60px] md:blur-[80px] pointer-events-none translate-y-1/3 -translate-x-1/4" />
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
-        {/* ... [SECTION 1 & 2 CONTENT REMAINS EXACTLY THE SAME] ... */}
-        {/* I am omitting the middle content here to save space, paste your existing content for Section 1 and 2 here */}
-
+        {/* --- SECTION 1: AGENDA --- */}
         <div className="mb-20 md:mb-40">
-          {/* ... (Your existing "Our Single Agenda" code) ... */}
           <div className="mb-10 md:mb-16 border-b border-gray-100 pb-8 md:pb-10">
             <div className="pl-6 md:pl-8 border-l-[6px] border-[#324CEA]">
               <motion.div
@@ -49,7 +46,8 @@ export default function OurCommitment() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
               >
-                <span className="block text-[#324CEA] font-bold tracking-[0.25em] text-[10px] md:text-xs uppercase mb-3 md:mb-4">
+                {/* UPDATED: Increased from text-[10px] to text-sm (14px) */}
+                <span className="block text-[#324CEA] font-bold tracking-[0.25em] text-sm uppercase mb-3 md:mb-4">
                   The Objective
                 </span>
                 <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold text-[#111B22] leading-[1] md:leading-[0.9] tracking-tighter">
@@ -61,6 +59,7 @@ export default function OurCommitment() {
 
           <div className="grid lg:grid-cols-12 gap-10 md:gap-12 lg:gap-20">
             <div className="lg:col-span-5 flex flex-col justify-center">
+              {/* Checked: text-lg (18px) -> Safe */}
               <p className="text-lg md:text-2xl text-gray-500 font-light leading-relaxed mb-8 md:mb-10">
                 Our overarching objective is simple: to help our investors move
                 towards a{" "}
@@ -75,6 +74,7 @@ export default function OurCommitment() {
                   variant="Bulk"
                   className="text-[#324CEA] mb-3 md:mb-4 opacity-50"
                 />
+                {/* Checked: text-base (16px) -> Safe */}
                 <p className="text-base md:text-lg font-medium italic leading-relaxed text-gray-300">
                   "We cannot guarantee a stress-free life, but we provide a
                   clear, disciplined framework to move in that direction."
@@ -125,7 +125,8 @@ export default function OurCommitment() {
                       className="w-5 h-5 md:w-7 md:h-7"
                     />
                   </div>
-                  <span className="relative z-10 text-sm md:text-xl font-medium text-[#111B22] group-hover:text-slate-900 transition-colors">
+                  {/* UPDATED: Increased from text-sm to text-base (16px) */}
+                  <span className="relative z-10 text-base md:text-xl font-medium text-[#111B22] group-hover:text-slate-900 transition-colors">
                     {item.text}
                   </span>
                   <div className="absolute inset-0 bg-white/40 skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out" />
@@ -135,6 +136,7 @@ export default function OurCommitment() {
           </div>
         </div>
 
+        {/* --- SECTION 2: FOUNDATION --- */}
         <div>
           <div className="mb-10 md:mb-16 border-b border-gray-100 pb-8 md:pb-10">
             <div className="pl-6 md:pl-8 border-l-[6px] border-[#324CEA]">
@@ -144,7 +146,8 @@ export default function OurCommitment() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
               >
-                <span className="block text-[#324CEA] font-bold tracking-[0.3em] text-[10px] md:text-xs uppercase mb-3 md:mb-4">
+                {/* UPDATED: Increased from text-[10px] to text-sm (14px) */}
+                <span className="block text-[#324CEA] font-bold tracking-[0.3em] text-sm uppercase mb-3 md:mb-4">
                   The Foundation
                 </span>
                 <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold text-[#111B22] leading-[1] md:leading-[0.9] tracking-tighter">
@@ -200,7 +203,8 @@ export default function OurCommitment() {
                   <h3 className="text-xl md:text-2xl font-bold text-[#111B22] mb-3 md:mb-4 group-hover:text-[#324CEA] transition-colors duration-300">
                     {item.title}
                   </h3>
-                  <p className="text-gray-500 leading-relaxed font-light text-sm md:text-lg">
+                  {/* UPDATED: Increased from text-sm to text-base (16px) */}
+                  <p className="text-gray-500 leading-relaxed font-light text-base md:text-lg">
                     {item.desc}
                   </p>
                 </div>
@@ -215,6 +219,7 @@ export default function OurCommitment() {
             viewport={{ once: true }}
             className="mt-12 md:mt-16 text-center"
           >
+            {/* Checked: text-base (16px) -> Safe */}
             <p className="text-base md:text-xl text-[#111B22] font-medium px-4">
               We prefer clear thinking and sound principles over{" "}
               <span className="text-gray-400 line-through decoration-gray-400">
@@ -224,12 +229,11 @@ export default function OurCommitment() {
           </motion.div>
         </div>
 
-        {/* --- BOTTOM CTA (LIGHT THEME STYLE) --- */}
+        {/* --- BOTTOM CTA --- */}
         <div className="mt-16 md:mt-24 flex justify-center">
           <Link href="/home#how-we-do">
-            <button className="group relative px-8 py-3 md:px-10 md:py-4 bg-transparent border border-[#111B22] text-[#111B22] rounded-full font-bold transition-all shadow-[0_0_20px_rgba(0,0,0,0.05)] hover:shadow-[0_0_30px_rgba(50,76,234,0.2)] hover:-translate-y-1 overflow-hidden text-sm md:text-base">
-              {/* Glossy Sheen Effect (Adapted for Light Background) */}
-              {/* Uses Brand Blue sheen instead of White so it pops against the white bg */}
+            <button className="group relative px-8 py-3 md:px-10 md:py-4 bg-transparent border border-[#111B22] text-[#111B22] rounded-full font-bold transition-all shadow-[0_0_20px_rgba(0,0,0,0.05)] hover:shadow-[0_0_30px_rgba(50,76,234,0.2)] hover:-translate-y-1 overflow-hidden text-base">
+              {/* Glossy Sheen Effect */}
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#324CEA]/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 ease-in-out" />
 
               <span className="relative z-10 flex items-center gap-2 group-hover:text-[#324CEA] transition-colors duration-300">

@@ -107,18 +107,15 @@ export default function ProcessForMobile() {
                 <div className="mt-8">
                   {step.hasButton ? (
                     <div>
-                      <p className="text-white text-sm capitalize mb-4 font-medium">
-                        {step.footer}
-                      </p>
-                      <button className="w-full py-4 bg-gradient-to-r from-[#3A41C8] via-[#8E2DE2] to-[#42F5B0] text-white rounded-xl text-xs font-bold uppercase tracking-widest shadow-lg">
-                        Go to App
+                      <button className="group relative px-8 py-4 bg-transparent border border-[#324CEA] text-white w-full rounded-full text-xs font-bold uppercase tracking-widest overflow-hidden transition-all hover:border-[#00CE67] hover:shadow-[0_0_20px_rgba(0,206,103,0.3)]">
+                        <span className="relative z-10 group-hover:text-[#111B22] transition-colors duration-300">
+                          Go to App
+                        </span>
+                        <div className="absolute inset-0 bg-[#00CE67] -translate-x-full group-hover:translate-x-0 transition-transform duration-300 ease-out" />
                       </button>
                     </div>
                   ) : (
-                    <div className="inline-flex items-center gap-3 text-white/80 text-[10px] font-bold tracking-wider uppercase bg-white/5 px-4 py-3 rounded-full border border-white/5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#324CEA]" />
-                      {step.footer}
-                    </div>
+                    ""
                   )}
                 </div>
               </div>

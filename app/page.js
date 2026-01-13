@@ -1,19 +1,15 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react"; // Added useEffect
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight } from "iconsax-react";
 import dynamic from "next/dynamic";
 
-// --- 1. Dynamic Import for Lottie (Fixes SSR/White Screen issues) ---
+// --- 1. Dynamic Import for Lottie ---
 const Lottie = dynamic(() => import("lottie-react"), { ssr: false });
 
-// --- 2. Correct Import Path (Based on your folder structure) ---
-import logoAnimation from "@/public/lottie/logo.json";
-
 // --- Configuration ---
-
 const TEXT_SEGMENTS = [
   {
     text: "The human mind is a wonderful servant, but a dangerous master.",
@@ -32,7 +28,7 @@ const TEXT_SEGMENTS = [
   },
   {
     text: " We work only with clients who are willing to understand and accept our investment philosophy. We take on new clients only when they are comfortable with this approach.",
-    isHighlight: true, // Triggers Bold + Green
+    isHighlight: true,
     addDoubleBreak: false,
   },
 ];
@@ -45,7 +41,7 @@ const containerVariants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.04, // Faster typing for better UX
+      staggerChildren: 0.04,
       delayChildren: 0.5,
     },
   },
@@ -81,6 +77,22 @@ export default function IntroSplash() {
   const router = useRouter();
   const [stage, setStage] = useState("logo");
 
+  // --- NEW: State to hold the animation data ---
+  const [animationData, setAnimationData] = useState(null);
+
+  // --- NEW: Fetch the Lottie JSON from public folder ---
+  useEffect(() => {
+    fetch("/lottie/logo.json")
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Network response was not ok");
+        }
+        return response.json();
+      })
+      .then((data) => setAnimationData(data))
+      .catch((error) => console.error("Failed to load Lottie:", error));
+  }, []);
+
   const allWords = useMemo(() => {
     let flatList = [];
     TEXT_SEGMENTS.forEach((segment) => {
@@ -96,29 +108,24 @@ export default function IntroSplash() {
     return flatList;
   }, []);
 
-  // 1. Handle Lottie Completion
   const handleLogoComplete = () => {
     setTimeout(() => {
       setStage("text");
     }, 500);
   };
 
-  // 2. Handle Auto-Redirection
   const handleTypingComplete = () => {
     setTimeout(() => {
       router.push("/home");
     }, READ_DELAY_MS);
   };
 
-  // 3. Manual Skip Handler
   const handleSkip = () => {
     router.push("/home");
   };
 
   return (
-    // Updated: min-h-[100dvh] ensures it fits mobile screens perfectly including browser bars
     <div className="min-h-[100dvh] bg-[#111B22] relative flex flex-col items-center justify-center p-6 overflow-hidden font-sans">
-      {/* --- SKIP BUTTON (Fixed to bottom-right) --- */}
       <button
         onClick={handleSkip}
         className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-5 py-2 md:px-6 md:py-2 rounded-full border border-[#00CE67]/30 text-[#00CE67] bg-[#111B22]/80 backdrop-blur-md hover:bg-[#00CE67] hover:text-[#111B22] transition-all duration-300 group shadow-[0_0_20px_rgba(0,206,103,0.1)]"
@@ -133,13 +140,10 @@ export default function IntroSplash() {
         />
       </button>
 
-      {/* Decorative Glow */}
       <div className="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-[#324CEA]/5 to-transparent pointer-events-none" />
 
-      {/* Main Content Wrapper */}
       <div className="w-full max-w-5xl flex flex-col items-center justify-center relative z-10 h-full">
         <AnimatePresence mode="wait">
-          {/* --- STAGE 1: LOTTIE ANIMATION --- */}
           {stage === "logo" && (
             <motion.div
               key="logo-stage"
@@ -147,50 +151,47 @@ export default function IntroSplash() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 1.1, filter: "blur(20px)" }}
               transition={{ duration: 0.8 }}
-              className="flex flex-col items-center justify-center w-full"
+              className="flex flex-col items-center justify-center w-full h-full"
             >
-              {/* Responsive Container for Lottie */}
-              <div className="w-full max-w-[300px] md:max-w-[600px] aspect-video relative flex items-center justify-center">
-                <Lottie
-                  animationData={logoAnimation}
-                  loop={false}
-                  autoplay={true}
-                  onComplete={handleLogoComplete}
-                  className="w-full h-auto"
-                  rendererSettings={{
-                    preserveAspectRatio: "xMidYMid slice",
-                  }}
-                />
+              <div className="w-full max-w-[500px] h-64 md:h-96 relative flex items-center justify-center">
+                {/* Only render Lottie if data has fetched */}
+                {animationData && (
+                  <Lottie
+                    animationData={animationData}
+                    loop={false}
+                    autoplay={true}
+                    onComplete={handleLogoComplete}
+                    style={{ width: "100%", height: "100%" }}
+                    rendererSettings={{
+                      preserveAspectRatio: "xMidYMid meet",
+                    }}
+                  />
+                )}
               </div>
             </motion.div>
           )}
 
-          {/* --- STAGE 2: TYPING TEXT --- */}
           {stage === "text" && (
             <motion.div
               key="text-stage"
-              className="w-full text-center mt-4 md:mt-8 pb-20 md:pb-0" // Added pb-20 to prevent overlap with button on small screens
+              className="w-full text-center mt-4 md:mt-8 pb-20 md:pb-0"
               initial="hidden"
               animate="visible"
               exit="exit"
             >
-              {/* Heading */}
               <motion.div variants={headingVariants} className="mb-6 md:mb-10">
                 <span className="text-[#324CEA] text-[10px] md:text-sm font-bold tracking-[0.3em] uppercase block mb-2">
                   Welcome to
                 </span>
-                {/* Scaled down heading for mobile (text-3xl) */}
                 <h1 className="text-3xl md:text-6xl font-bold text-white tracking-tight">
                   Our Philosophy
                 </h1>
                 <div className="w-16 md:w-20 h-1 bg-[#324CEA] mx-auto mt-4 md:mt-6 rounded-full" />
               </motion.div>
 
-              {/* Typing Content */}
               <motion.div
                 variants={containerVariants}
                 onAnimationComplete={handleTypingComplete}
-                // Scaled down text for mobile (text-sm/base)
                 className="text-sm sm:text-base md:text-xl lg:text-2xl leading-relaxed md:leading-[2] text-gray-300 font-light max-w-4xl mx-auto px-2"
               >
                 {allWords.map((item, index) => (
@@ -203,8 +204,6 @@ export default function IntroSplash() {
                     >
                       {item.text}
                     </motion.span>
-
-                    {/* Creative Paragraph Spacing */}
                     {item.isExampleEnd && (
                       <span className="block w-full h-4 md:h-10 content-['']" />
                     )}

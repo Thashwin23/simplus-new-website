@@ -83,7 +83,8 @@ export default function CustomerSatisfactionPolicy() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <span className="block text-[#324CEA] font-bold tracking-[0.25em] text-[10px] md:text-xs uppercase mb-3 md:mb-4">
+            {/* UPDATED: Increased from text-[10px] to text-sm (14px) */}
+            <span className="block text-[#324CEA] font-bold tracking-[0.25em] text-sm uppercase mb-3 md:mb-4">
               Our Ethos
             </span>
             {/* UPDATED: text-4xl on mobile -> text-7xl on desktop */}
@@ -102,6 +103,7 @@ export default function CustomerSatisfactionPolicy() {
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
           >
+            {/* Checked: text-base (16px) on mobile -> Safe */}
             <motion.p variants={itemVariants} className="text-base md:text-lg">
               <strong className="text-white font-bold text-lg md:text-xl block mb-2">
                 We have no sales team.
@@ -128,6 +130,7 @@ export default function CustomerSatisfactionPolicy() {
                 "
               </div>
 
+              {/* Checked: text-base (16px) on mobile -> Safe */}
               <p className="italic text-gray-200 font-medium m-0 relative z-10 text-base md:text-lg leading-relaxed">
                 We do not do day trading, margin trading, derivatives and
                 commodities. We do not entertain speculators. We have never done
@@ -151,6 +154,7 @@ export default function CustomerSatisfactionPolicy() {
               <h3 className="text-xl md:text-2xl font-bold text-white mb-3 md:mb-4">
                 Can a firm like ours exist without customer satisfaction?
               </h3>
+              {/* Checked: text-base (16px) on mobile -> Safe */}
               <p className="text-base md:text-lg text-gray-400">
                 Our service standards are very simple and have been consistent
                 in the past. For us,{" "}
@@ -199,9 +203,11 @@ export default function CustomerSatisfactionPolicy() {
                     </motion.div>
 
                     <div>
+                      {/* Checked: text-base (16px) on mobile -> Safe */}
                       <h4 className="text-base md:text-lg font-bold text-white mb-1">
                         {item.title}
                       </h4>
+                      {/* UPDATED: text-sm (14px) - Minimum size */}
                       <p className="text-sm text-gray-400 leading-relaxed font-medium">
                         {item.desc}
                       </p>

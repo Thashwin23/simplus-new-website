@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 export default function VideoSection() {
   return (
     // 1. Background: Dark Cinematic Gradient
-    <section className="w-full py-16 md:py-24 relative overflow-hidden bg-gradient-to-b from-[#111B22] via-[#0D1419] to-[#111B22]">
+    <section className="w-full py-28 pb-14 md:py-24 relative overflow-hidden bg-gradient-to-b from-[#111B22] via-[#0D1419] to-[#111B22]">
       {/* 2. Ambient Light Glow (Behind the video) */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] bg-[#324CEA]/20 blur-[120px] rounded-full opacity-60 pointer-events-none" />
 

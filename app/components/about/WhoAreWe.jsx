@@ -26,28 +26,19 @@ const cardVariants = {
   },
 };
 
-const imageFloatVariants = {
-  hidden: { opacity: 0, scale: 0.9, x: 30 },
+// UPDATED: Changed from floating variants to static entry variants
+const imageStaticVariants = {
+  hidden: { opacity: 0, scale: 0.95, y: 30 },
   visible: {
     opacity: 1,
     scale: 1,
-    x: 0,
+    y: 0,
     transition: { duration: 0.8, ease: "easeOut" },
-  },
-  float: {
-    y: [-10, 10, -10],
-    rotate: [0, 1, -1, 0],
-    transition: {
-      duration: 6,
-      repeat: Infinity,
-      ease: "easeInOut",
-    },
   },
 };
 
 export default function WhoAreWe() {
   return (
-    // Updated: Increased mobile px-4 -> px-6 to prevent edge hugging
     <section className="w-full min-h-screen bg-white py-16 md:py-24 px-6 md:px-12 relative overflow-hidden font-sans flex flex-col justify-center">
       {/* --- Background Ambience --- */}
       <div className="absolute top-0 right-0 w-[400px] md:w-[800px] h-[400px] md:h-[800px] bg-gradient-to-b from-[#324CEA]/5 via-[#00CE67]/5 to-transparent blur-[80px] md:blur-[100px] pointer-events-none" />
@@ -97,7 +88,7 @@ export default function WhoAreWe() {
         >
           {/* LEFT COLUMN: Feature Cards */}
           <div className="col-span-12 lg:col-span-7 flex flex-col justify-center order-1 lg:order-1">
-            <div className="flex flex-col gap-4 md:gap-5">
+            <div className="flex flex-col gap-4 md:gap-5 mr-14 md:mr-0rounded-xl!">
               <FeatureItem
                 icon={Target}
                 text="Empower you to understand, identify and plan to fulfill your financial goals. It's your money and you should take an active interest in managing it."
@@ -117,16 +108,18 @@ export default function WhoAreWe() {
 
           {/* RIGHT COLUMN: Image */}
           <div className="col-span-12 lg:col-span-5 relative flex justify-center items-center order-2 lg:order-2 mt-8 lg:mt-0">
+            {/* UPDATED: Removed 'animate="float"', added hover effect */}
             <motion.div
-              variants={imageFloatVariants}
-              animate="float"
-              className="relative w-full max-w-[350px] md:max-w-[500px]"
+              variants={imageStaticVariants}
+              className="relative w-full max-w-[350px] md:max-w-[500px] group"
+              whileHover={{ scale: 1.02 }}
+              transition={{ duration: 0.3 }}
             >
-              {/* Glow Behind Image */}
-              <div className="absolute inset-0 bg-gradient-to-tr from-[#324CEA]/30 to-purple-500/30 rounded-full blur-[60px] md:blur-[80px] opacity-60 transform scale-90" />
+              {/* Glow Behind Image - Intensifies on hover */}
+              <div className="absolute inset-0 bg-gradient-to-tr from-[#324CEA]/30 to-purple-500/30 rounded-full blur-[60px] md:blur-[80px] opacity-60 group-hover:opacity-80 transition-opacity duration-500 transform scale-90" />
 
               {/* Image Container */}
-              <div className="relative rounded-[2rem] md:rounded-[2.5rem] overflow-hidden border border-white/60 bg-white/20 backdrop-blur-sm shadow-xl md:shadow-2xl z-20">
+              <div className="relative rounded-[2rem] md:rounded-[2.5rem] overflow-hidden border border-white/60 bg-white/20 backdrop-blur-sm shadow-xl group-hover:shadow-2xl transition-all duration-300 z-20">
                 <Image
                   src="/assets/about/whoAreWe/img2.png"
                   alt="Payment app interface"
@@ -148,10 +141,9 @@ function FeatureItem({ icon: Icon, text }) {
   return (
     <motion.div
       variants={cardVariants}
-      // Updated Layout:
-      // 1. Added 'mr-2 md:mr-0' -> Adds external right margin on mobile so it doesn't touch screen edge
-      // 2. Added 'pr-4 md:pr-8' -> Adds internal right padding so text doesn't touch card border
-      className="group relative w-full flex items-start md:items-center gap-4 md:gap-6 px-5 py-5 md:px-8 md:py-5 mr-2 md:mr-0 rounded-2xl border border-gray-100 
+      // UPDATED: Removed 'mr-2 md:mr-0' to fix mobile overflow issue.
+      // The parent container padding (px-6) is sufficient.
+      className="group relative w-full flex items-start md:items-center gap-4 md:gap-6 px-5   py-5 md:px-8 md:py-5 mr-20! md:mr-0rounded-2xl border border-gray-100 
                  bg-gradient-to-r from-[#F5F7FA] to-white 
                  hover:from-white hover:to-[#324CEA]/5 
                  hover:border-[#324CEA]/30 hover:shadow-lg transition-all duration-300 cursor-default"
@@ -161,9 +153,7 @@ function FeatureItem({ icon: Icon, text }) {
         <Icon className="w-5 h-5 md:w-6 md:h-6" strokeWidth={2} />
       </div>
 
-      {/* Text Content - Increased size & Contrast for Mobile */}
-      {/* Changed text-sm -> text-base for mobile visibility */}
-      {/* Added pr-2 to ensure text wraps before hitting the edge */}
+      {/* Text Content */}
       <p className="text-gray-700 md:text-gray-600 text-base md:text-lg leading-snug font-medium group-hover:text-[#111B22] transition-colors pr-2">
         {text}
       </p>

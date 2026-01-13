@@ -34,7 +34,8 @@ export default function InvestmentApproach() {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              <span className="block text-[#324CEA] font-bold tracking-[0.25em] text-[10px] md:text-xs uppercase mb-3 md:mb-4">
+              {/* UPDATED: Increased from text-[10px] to text-sm (14px) */}
+              <span className="block text-[#324CEA] font-bold tracking-[0.25em] text-sm md:text-xs uppercase mb-3 md:mb-4">
                 Our Philosophy
               </span>
               {/* Heading: text-4xl mobile -> text-7xl desktop */}
@@ -56,6 +57,7 @@ export default function InvestmentApproach() {
                 </span>
                 Suitability
               </h3>
+              {/* Checked: text-base (16px) -> Safe */}
               <p className="text-gray-400 text-base md:text-lg leading-relaxed mb-6 md:mb-8">
                 We are not for everyone. Our approach is specifically engineered
                 for investors who value stability over speculation.
@@ -63,7 +65,8 @@ export default function InvestmentApproach() {
 
               {/* Note Box */}
               <div className="p-5 md:p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
-                <p className="text-xs md:text-sm text-gray-500 italic">
+                {/* UPDATED: Increased from text-xs to text-sm (14px) */}
+                <p className="text-sm text-gray-500 italic">
                   <span className="text-[#324CEA] font-bold not-italic">
                     Note:
                   </span>{" "}
@@ -92,6 +95,7 @@ export default function InvestmentApproach() {
                   <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-emerald-500/10 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform mt-1 md:mt-0">
                     <CheckCircle2 className="w-5 h-5 md:w-6 md:h-6 text-emerald-500" />
                   </div>
+                  {/* Checked: text-base (16px) -> Safe */}
                   <span className="text-gray-300 font-medium text-base md:text-lg group-hover:text-white transition-colors">
                     {item}
                   </span>
@@ -119,6 +123,7 @@ export default function InvestmentApproach() {
                   </span>
                   Risk Management
                 </h3>
+                {/* Checked: text-base (16px) -> Safe */}
                 <p className="text-gray-400 mb-6 md:mb-8 leading-relaxed text-base md:text-lg">
                   If a risk cannot be reasonably understood, quantified, or
                   managed,{" "}
@@ -129,7 +134,8 @@ export default function InvestmentApproach() {
                 </p>
                 <div className="flex items-start gap-3 md:gap-4 p-4 rounded-xl bg-amber-500/10 border border-amber-500/20">
                   <AlertTriangle className="w-5 h-5 md:w-6 md:h-6 text-amber-500 shrink-0 mt-0.5" />
-                  <p className="text-xs md:text-sm text-amber-200/80 font-medium">
+                  {/* UPDATED: Increased from text-xs to text-sm (14px) */}
+                  <p className="text-sm text-amber-200/80 font-medium">
                     In practice, this does not mean losses are impossible. All
                     market-linked investments can experience periods of loss.
                   </p>
@@ -146,7 +152,8 @@ export default function InvestmentApproach() {
                   </p>
                   <footer className="flex items-center gap-3 md:gap-4">
                     <div className="w-8 md:w-10 h-[2px] bg-[#324CEA]"></div>
-                    <span className="text-white font-bold uppercase tracking-widest text-xs md:text-sm">
+                    {/* UPDATED: text-xs -> text-sm (14px) */}
+                    <span className="text-white font-bold uppercase tracking-widest text-sm">
                       Warren E. Buffett
                     </span>
                   </footer>
@@ -208,7 +215,8 @@ export default function InvestmentApproach() {
                   <h4 className="text-lg md:text-xl font-bold text-white mb-2 md:mb-3">
                     {item.title}
                   </h4>
-                  <p className="text-gray-400 text-sm leading-relaxed">
+                  {/* UPDATED: Increased from text-sm to text-base (16px) for clarity */}
+                  <p className="text-gray-400 text-base leading-relaxed">
                     {item.desc}
                   </p>
                 </div>
@@ -216,6 +224,7 @@ export default function InvestmentApproach() {
             </div>
 
             <div className="mt-8 md:mt-10 text-center">
+              {/* Checked: text-base (16px) -> Safe */}
               <p className="text-gray-500 max-w-2xl mx-auto text-base md:text-lg">
                 We do not promise the “highest” return. We aim for{" "}
                 <span className="text-white font-bold border-b border-[#324CEA]">

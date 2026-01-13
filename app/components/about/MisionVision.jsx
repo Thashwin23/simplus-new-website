@@ -5,7 +5,6 @@ import { motion } from "framer-motion";
 
 export default function ProfessionalMissionVision() {
   return (
-    // 1. CHANGED: Background to Dark (#111B22)
     <section className="w-full py-24 px-4 md:px-8 bg-[#111B22] flex flex-col items-center justify-center font-sans relative">
       {/* Optional: Subtle background glow for depth */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#324CEA]/10 rounded-full blur-[120px] pointer-events-none" />
@@ -21,10 +20,11 @@ export default function ProfessionalMissionVision() {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              <span className="block text-[#324CEA] font-bold tracking-[0.25em] text-xs uppercase mb-3 md:mb-4">
+              {/* UPDATED: Increased from text-xs (12px) to text-sm (14px) */}
+              <span className="block text-[#324CEA] font-bold tracking-[0.25em] text-sm uppercase mb-3 md:mb-4">
                 Our Foundation
               </span>
-              {/* CHANGED: Text color to White for visibility on dark bg */}
+
               <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-white leading-[1.1] tracking-tight">
                 Vision & <br /> Mission.
               </h1>
@@ -39,13 +39,10 @@ export default function ProfessionalMissionVision() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="max-w-[483px]"
           >
-            {/* CHANGED: Text color to gray-400 for contrast */}
+            {/* Checked: text-xl (20px) on mobile -> Safe */}
             <p className="text-xl md:text-2xl text-gray-400 font-light leading-relaxed">
               We model our company philosophy on this timeless passage from{" "}
-              {/* CHANGED: Highlight text to white */}
-              <span className="text-white font-medium">
-                Benjamin Graham’s{" "}
-              </span>{" "}
+              <span className="text-white font-medium">Benjamin Graham’s </span>{" "}
               <br />{" "}
               <span className="text-[#5A71FF] font-medium">
                 ‘The Intelligent Investor’
@@ -55,7 +52,6 @@ export default function ProfessionalMissionVision() {
         </div>
 
         {/* --- 2. MAIN CONTENT CARD --- */}
-        {/* Kept BG White so it pops against the dark section */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -75,6 +71,7 @@ export default function ProfessionalMissionVision() {
           {/* RIGHT: CONTENT SECTION */}
           <div className="relative p-8 md:p-10 lg:pl-12 lg:pr-16 flex flex-col justify-center flex-grow bg-white">
             {/* MAIN TEXT */}
+            {/* Checked: text-base (16px) on mobile -> Safe */}
             <div className="space-y-4 text-gray-700 italic text-base md:text-lg leading-relaxed mb-8">
               <p>
                 “The truly professional investment advisers are quite modest in
@@ -110,6 +107,7 @@ export default function ProfessionalMissionVision() {
               <h3 className="text-[#5A71FF] font-bold text-lg tracking-wider uppercase mb-1">
                 Jason Zweig's Commentary:
               </h3>
+              {/* Checked: text-base (16px) on mobile -> Safe */}
               <p className="text-black font-medium text-base md:text-lg leading-relaxed">
                 “What Graham modestly omits to mention is that good advisers
                 keep safety high and returns expectations low, and generally

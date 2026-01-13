@@ -1,6 +1,5 @@
 @import "tailwindcss";
 
-
 @theme {
   /* --color-*: initial; */
   /* Now define only the colors you need */
@@ -192,4 +191,9 @@ body {
 
 .overviewTable .ant-table-cell {
   padding: 8px 2px !important;
+}
+
+.iconsax {
+  color: currentColor !important;
+  fill: currentColor !important;
 }

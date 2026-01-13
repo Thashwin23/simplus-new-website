@@ -66,12 +66,11 @@ export default function HowWeWorkMarquee() {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              {/* Updated: Slightly larger mobile label */}
-              <span className="block text-[#324CEA] font-bold tracking-[0.25em] text-xs md:text-sm uppercase mb-4">
+              {/* UPDATED: text-sm (14px) Min on Mobile */}
+              <span className="block text-[#324CEA] font-bold tracking-[0.25em] text-sm md:text-base uppercase mb-4">
                 Our Philosophy
               </span>
 
-              {/* Updated: Larger Mobile Heading (text-4xl) for better impact */}
               <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold text-[#111B22] leading-[1] md:leading-[0.9] tracking-tighter">
                 How we <br /> work.
               </h1>
@@ -88,15 +87,16 @@ export default function HowWeWorkMarquee() {
           >
             <div className="relative pl-6 md:pl-8 border-l-2 border-[#324CEA]/30 mb-8 md:mb-10">
               <Quote className="w-6 h-6 md:w-8 md:h-8 text-[#324CEA]/50 mb-3 md:mb-4" />
-              {/* Responsive Quote Text */}
+              {/* text-lg (18px) on mobile - Comfortable reading size */}
               <p className="text-lg md:text-2xl text-gray-500 font-medium leading-snug">
                 "In other words, we try to help you manage your own behaviour."
               </p>
             </div>
 
+            {/* UPDATED: text-base (16px) for button text */}
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#111B22] text-white text-sm md:text-base font-bold hover:bg-[#324CEA] transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#111B22] text-white text-base font-bold hover:bg-[#324CEA] transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5"
             >
               Contact us <ArrowRight className="w-4 h-4" />
             </a>
@@ -114,8 +114,8 @@ export default function HowWeWorkMarquee() {
           {[...principles, ...principles].map((item, i) => (
             <div
               key={i}
-              // Card Sizing: 280px on mobile, 400px on desktop for better readability
-              className="w-[280px] md:w-[400px] mx-4 md:mx-6 flex-shrink-0 group relative p-6 md:p-10 rounded-[2rem] bg-gray-50 border border-gray-200 hover:border-[#324CEA]/40 transition-all duration-500 overflow-hidden cursor-pointer hover:shadow-2xl hover:shadow-[#324CEA]/5"
+              // Card Sizing
+              className="w-[300px] md:w-[400px] mx-4 md:mx-6 flex-shrink-0 group relative p-6 md:p-10 rounded-[2rem] bg-gray-50 border border-gray-200 hover:border-[#324CEA]/40 transition-all duration-500 overflow-hidden cursor-pointer hover:shadow-2xl hover:shadow-[#324CEA]/5"
             >
               {/* INNER GRADIENT LAYER */}
               <div className="absolute inset-0 bg-gradient-to-br from-[#6D28FF]/5 via-[#324CEA]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
@@ -131,10 +131,13 @@ export default function HowWeWorkMarquee() {
                 </div>
 
                 {/* Text Content */}
-                <h3 className="text-xl md:text-3xl font-bold text-[#111B22] mb-3 md:mb-4 group-hover:text-[#324CEA] transition-colors tracking-tight">
+                {/* UPDATED: text-2xl mobile -> text-3xl desktop */}
+                <h3 className="text-2xl md:text-3xl font-bold text-[#111B22] mb-3 md:mb-4 group-hover:text-[#324CEA] transition-colors tracking-tight">
                   {item.title}
                 </h3>
-                <p className="text-sm md:text-lg text-gray-500 font-medium leading-relaxed group-hover:text-gray-700 transition-colors">
+
+                {/* UPDATED: text-base (16px) mobile -> text-lg (18px) desktop */}
+                <p className="text-base md:text-lg text-gray-500 font-medium leading-relaxed group-hover:text-gray-700 transition-colors">
                   {item.desc}
                 </p>
 

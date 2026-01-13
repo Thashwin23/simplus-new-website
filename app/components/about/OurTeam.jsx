@@ -3,9 +3,15 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowRight, CheckCircle2, Star, ShieldCheck } from "lucide-react";
+import {
+  ArrowRight,
+  CheckCircle2,
+  Star,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
 
-// --- DATA CONFIGURATION (Same as before) ---
+// --- DATA CONFIGURATION ---
 const mentorsAssociatesData = [
   {
     name: "Gerard Colaco",
@@ -82,25 +88,22 @@ const clientServiceData = [
 
 const techPartnersData = [
   {
-    name: "Tech Solutions Inc",
-    role: "System Architecture",
-    image: "https://placehold.co/400x500/111B22/FFF?text=Tech+Partner",
-    bio: "Providing robust infrastructure and secure data management systems.",
-  },
-  {
-    name: "SecureData Corp",
-    role: "Data Security",
-    image: "https://placehold.co/400x500/111B22/FFF?text=Data+Partner",
-    bio: "Ensuring the highest standards of cybersecurity and data privacy.",
+    name: "Tikanga Private Limited",
+    role: "Technology Partner",
+    // Provided Logo URL
+    image:
+      "https://framerusercontent.com/images/ked7LYSWzWQ9IrFeiMNjDqeIb3k.png?scale-down-to=512",
+    bio: "We help startups and product-first businesses build MVPs, scale products, and turn bold ideas into market-ready solutions.",
+    objectPosition: "center center",
   },
 ];
 
 const consultantsData = [
   {
-    name: "Russel",
+    name: "Lizzel",
     role: "IT Consultant",
     image:
-      "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=400",
+      "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=400",
     bio: "Strategic technology consulting to optimize digital workflows.",
   },
 ];
@@ -129,7 +132,7 @@ const cardVariants = {
 const imageHoverVariants = {
   rest: { scale: 1, filter: "grayscale(10%)" },
   hover: {
-    scale: 1.1,
+    scale: 1.05,
     filter: "grayscale(0%)",
     transition: { duration: 0.5, ease: "easeOut" },
   },
@@ -139,7 +142,16 @@ const overlayVariants = {
   rest: { y: "100%" },
   hover: {
     y: 0,
-    transition: { duration: 0.4, ease: [0.33, 1, 0.68, 1] },
+    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+  },
+};
+
+const titleVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease: "easeOut" },
   },
 };
 
@@ -147,7 +159,7 @@ export default function OurTeam() {
   return (
     <div className="w-full min-h-screen bg-white pb-20 overflow-hidden relative z-10 font-sans">
       <div className="max-w-[1400px] mx-auto relative mt-20 px-6 md:px-12">
-        {/* --- MAIN HEADER (UPDATED STYLE) --- */}
+        {/* --- MAIN HEADER --- */}
         <div className="mb-20 flex flex-col lg:flex-row lg:items-end justify-between gap-6 md:gap-10 border-b border-gray-100 pb-10">
           <div className="relative pl-6 md:pl-8 border-l-[6px] border-[#324CEA]">
             <motion.div
@@ -156,10 +168,9 @@ export default function OurTeam() {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              <span className="block text-[#324CEA] font-bold tracking-[0.25em] text-xs uppercase mb-3 md:mb-4">
+              <span className="block text-[#324CEA] font-bold tracking-[0.25em] text-sm uppercase mb-3 md:mb-4">
                 The People
               </span>
-              {/* UPDATED FONT SIZES HERE */}
               <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-[#111B22] leading-[1.1] tracking-tight">
                 Our <br /> Team.
               </h1>
@@ -202,7 +213,7 @@ export default function OurTeam() {
             <div className="mb-10 max-w-3xl">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-8 h-[2px] bg-[#324CEA]"></div>
-                <span className="text-[#324CEA] font-bold tracking-widest text-xs uppercase">
+                <span className="text-[#324CEA] font-bold tracking-widest text-sm uppercase">
                   Strategic Partners
                 </span>
               </div>
@@ -223,7 +234,7 @@ export default function OurTeam() {
                     <div className="w-10 h-10 rounded-full bg-[#324CEA]/10 flex items-center justify-center text-[#324CEA] shrink-0">
                       <Star className="w-5 h-5" />
                     </div>
-                    <p className="text-gray-700 text-sm md:text-lg leading-relaxed">
+                    <p className="text-gray-700 text-base md:text-lg leading-relaxed">
                       Providing simple, practical, ethical guidance solely based
                       on the single most important criterion:{" "}
                       <strong className="text-[#111B22]">
@@ -235,7 +246,7 @@ export default function OurTeam() {
                     <div className="w-10 h-10 rounded-full bg-[#324CEA]/10 flex items-center justify-center text-[#324CEA] shrink-0">
                       <ShieldCheck className="w-5 h-5" />
                     </div>
-                    <p className="text-gray-700 text-sm md:text-lg leading-relaxed">
+                    <p className="text-gray-700 text-base md:text-lg leading-relaxed">
                       Empowering common investors through financial literacy and
                       financial responsibility.
                     </p>
@@ -269,7 +280,7 @@ export default function OurTeam() {
                   ].map((item, idx) => (
                     <li key={idx} className="flex gap-4 items-start group">
                       <CheckCircle2 className="w-5 h-5 text-[#324CEA] mt-1 shrink-0 group-hover:scale-110 transition-transform" />
-                      <span className="text-gray-600 leading-relaxed text-sm md:text-base">
+                      <span className="text-gray-600 leading-relaxed text-base">
                         {item}
                       </span>
                     </li>
@@ -309,13 +320,19 @@ function SectionGrid({ title, data, isNested = false }) {
 
   return (
     <div className={isNested ? "mb-0" : "mb-20"}>
-      <div className="flex items-center gap-4 mb-10">
+      <motion.div
+        variants={titleVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-50px" }}
+        className="flex items-center gap-4 mb-10"
+      >
         {!isNested && <div className="h-[1px] w-8 bg-[#324CEA]"></div>}
         <h3 className="text-xl md:text-2xl font-bold text-[#111B22]">
           {title}
         </h3>
         <div className="h-[1px] flex-1 bg-gray-100"></div>
-      </div>
+      </motion.div>
 
       <motion.div
         variants={containerVariants}
@@ -323,7 +340,7 @@ function SectionGrid({ title, data, isNested = false }) {
         whileInView="visible"
         viewport={{ once: true, margin: "-100px" }}
         className={`grid gap-8 justify-items-center ${
-          isNested
+          data.length < 3
             ? "grid-cols-1 sm:grid-cols-2"
             : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
         }`}
@@ -336,31 +353,39 @@ function SectionGrid({ title, data, isNested = false }) {
   );
 }
 
-// --- UPDATED TEAM CARD COMPONENT (Click to Toggle) ---
+// --- UPDATED TEAM CARD COMPONENT ---
 function TeamCard({ member }) {
   const [isClicked, setIsClicked] = useState(false);
   const imgPosition = member.objectPosition || "center top";
+  const isTechPartner = member.role === "Technology Partner";
 
-  // Toggle function for click (mobile)
-  const handleClick = () => {
-    setIsClicked(!isClicked);
+  const handleInteraction = (state) => {
+    setIsClicked(state);
   };
 
   return (
     <motion.div
       variants={cardVariants}
-      className="w-full max-w-[320px] bg-white rounded-2xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 hover:shadow-[0_8px_30px_rgb(50,76,234,0.12)] transition-shadow duration-300"
-      onMouseEnter={() => setIsClicked(true)}
-      onMouseLeave={() => setIsClicked(false)}
-      onClick={handleClick} // Triggers toggle on tap for mobile
+      className="w-full max-w-[320px] bg-white rounded-2xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 hover:shadow-[0_12px_40px_rgb(50,76,234,0.15)] transition-all duration-300 relative group"
+      onMouseEnter={() => handleInteraction(true)}
+      onMouseLeave={() => handleInteraction(false)}
+      onClick={() => handleInteraction(!isClicked)}
+      onTouchStart={() => handleInteraction(true)}
     >
       <motion.div
-        className="relative w-full h-[360px] overflow-hidden bg-gray-100 cursor-pointer"
+        className={`relative w-full h-[360px] overflow-hidden cursor-pointer ${
+          isTechPartner ? "bg-gray-900" : "bg-gray-50"
+        }`}
         initial="rest"
-        animate={isClicked ? "hover" : "rest"} // Animates based on state
+        animate={isClicked ? "hover" : "rest"}
       >
+        {/* Image Container */}
         <motion.div
-          className="relative w-full h-full"
+          className={`relative w-full h-full ${
+            isTechPartner
+              ? "bg-gradient-to-br from-[#111B22] via-[#0B0F19] to-[#000000]"
+              : ""
+          }`}
           variants={imageHoverVariants}
         >
           <Image
@@ -368,27 +393,36 @@ function TeamCard({ member }) {
             alt={member.name}
             fill
             unoptimized
-            className="object-cover"
+            className={isTechPartner ? "object-contain p-12" : "object-cover"}
             style={{ objectPosition: imgPosition }}
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            onError={(e) => {}}
+            onError={(e) => {
+              e.target.src =
+                "https://placehold.co/400x500/F3F4F6/A3A3A3?text=No+Image";
+            }}
           />
         </motion.div>
 
-        {/* OVERLAY: Appears when isClicked is true */}
+        {/* UPDATED OVERLAY: Bottom (Black) to Top (Blue) Gradient */}
         <motion.div
           variants={overlayVariants}
-          className="absolute inset-0 bg-gradient-to-br from-[#324CEA] to-[#1e2a9e] p-6 flex flex-col justify-center items-center text-center z-10 opacity-95"
+          // bg-gradient-to-t: Starts black at bottom, goes to blue/dark-blue at top
+          className="absolute inset-0 bg-gradient-to-t from-black/95 via-[#111B22]/90 to-[#324CEA]/80 backdrop-blur-[6px] p-8 flex flex-col justify-center items-center text-center z-10 border-t border-white/5"
         >
-          <h4 className="text-white text-xl font-bold mb-2">{member.name}</h4>
-          <div className="w-8 h-1 bg-white/40 rounded-full mb-4"></div>
-          <p className="text-white text-sm leading-relaxed font-medium">
+          {/* Subtle Sparkle Decor */}
+
+          <h4 className="text-white text-xl font-bold mb-3 tracking-tight">
+            {member.name}
+          </h4>
+          <div className="w-10 h-1 bg-[#324CEA] rounded-full mb-5 shadow-[0_0_10px_#324CEA]"></div>
+
+          <p className="text-gray-200 text-base leading-relaxed font-medium drop-shadow-sm">
             {member.bio}
           </p>
         </motion.div>
       </motion.div>
 
-      <div className="p-6 text-center relative bg-white z-20">
+      <div className="p-6 text-center relative bg-white z-20 border-t border-gray-50">
         <h4 className="text-xl font-bold text-[#111B22] mb-1 group-hover:text-[#324CEA] transition-colors">
           {member.name}
         </h4>

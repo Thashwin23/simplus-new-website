@@ -221,10 +221,6 @@ function StepCard({ data, isActive }) {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: isActive ? 1 : 0, y: isActive ? 0 : 10 }}
           >
-            <p className="text-white text-sm capitalize font-medium mb-6 opacity-80">
-              {data.footer}
-            </p>
-
             <button className="group relative px-8 py-4 bg-transparent border border-[#324CEA] text-white rounded-full text-xs font-bold uppercase tracking-widest overflow-hidden transition-all hover:border-[#00CE67] hover:shadow-[0_0_20px_rgba(0,206,103,0.3)]">
               <span className="relative z-10 group-hover:text-[#111B22] transition-colors duration-300">
                 Go to App
@@ -233,16 +229,7 @@ function StepCard({ data, isActive }) {
             </button>
           </motion.div>
         ) : (
-          <div className="flex items-center gap-3 text-gray-300 text-sm font-bold tracking-wider uppercase opacity-80">
-            <div
-              className={`w-2 h-2 rounded-full transition-all duration-500 ${
-                isActive
-                  ? "bg-[#324CEA] shadow-[0_0_10px_#324CEA]"
-                  : "bg-gray-700"
-              }`}
-            />
-            {data.footer}
-          </div>
+          ""
         )}
       </motion.div>
     </div>
