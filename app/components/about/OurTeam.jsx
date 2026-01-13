@@ -3,13 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import {
-  ArrowRight,
-  CheckCircle2,
-  Star,
-  ShieldCheck,
-  Sparkles,
-} from "lucide-react";
+import { ArrowRight, CheckCircle2, Star, ShieldCheck } from "lucide-react";
 
 // --- DATA CONFIGURATION ---
 const mentorsAssociatesData = [
@@ -90,7 +84,6 @@ const techPartnersData = [
   {
     name: "Tikanga Private Limited",
     role: "Technology Partner",
-    // Provided Logo URL
     image:
       "https://framerusercontent.com/images/ked7LYSWzWQ9IrFeiMNjDqeIb3k.png?scale-down-to=512",
     bio: "We help startups and product-first businesses build MVPs, scale products, and turn bold ideas into market-ready solutions.",
@@ -296,30 +289,46 @@ export default function OurTeam() {
         <SectionGrid title="Leadership" data={leadershipData} />
         <SectionGrid title="Client Service Team" data={clientServiceData} />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-16 mt-24 border-t border-gray-100 pt-16">
-          <SectionGrid
-            title="Technology Partners"
-            data={techPartnersData}
-            isNested={true}
-          />
-          <SectionGrid
-            title="IT Consultants"
-            data={consultantsData}
-            isNested={true}
-          />
+        {/* --- BOTTOM SPLIT SECTION --- */}
+        <div className="mt-24 border-t border-gray-100 pt-16">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
+            <SectionGrid
+              title="Technology Partners"
+              data={techPartnersData}
+              isNested={true}
+            />
+            <SectionGrid
+              title="IT Consultants"
+              data={consultantsData}
+              isNested={true}
+            />
+          </div>
         </div>
       </div>
     </div>
   );
 }
 
-// --- SUB-COMPONENTS ---
+// --- UPDATED SECTIONGRID WITH STRICT WIDTH MATCHING ---
 
 function SectionGrid({ title, data, isNested = false }) {
   if (!data || data.length === 0) return null;
 
+  // KEY FIX:
+  // If NOT nested: lg:grid-cols-4 (4 items per row across full width)
+  // If Nested: lg:grid-cols-2 (2 items per row across HALF width)
+  //
+  // Math:
+  // Full screen / 4 = 25% width per card
+  // Half screen / 2 = 25% width per card
+  // This ensures the visual width of cards is identical in both sections.
+
+  const gridClasses = isNested
+    ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-2"
+    : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4";
+
   return (
-    <div className={isNested ? "mb-0" : "mb-20"}>
+    <div className={isNested ? "mb-0 w-full" : "mb-20 w-full"}>
       <motion.div
         variants={titleVariants}
         initial="hidden"
@@ -339,11 +348,7 @@ function SectionGrid({ title, data, isNested = false }) {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: "-100px" }}
-        className={`grid gap-8 justify-items-center ${
-          data.length < 3
-            ? "grid-cols-1 sm:grid-cols-2"
-            : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
-        }`}
+        className={`grid gap-8 ${gridClasses} justify-items-start`}
       >
         {data.map((member, index) => (
           <TeamCard key={index} member={member} />
@@ -353,7 +358,7 @@ function SectionGrid({ title, data, isNested = false }) {
   );
 }
 
-// --- UPDATED TEAM CARD COMPONENT ---
+// --- TEAM CARD COMPONENT (Unchanged) ---
 function TeamCard({ member }) {
   const [isClicked, setIsClicked] = useState(false);
   const imgPosition = member.objectPosition || "center top";
@@ -366,7 +371,8 @@ function TeamCard({ member }) {
   return (
     <motion.div
       variants={cardVariants}
-      className="w-full max-w-[320px] bg-white rounded-2xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 hover:shadow-[0_12px_40px_rgb(50,76,234,0.15)] transition-all duration-300 relative group"
+      // Fixed max-width ensures they never grow larger than 320px
+      className="w-full max-w-[320px] bg-white rounded-2xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 hover:shadow-[0_12px_40px_rgb(50,76,234,0.15)] transition-all duration-300 relative group flex-shrink-0"
       onMouseEnter={() => handleInteraction(true)}
       onMouseLeave={() => handleInteraction(false)}
       onClick={() => handleInteraction(!isClicked)}
@@ -379,7 +385,6 @@ function TeamCard({ member }) {
         initial="rest"
         animate={isClicked ? "hover" : "rest"}
       >
-        {/* Image Container */}
         <motion.div
           className={`relative w-full h-full ${
             isTechPartner
@@ -403,14 +408,10 @@ function TeamCard({ member }) {
           />
         </motion.div>
 
-        {/* UPDATED OVERLAY: Bottom (Black) to Top (Blue) Gradient */}
         <motion.div
           variants={overlayVariants}
-          // bg-gradient-to-t: Starts black at bottom, goes to blue/dark-blue at top
           className="absolute inset-0 bg-gradient-to-t from-black/95 via-[#111B22]/90 to-[#324CEA]/80 backdrop-blur-[6px] p-8 flex flex-col justify-center items-center text-center z-10 border-t border-white/5"
         >
-          {/* Subtle Sparkle Decor */}
-
           <h4 className="text-white text-xl font-bold mb-3 tracking-tight">
             {member.name}
           </h4>

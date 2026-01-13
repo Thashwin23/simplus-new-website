@@ -2,6 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
+import Link from "next/link"; // 1. Added Link import
 import { motion } from "framer-motion";
 import { ArrowRight, MessageCircle } from "lucide-react";
 
@@ -77,7 +78,6 @@ export default function ResourcesAndBlogs() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            {/* UPDATED: Increased from text-[10px] to text-sm (14px) */}
             <span className="block text-[#324CEA] font-bold tracking-[0.25em] text-sm uppercase mb-3 md:mb-4">
               Latest Insights
             </span>
@@ -96,7 +96,14 @@ export default function ResourcesAndBlogs() {
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
         >
           {resources.map((post) => (
-            <BlogCard key={post.id} post={post} />
+            // 2. Added redirection Link without ID
+            <Link
+              key={post.id}
+              href="/philosophy/resource"
+              className="block h-full"
+            >
+              <BlogCard post={post} />
+            </Link>
           ))}
         </motion.div>
       </div>
@@ -130,7 +137,6 @@ function BlogCard({ post }) {
           <span className="block text-xl md:text-2xl font-black text-white leading-none mb-1">
             {post.date.day}
           </span>
-          {/* UPDATED: Increased to text-sm (14px) */}
           <span className="block text-sm font-bold text-gray-300 uppercase tracking-widest group-hover:text-white/90">
             {post.date.month}
           </span>
@@ -143,7 +149,6 @@ function BlogCard({ post }) {
         <div className="absolute top-0 left-8 right-8 h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent" />
 
         {/* Meta Info */}
-        {/* UPDATED: Increased from text-[10px] to text-sm (14px) */}
         <div className="flex items-center gap-4 text-gray-400 text-sm font-medium mb-4 md:mb-5">
           <div className="flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-[#324CEA] shadow-[0_0_8px_#324CEA]" />
@@ -161,14 +166,12 @@ function BlogCard({ post }) {
         </h3>
 
         {/* Excerpt */}
-        {/* UPDATED: Increased from text-sm to text-base (16px) */}
         <p className="text-gray-400 text-base leading-relaxed mb-6 md:mb-8 line-clamp-3 font-light">
           {post.excerpt}
         </p>
 
         {/* Footer / Read More */}
         <div className="mt-auto pt-5 md:pt-6 border-t border-white/5 flex items-center justify-between">
-          {/* UPDATED: Increased from text-[10px] to text-sm (14px) */}
           <span className="text-sm font-bold text-gray-500 uppercase tracking-widest group-hover:text-white transition-colors duration-300">
             Read Article
           </span>

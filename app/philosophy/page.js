@@ -19,6 +19,7 @@ function ScrollHandler() {
     if (section) {
       const element = document.getElementById(section);
       if (element) {
+        // Short timeout ensures the DOM is fully ready before scrolling
         setTimeout(() => {
           element.scrollIntoView({ behavior: "smooth", block: "start" });
         }, 100);
@@ -39,24 +40,27 @@ export default function Page() {
       <VideoSection />
       <OurPhilosophy />
 
-      {/* ID: Who We Are (from Home > IntroCard) */}
+      {/* ID: Who We Are */}
       <div id="who-we-are">
         <WhoWeAre />
       </div>
 
       <OurPolicies />
 
-      {/* ID: Investment Approach (from Home > HowWeDo > Suitability, Risk, Return) */}
+      {/* ID: Investment Approach */}
       <div id="investment-approach">
         <InvestmentApproach />
       </div>
 
-      {/* ID: Our Commitment (from Home > HowWeDo > Our Agenda) */}
+      {/* ID: Our Commitment */}
       <div id="our-commitment">
         <OurCommitment />
       </div>
 
-      <ResourcesAndBlogs />
+      {/* --- ADDED ID HERE --- */}
+      <div id="resources">
+        <ResourcesAndBlogs />
+      </div>
     </div>
   );
 }

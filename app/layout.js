@@ -1,14 +1,14 @@
+// app/layout.js
 import "./globals.css";
 import Footer from "./components/Footer";
 import NavBar from "./components/common/NavBar";
-// Import Poppins here
 import { DM_Sans } from "next/font/google";
 
-// 1. Instantiate Poppins with weights and a CSS variable
+// 1. ADD THE VARIABLE BACK
 const dm_sans = DM_Sans({
   subsets: ["latin"],
-  weight: ["400", "700"], // Add weights you need (e.g., 400=regular, 700=bold)
-  variable: "--font-poppins",
+  weight: ["400", "500", "700"],
+  variable: "--font-dm-sans", // <--- REQUIRED for Tailwind
 });
 
 export const metadata = {
@@ -20,8 +20,9 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body
-        // 2. Add the poppins variable to the className
-        className={` ${dm_sans.className}  antialiased `}
+        // 2. Add dm_sans.variable (so Tailwind can see it)
+        // 3. Remove the "!" typo after className
+        className={`${dm_sans.variable} ${dm_sans.className} antialiased`}
       >
         <NavBar />
         {children}
