@@ -4,42 +4,36 @@ import { motion } from "framer-motion";
 
 export default function VideoSection() {
   return (
-    // 1. Background: Dark Cinematic Gradient
-    <section className="w-full py-28 pb-14 md:py-24 relative overflow-hidden bg-gradient-to-b from-[#111B22] via-[#0D1419] to-[#111B22]">
-      {/* 2. Ambient Light Glow (Behind the video) */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] bg-[#324CEA]/20 blur-[120px] rounded-full opacity-60 pointer-events-none" />
-
-      <div className="container mx-auto px-4 md:px-8 relative z-10">
-        {/* Video Wrapper */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="relative w-full max-w-7xl mx-auto aspect-video rounded-2xl md:rounded-3xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/10"
+    <section className="w-full h-screen relative overflow-hidden bg-[#111B22] pt-18">
+      <motion.div
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        transition={{ duration: 1 }}
+        viewport={{ once: true }}
+        className="w-full h-full relative"
+      >
+        <video
+          className="w-full h-full object-cover"
+          src="https://videos.pexels.com/video-files/3254008/3254008-uhd_3840_2160_25fps.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          // 1. ENABLE CONTROLS (So user can Play/Pause/Seek)
+          controls
+          // 2. HIDE THREE DOTS MENU ITEMS:
+          // 'nodownload' removes Download option
+          // 'noremoteplayback' removes Cast option
+          controlsList="nodownload noremoteplayback noplaybackrate"
+          // 3. REMOVE PICTURE-IN-PICTURE (Often the last item in the dots menu)
+          disablePictureInPicture
+          // 4. DISABLE RIGHT CLICK (Prevents "Save Video As")
+          onContextMenu={(e) => e.preventDefault()}
         >
-          {/* Updated Video Source: 
-             Shows a discussion between two professionals (senior and junior) 
-             reviewing documents in a glass office cabin.
-          */}
-          <video
-            className="w-full h-full object-cover"
-            // Verified Pexels Link: "Businessmen Having A Meeting In The Office"
-            src="https://videos.pexels.com/video-files/3254008/3254008-uhd_3840_2160_25fps.mp4"
-            autoPlay
-            loop
-            muted
-            playsInline
-            controls
-            preload="auto"
-          >
-            Your browser does not support the video tag.
-          </video>
-
-          {/* Subtle Overlay */}
-          <div className="absolute inset-0 pointer-events-none shadow-[inset_0_0_100px_rgba(0,0,0,0.3)] rounded-2xl md:rounded-3xl" />
-        </motion.div>
-      </div>
+          Your browser does not support the video tag.
+        </video>
+      </motion.div>
     </section>
   );
 }

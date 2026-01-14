@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useRef, useState, useEffect } from "react";
-import { motion, useScroll, useSpring, AnimatePresence } from "framer-motion";
+import React, { useState, useEffect, useRef } from "react";
+import { motion, AnimatePresence, useInView } from "framer-motion";
 
 // --- Data Configuration ---
 const processSteps = [
@@ -41,35 +41,10 @@ const images = [
 ];
 
 export default function Process() {
-  const containerRef = useRef(null);
   const [activeStep, setActiveStep] = useState(1);
 
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end end"],
-  });
-
-  const smoothProgress = useSpring(scrollYProgress, {
-    damping: 20,
-    mass: 0.1,
-    stiffness: 100,
-  });
-
-  useEffect(() => {
-    const unsubscribe = smoothProgress.on("change", (latest) => {
-      if (latest < 0.3) {
-        setActiveStep(1);
-      } else if (latest < 0.65) {
-        setActiveStep(2);
-      } else {
-        setActiveStep(3);
-      }
-    });
-    return () => unsubscribe();
-  }, [smoothProgress]);
-
   return (
-    <section className="bg-[#111B22] relative py-24 md:py-32 hidden md:block">
+    <section className="bg-[#111B22] relative hidden md:block font-sans">
       {/* Premium Background Mesh */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
         <div className="absolute top-[10%] left-[-10%] w-[40vw] h-[40vw] bg-[#324CEA]/5 rounded-full blur-[120px]" />
@@ -77,33 +52,32 @@ export default function Process() {
       </div>
 
       <div className="max-w-[1400px] mx-auto px-6 md:px-12 relative z-10">
-        {/* --- HEADING SECTION --- */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="mb-24 md:pl-8 border-l-4 border-[#324CEA]"
-        >
-          <span className="block text-[#324CEA] font-bold tracking-[0.3em] text-xs uppercase mb-4">
-            How it works
-          </span>
-          <h2 className="text-5xl md:text-6xl font-bold text-white tracking-tight leading-[1.1]">
-            Seamless Investing <br />
-            <span className="text-gray-500">in 3 Simple Steps.</span>
-          </h2>
-        </motion.div>
-
-        {/* --- CONTENT CONTAINER --- */}
-        <div
-          ref={containerRef}
-          className="  grid grid-cols-1 lg:grid-cols-12 gap-12 items-start"
-        >
-          {/* --- LEFT COLUMN: STICKY IMAGE --- */}
-          <div className="lg:col-span-6 hidden lg:flex sticky top-[20vh] h-[60vh] items-center justify-center">
-            {/* Professional Image Container with Hover Effects */}
+        {/* --- MAIN GRID LAYOUT --- */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          {/* --- LEFT COLUMN: STICKY HEADER + IMAGE --- */}
+          {/* Sticky container that holds BOTH the Header and the Image */}
+          {/* h-screen sticky top-0 ensures this column stays fixed while the right side scrolls */}
+          <div className="lg:col-span-6 hidden lg:flex flex-col sticky top-0 h-screen justify-center py-10 pr-12">
+            {/* 1. Header (Fixed on Left) */}
             <motion.div
-              className="relative w-full aspect-square max-h-[550px] rounded-[2.5rem] p-3 border border-white/10 bg-white/5 backdrop-blur-2xl shadow-2xl ring-1 ring-white/5 overflow-hidden group cursor-pointer"
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+              className="mb-10 pl-6 border-l-4 border-[#324CEA]"
+            >
+              <span className="block text-[#324CEA] font-bold tracking-[0.3em] text-xs uppercase mb-4">
+                How it works
+              </span>
+              <h2 className="text-5xl lg:text-6xl font-bold text-white tracking-tight leading-[1.1]">
+                Seamless Investing <br />
+                <span className="text-gray-500">in 3 Simple Steps.</span>
+              </h2>
+            </motion.div>
+
+            {/* 2. Image Container (Fixed on Left) */}
+            <motion.div
+              className="relative w-full aspect-square max-h-[450px] rounded-[2.5rem] p-3 border border-white/10 bg-white/5 backdrop-blur-2xl shadow-2xl ring-1 ring-white/5 overflow-hidden group cursor-pointer"
               whileHover={{
                 scale: 1.02,
                 boxShadow: "0 25px 50px -12px rgba(50, 76, 234, 0.25)",
@@ -120,19 +94,18 @@ export default function Process() {
                     initial={{ opacity: 0, scale: 1.05, filter: "blur(8px)" }}
                     animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
                     exit={{ opacity: 0, scale: 0.95, filter: "blur(4px)" }}
-                    transition={{ duration: 0.6, ease: "easeInOut" }}
-                    className="absolute  w-full h-full object-fill  z-10"
+                    transition={{ duration: 0.5, ease: "easeInOut" }}
+                    className="absolute w-full h-full object-fill z-10"
                     onError={(e) => {
                       e.currentTarget.style.display = "none";
                     }}
                   />
                 </AnimatePresence>
 
-                {/* Subtle Gradient Overlay for Depth */}
+                {/* Subtle Gradient Overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#111B22]/20 via-transparent to-transparent pointer-events-none z-20" />
 
-                {/* --- HOVER ANIMATION: GLOSS SWEEP --- */}
-                {/* This div sweeps across the image on hover */}
+                {/* Hover Gloss Sweep */}
                 <motion.div
                   className="absolute inset-0 w-[200%] h-full bg-gradient-to-r from-transparent via-white/10 to-transparent -skew-x-12 pointer-events-none z-30"
                   initial={{ x: "-150%" }}
@@ -145,17 +118,21 @@ export default function Process() {
             </motion.div>
           </div>
 
-          {/* --- RIGHT COLUMN: SCROLLABLE CONTENT --- */}
-          <div className="lg:col-span-6 lg:pl-12">
-            <div className="flex flex-col pb-[20vh]">
+          {/* --- RIGHT COLUMN: SCROLLABLE STEPS --- */}
+          <div className="lg:col-span-6 lg:pl-8  pt-28">
+            <div className="flex flex-col">
               {processSteps.map((step) => (
                 <StepCard
                   key={step.id}
                   data={step}
                   isActive={activeStep === step.id}
+                  setActiveStep={setActiveStep}
                 />
               ))}
             </div>
+
+            {/* Small bottom buffer to allow the last item to be centered before section ends */}
+            <div className="h-[10vh]"></div>
           </div>
         </div>
       </div>
@@ -164,9 +141,29 @@ export default function Process() {
 }
 
 // --- Sub-Component: Individual Text Step ---
-function StepCard({ data, isActive }) {
+function StepCard({ data, isActive, setActiveStep }) {
+  const ref = useRef(null);
+
+  // LOGIC: 'isInView' becomes true when the element crosses the EXACT center of the viewport.
+  // This ensures perfect synchronization with the image update.
+  const isInView = useInView(ref, {
+    margin: "-50% 0px -50% 0px",
+    amount: "some",
+  });
+
+  useEffect(() => {
+    if (isInView) {
+      setActiveStep(data.id);
+    }
+  }, [isInView, data.id, setActiveStep]);
+
   return (
-    <div className="h-[80vh] flex flex-col justify-center">
+    <div
+      ref={ref}
+      // h-screen: Ensures each step occupies full viewport height.
+      // justify-center: Ensures the content is vertically centered in that height.
+      className="h-screen flex flex-col justify-center"
+    >
       <motion.div
         animate={{
           opacity: isActive ? 1 : 0.2,
@@ -229,7 +226,13 @@ function StepCard({ data, isActive }) {
             </button>
           </motion.div>
         ) : (
-          ""
+          <p
+            className={`text-sm text-gray-500 max-w-sm transition-opacity duration-500 ${
+              isActive ? "opacity-100" : "opacity-0"
+            }`}
+          >
+            {data.footer}
+          </p>
         )}
       </motion.div>
     </div>

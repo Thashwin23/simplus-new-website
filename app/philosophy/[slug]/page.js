@@ -4,7 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { notFound, useParams } from "next/navigation";
 import { motion } from "framer-motion";
-import { ArrowLeft, BookOpen, Quote } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Quote } from "lucide-react";
 
 // Make sure this path matches your file structure exactly
 import { philosophyData } from "../../lib/phlosophy-content";
@@ -39,9 +39,6 @@ export default function PhilosophyDetailPage() {
   const { title, Component } = philosophy;
 
   return (
-    // UPDATED LAYOUT:
-    // 1. Mobile: pt-28 (Top Padding) to clear Navbar, pb-16 (Bottom Padding)
-    // 2. Desktop: py-32 (Vertical Padding)
     <div className="min-h-screen bg-[#111B22] relative font-sans overflow-hidden pt-28 pb-16 px-5 md:py-32 md:px-8">
       {/* --- Background Ambience --- */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
@@ -51,14 +48,13 @@ export default function PhilosophyDetailPage() {
       </div>
 
       <div className="max-w-4xl mx-auto relative z-10">
-        {/* --- Navigation Header --- */}
+        {/* --- Navigation Header (Top Back Button) --- */}
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6 }}
           className="mb-8 md:mb-10"
         >
-          {/* Back Button */}
           <Link
             href="/philosophy"
             className="group inline-flex items-center gap-3 px-4 py-2 md:px-5 md:py-2.5 rounded-full bg-white/5 border border-white/10 hover:border-[#324CEA]/50 hover:bg-[#324CEA]/10 transition-all duration-300 backdrop-blur-sm"
@@ -88,7 +84,6 @@ export default function PhilosophyDetailPage() {
                 Core Principle
               </span>
             </div>
-            {/* UPDATED HEADING: text-2xl mobile -> text-5xl desktop */}
             <h1 className="text-2xl sm:text-3xl md:text-5xl font-black text-white leading-tight">
               {title}
             </h1>
@@ -97,7 +92,6 @@ export default function PhilosophyDetailPage() {
           {/* --- Main Content Card --- */}
           <motion.div
             variants={itemVariants}
-            // UPDATED PADDING: p-6 mobile -> p-12 desktop
             className="relative bg-[#1A202C]/80 backdrop-blur-md border border-white/10 p-6 md:p-12 rounded-[1.5rem] md:rounded-[2.5rem] shadow-2xl"
           >
             {/* Decorative Quote Icon */}
@@ -105,27 +99,23 @@ export default function PhilosophyDetailPage() {
               <Quote className="w-12 h-12 md:w-20 md:h-20 text-white fill-white rotate-180" />
             </div>
 
-            {/* CONTENT WRAPPER WITH RESPONSIVE CSS OVERRIDES */}
+            {/* Content Wrapper */}
             <div
               className="
               relative z-10
               space-y-6 
-              /* Base Text Size: Mobile: text-base | Desktop: text-lg */
               text-base md:text-lg
               leading-relaxed
               
-              /* Override Headings for Mobile & Desktop */
               [&_h3]:!text-[#324CEA] [&_h3]:!text-xl md:[&_h3]:!text-2xl [&_h3]:!font-bold [&_h3]:!mb-4 [&_h3]:!mt-2
               [&_h4]:!text-white [&_h4]:!text-lg md:[&_h4]:!text-xl [&_h4]:!font-bold [&_h4]:!mt-6 [&_h4]:!mb-3
               [&_h5]:!text-blue-200 [&_h5]:!text-base md:[&_h5]:!text-lg [&_h5]:!font-semibold [&_h5]:!mt-5
               
-              /* Override Paragraphs & Lists */
               [&_p]:!text-gray-300 [&_p]:!leading-7 md:[&_p]:!leading-8
               [&_strong]:!text-white [&_strong]:!font-bold
               [&_ul]:!list-disc [&_ul]:!pl-5 [&_ul]:!text-gray-300 [&_ul]:!space-y-2
               [&_li]:!marker:text-[#324CEA]
               
-              /* Override Links */
               [&_a]:!text-[#324CEA] [&_a]:!underline [&_a]:!underline-offset-4 hover:[&_a]:!text-white
             "
             >
@@ -133,14 +123,27 @@ export default function PhilosophyDetailPage() {
             </div>
           </motion.div>
 
-          {/* --- Footer --- */}
+          {/* --- Bottom Footer Area --- */}
           <motion.div
             variants={itemVariants}
-            className="mt-12 md:mt-16 pt-6 md:pt-8 border-t border-white/10 text-center md:text-left"
+            className="mt-12 md:mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-8"
           >
-            <p className="text-gray-500 text-xs md:text-sm">
+            <p className="text-gray-500 text-xs md:text-sm order-2 md:order-1">
               Simplus Wealth Private Limited • Philosophy Archive
             </p>
+
+            {/* --- ANIMATED BACK BUTTON --- */}
+            <Link href="/philosophy" className="order-1 md:order-2">
+              <button className="group relative px-8 py-3 md:px-10 md:py-4 bg-transparent border border-white/20 text-white rounded-full font-bold transition-all shadow-[0_0_20px_rgba(255,255,255,0.05)] hover:shadow-[0_0_30px_rgba(50,76,234,0.4)] hover:border-[#324CEA] hover:-translate-y-1 overflow-hidden text-sm md:text-base">
+                {/* Glossy Sheen Effect (Passing through) */}
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#324CEA]/40 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 ease-in-out" />
+
+                <span className="relative z-10 flex items-center gap-2 group-hover:text-[#324CEA] transition-colors duration-300">
+                  Back to Philosophy
+                  <ArrowRight className="w-4 h-4" />
+                </span>
+              </button>
+            </Link>
           </motion.div>
         </motion.div>
       </div>

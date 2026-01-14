@@ -234,7 +234,7 @@ export default function HowWeDo() {
               <div className="relative z-10 flex flex-col lg:flex-row gap-8 md:gap-12 lg:items-center mt-12 md:mt-20 pt-8 md:pt-0">
                 <div className="lg:w-5/12 space-y-6 md:space-y-8">
                   <div className="flex items-center gap-4 md:gap-6">
-                    <div className="h-12 w-12 md:h-16 md:w-16 rounded-2xl md:rounded-3xl bg-blue-50 border border-blue-100 flex items-center justify-center shadow-sm shrink-0">
+                    <div className="h-12 w-12 md:h-16 md:w-16 rounded-2xl md:rounded-3xl bg-blue-50  flex items-center justify-center shrink-0">
                       <SunFog color="#324CEA" />
                     </div>
                     <div>

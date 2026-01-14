@@ -62,7 +62,7 @@ export default function ProfessionalMissionVision() {
           {/* LEFT: IMAGE SECTION */}
           <div className="relative w-full lg:w-[320px] h-[300px] lg:h-auto shrink-0">
             <img
-              src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2670&auto=format&fit=crop"
+              src="/assets/about/mission.png"
               alt="Benjamin Graham Philosophy"
               className="absolute inset-0 w-full h-full object-cover object-top"
             />
