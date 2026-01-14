@@ -68,8 +68,8 @@
   --color-white: #fff;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  /* --font-sans: var(--font-geist-sans); */
-  /* --font-mono: var(--font-geist-mono); */
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -200,7 +200,7 @@ body {
 
 /* globals.css */
 :root {
-  --font-dm-sans: "__DM_Sans_...";
+  --font-dm-sans: "__DM_Sans";
 }
 
 /* The "Brute Force" Override */
