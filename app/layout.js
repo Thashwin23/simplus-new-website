@@ -56,7 +56,7 @@ export const metadata = {
   },
 
   // ---------- ANDROID / WINDOWS THEMES ----------
-  themeColor: "#ffffff",
+
   manifest: "/site.webmanifest",
 };
 

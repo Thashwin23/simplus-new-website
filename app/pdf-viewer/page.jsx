@@ -1,12 +1,23 @@
 "use client";
 
+import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
 
-export default function PdfViewer() {
+/* ---------------- LOADER ---------------- */
+function Loader() {
+  return (
+    <div className="h-screen flex items-center justify-center bg-black text-white text-xl">
+      Loading PDF…
+    </div>
+  );
+}
+
+/* ---------------- MAIN CONTENT ---------------- */
+function PdfContent() {
   const searchParams = useSearchParams();
   const file = searchParams.get("file");
-  const [pdfUrl, setPdfUrl] = useState("");
+
+  const [pdfUrl, setPdfUrl] = useState(null);
 
   useEffect(() => {
     if (file) {
@@ -16,8 +27,16 @@ export default function PdfViewer() {
 
   if (!file) {
     return (
-      <div className="h-screen flex items-center justify-center text-xl">
+      <div className="h-screen flex items-center justify-center bg-black text-white text-xl">
         No file selected
+      </div>
+    );
+  }
+
+  if (!pdfUrl) {
+    return (
+      <div className="h-screen flex items-center justify-center bg-black text-white text-xl">
+        Preparing PDF…
       </div>
     );
   }
@@ -30,5 +49,14 @@ export default function PdfViewer() {
         title="PDF Viewer"
       />
     </div>
+  );
+}
+
+/* ---------------- PAGE ---------------- */
+export default function PdfViewerPage() {
+  return (
+    <Suspense fallback={<Loader />}>
+      <PdfContent />
+    </Suspense>
   );
 }
