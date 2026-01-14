@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
+import { useRouter } from "next/navigation"; // 1. Import useRouter
 import { motion } from "framer-motion";
 import {
   CheckCircle2,
@@ -13,9 +13,27 @@ import {
 } from "lucide-react";
 
 export default function InvestmentApproach() {
+  const router = useRouter(); // 2. Initialize Router
+
+  // 3. Smart Back Function
+  const handleBackToHome = () => {
+    if (typeof window === "undefined") return;
+
+    const referrer = document.referrer; // Previous page URL
+    const currentOrigin = window.location.origin;
+
+    // Check if user came from /home of same site
+    const cameFromHome =
+      referrer.startsWith(currentOrigin) && referrer.includes("/home");
+
+    if (cameFromHome) {
+      window.history.back(); // Go back (keeps scroll & state)
+    } else {
+      router.push("/home#how-we-do"); // Go directly
+    }
+  };
+
   return (
-    // Added ID for scrolling: id="investment-approach"
-    // Padding: py-16 on mobile, py-32 on desktop
     <section
       id="investment-approach"
       className="bg-[#111B22] py-16 md:py-32 relative overflow-hidden font-sans"
@@ -34,11 +52,9 @@ export default function InvestmentApproach() {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              {/* UPDATED: Increased from text-[10px] to text-sm (14px) */}
               <span className="block text-[#324CEA] font-bold tracking-[0.25em] text-sm md:text-xs uppercase mb-3 md:mb-4">
                 Our Philosophy
               </span>
-              {/* Heading: text-4xl mobile -> text-7xl desktop */}
               <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold text-white leading-[1] md:leading-[0.9] tracking-tighter">
                 Investment <br /> Approach.
               </h1>
@@ -57,7 +73,6 @@ export default function InvestmentApproach() {
                 </span>
                 Suitability
               </h3>
-              {/* Checked: text-base (16px) -> Safe */}
               <p className="text-gray-400 text-base md:text-lg leading-relaxed mb-6 md:mb-8">
                 We are not for everyone. Our approach is specifically engineered
                 for investors who value stability over speculation.
@@ -65,7 +80,6 @@ export default function InvestmentApproach() {
 
               {/* Note Box */}
               <div className="p-5 md:p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
-                {/* UPDATED: Increased from text-xs to text-sm (14px) */}
                 <p className="text-sm text-gray-500 italic">
                   <span className="text-[#324CEA] font-bold not-italic">
                     Note:
@@ -95,7 +109,6 @@ export default function InvestmentApproach() {
                   <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-emerald-500/10 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform mt-1 md:mt-0">
                     <CheckCircle2 className="w-5 h-5 md:w-6 md:h-6 text-emerald-500" />
                   </div>
-                  {/* Checked: text-base (16px) -> Safe */}
                   <span className="text-gray-300 font-medium text-base md:text-lg group-hover:text-white transition-colors">
                     {item}
                   </span>
@@ -111,11 +124,9 @@ export default function InvestmentApproach() {
             viewport={{ once: true }}
             className="relative overflow-hidden rounded-[2rem] md:rounded-[2.5rem] border border-white/10 bg-gradient-to-b from-white/5 to-transparent p-1"
           >
-            {/* Top Gloss Highlight */}
             <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent" />
 
             <div className="grid grid-cols-1 md:grid-cols-2 bg-[#111B22]/80 backdrop-blur-xl rounded-[1.9rem] md:rounded-[2.4rem] overflow-hidden">
-              {/* Left: Content */}
               <div className="p-6 md:p-12 border-b md:border-b-0 md:border-r border-white/10">
                 <h3 className="text-2xl md:text-3xl font-bold text-white mb-4 md:mb-6 flex items-center gap-3">
                   <span className="flex items-center justify-center w-8 h-8 md:w-10 md:h-10 rounded-full bg-amber-500/20 text-amber-500 border border-amber-500/30 text-xs md:text-sm">
@@ -123,7 +134,6 @@ export default function InvestmentApproach() {
                   </span>
                   Risk Management
                 </h3>
-                {/* Checked: text-base (16px) -> Safe */}
                 <p className="text-gray-400 mb-6 md:mb-8 leading-relaxed text-base md:text-lg">
                   If a risk cannot be reasonably understood, quantified, or
                   managed,{" "}
@@ -134,7 +144,6 @@ export default function InvestmentApproach() {
                 </p>
                 <div className="flex items-start gap-3 md:gap-4 p-4 rounded-xl bg-amber-500/10 border border-amber-500/20">
                   <AlertTriangle className="w-5 h-5 md:w-6 md:h-6 text-amber-500 shrink-0 mt-0.5" />
-                  {/* UPDATED: Increased from text-xs to text-sm (14px) */}
                   <p className="text-sm text-amber-200/80 font-medium">
                     In practice, this does not mean losses are impossible. All
                     market-linked investments can experience periods of loss.
@@ -142,7 +151,6 @@ export default function InvestmentApproach() {
                 </div>
               </div>
 
-              {/* Right: Quote */}
               <div className="relative p-8 md:p-12 flex flex-col justify-center bg-white/5">
                 <Quote className="absolute top-6 right-6 md:top-8 md:right-8 text-white/5 w-16 h-16 md:w-24 md:h-24 rotate-180" />
                 <blockquote className="relative z-10">
@@ -152,7 +160,6 @@ export default function InvestmentApproach() {
                   </p>
                   <footer className="flex items-center gap-3 md:gap-4">
                     <div className="w-8 md:w-10 h-[2px] bg-[#324CEA]"></div>
-                    {/* UPDATED: text-xs -> text-sm (14px) */}
                     <span className="text-white font-bold uppercase tracking-widest text-sm">
                       Warren E. Buffett
                     </span>
@@ -175,7 +182,6 @@ export default function InvestmentApproach() {
               Return Objectives
             </h3>
 
-            {/* Grid: 1 col mobile -> 3 col desktop */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6">
               {[
                 {
@@ -215,7 +221,6 @@ export default function InvestmentApproach() {
                   <h4 className="text-lg md:text-xl font-bold text-white mb-2 md:mb-3">
                     {item.title}
                   </h4>
-                  {/* UPDATED: Increased from text-sm to text-base (16px) for clarity */}
                   <p className="text-gray-400 text-base leading-relaxed">
                     {item.desc}
                   </p>
@@ -224,7 +229,6 @@ export default function InvestmentApproach() {
             </div>
 
             <div className="mt-8 md:mt-10 text-center">
-              {/* Checked: text-base (16px) -> Safe */}
               <p className="text-gray-500 max-w-2xl mx-auto text-base md:text-lg">
                 We do not promise the “highest” return. We aim for{" "}
                 <span className="text-white font-bold border-b border-[#324CEA]">
@@ -236,19 +240,21 @@ export default function InvestmentApproach() {
           </motion.div>
         </div>
 
-        {/* --- BOTTOM CTA --- */}
+        {/* --- BOTTOM CTA (Back to Home) --- */}
         <div className="mt-20 md:mt-28 flex justify-center">
-          <Link href="/home#how-we-do">
-            <button className="group relative px-8 py-3 md:px-10 md:py-4 bg-transparent border border-[#324CEA] text-white rounded-full font-bold transition-all shadow-[0_0_20px_rgba(50,76,234,0.1)] hover:shadow-[0_0_40px_rgba(50,76,234,0.6)] hover:-translate-y-1 overflow-hidden text-sm md:text-base">
-              {/* Glossy Sheen Effect (Passing through) */}
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 ease-in-out" />
+          {/* 4. Use Button with onClick handler instead of Link */}
+          <button
+            onClick={handleBackToHome}
+            className="group relative px-8 py-3 md:px-10 md:py-4 bg-transparent border border-[#324CEA] text-white rounded-full font-bold transition-all shadow-[0_0_20px_rgba(50,76,234,0.1)] hover:shadow-[0_0_40px_rgba(50,76,234,0.6)] hover:-translate-y-1 overflow-hidden text-sm md:text-base cursor-pointer"
+          >
+            {/* Glossy Sheen Effect */}
+            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 ease-in-out" />
 
-              <span className="relative z-10 flex items-center gap-2 group-hover:text-white transition-colors duration-300">
-                Back to Home
-                <ArrowRight className="w-4 h-4" />
-              </span>
-            </button>
-          </Link>
+            <span className="relative z-10 flex items-center gap-2 group-hover:text-white transition-colors duration-300">
+              Back to Home
+              <ArrowRight className="w-4 h-4" />
+            </span>
+          </button>
         </div>
       </div>
     </section>

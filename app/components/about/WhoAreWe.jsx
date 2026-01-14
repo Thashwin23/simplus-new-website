@@ -1,3 +1,5 @@
+// components/WhoAreWe.js
+
 "use client";
 
 import React from "react";
@@ -18,11 +20,11 @@ const containerVariants = {
 };
 
 const cardVariants = {
-  hidden: { opacity: 0, x: -30 },
+  hidden: { opacity: 0, y: 20 }, // Changed from x: -30 to y: 20 for vertical reveal
   visible: {
     opacity: 1,
-    x: 0,
-    transition: { type: "spring", stiffness: 60, damping: 20 },
+    y: 0, // Changed from x: 0
+    transition: { duration: 0.6, ease: "easeOut" }, // Smoother transition
   },
 };
 
@@ -88,7 +90,7 @@ export default function WhoAreWe() {
         >
           {/* LEFT COLUMN: Feature Cards */}
           <div className="col-span-12 lg:col-span-7 flex flex-col justify-center order-1 lg:order-1">
-            <div className="flex flex-col gap-4 md:gap-5 mr-14 md:mr-0rounded-xl!">
+            <div className="flex flex-col gap-4 md:gap-5 w-full pr-14 md:pr-0">
               <FeatureItem
                 icon={Target}
                 text="Empower you to understand, identify and plan to fulfill your financial goals. It's your money and you should take an active interest in managing it."
@@ -107,19 +109,19 @@ export default function WhoAreWe() {
           </div>
 
           {/* RIGHT COLUMN: Image */}
-          <div className="col-span-12 lg:col-span-5 relative flex justify-center items-center order-2 lg:order-2 mt-8 lg:mt-0">
-            {/* UPDATED: Removed 'animate="float"', added hover effect */}
+          <div className="col-span-12 lg:col-span-5 relative flex justify-center items-center order-2 lg:order-2 mt-8 lg:mt-0 pr-14 md:pr-0">
             <motion.div
               variants={imageStaticVariants}
-              className="relative w-full max-w-[350px] md:max-w-[500px] group"
+              // Added mx-auto to ensure centering on mobile
+              className="relative w-full max-w-[350px] md:max-w-[500px] mx-auto group"
               whileHover={{ scale: 1.02 }}
               transition={{ duration: 0.3 }}
             >
-              {/* Glow Behind Image - Intensifies on hover */}
+              {/* Glow Behind Image */}
               <div className="absolute inset-0 bg-gradient-to-tr from-[#324CEA]/30 to-purple-500/30 rounded-full blur-[60px] md:blur-[80px] opacity-60 group-hover:opacity-80 transition-opacity duration-500 transform scale-90" />
 
               {/* Image Container */}
-              <div className="relative rounded-[2rem] md:rounded-[2.5rem] overflow-hidden border border-white/60 bg-white/20 backdrop-blur-sm shadow-xl group-hover:shadow-2xl transition-all duration-300 z-20">
+              <div className="  relative rounded-[2rem] md:rounded-[2.5rem] overflow-hidden border border-white/60 bg-white/20 backdrop-blur-sm shadow-xl group-hover:shadow-2xl transition-all duration-300 z-20">
                 <Image
                   src="/assets/about/whoAreWe/img2.png"
                   alt="Payment app interface"
@@ -141,20 +143,21 @@ function FeatureItem({ icon: Icon, text }) {
   return (
     <motion.div
       variants={cardVariants}
-      // UPDATED: Removed 'mr-2 md:mr-0' to fix mobile overflow issue.
-      // The parent container padding (px-6) is sufficient.
-      className="group relative w-full flex items-start md:items-center gap-4 md:gap-6 px-5   py-5 md:px-8 md:py-5 mr-20! md:mr-0rounded-2xl border border-gray-100 
+      whileHover={{ y: -5, transition: { duration: 0.2 } }} // Added hover effect for consistency
+      className="group relative w-full flex items-start md:items-center gap-4 md:gap-6 
+                 p-5 md:px-8 md:py-6
+                 rounded-xl md:rounded-2xl border border-gray-100 
                  bg-gradient-to-r from-[#F5F7FA] to-white 
                  hover:from-white hover:to-[#324CEA]/5 
                  hover:border-[#324CEA]/30 hover:shadow-lg transition-all duration-300 cursor-default"
     >
       {/* Icon Container */}
-      <div className="shrink-0 w-10 h-10 md:w-12 md:h-12 rounded-xl flex items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6 bg-white shadow-sm text-[#324CEA] group-hover:bg-[#324CEA] group-hover:text-white border border-gray-100 mt-1 md:mt-0">
+      <div className="shrink-0 w-10 h-10 md:w-12 md:h-12 rounded-lg md:rounded-xl flex items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6 bg-white shadow-sm text-[#324CEA] group-hover:bg-[#324CEA] group-hover:text-white border border-gray-100 mt-1 md:mt-0">
         <Icon className="w-5 h-5 md:w-6 md:h-6" strokeWidth={2} />
       </div>
 
       {/* Text Content */}
-      <p className="text-gray-700 md:text-gray-600 text-base md:text-lg leading-snug font-medium group-hover:text-[#111B22] transition-colors pr-2">
+      <p className="text-gray-700 md:text-gray-600 text-sm md:text-lg leading-relaxed font-medium group-hover:text-[#111B22] transition-colors pr-1">
         {text}
       </p>
     </motion.div>

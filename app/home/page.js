@@ -10,18 +10,29 @@ import PartnerSlider from "../components/LogoPartners";
 
 export default function Home() {
   return (
-    <div className="">
-      <IntroCard />
-      {/* <ProblemVS /> */}
-      {/* <Focus /> */}
-      <HowWeDo />
+    <div className="scroll-smooth">
+      {/* 1. Intro Section */}
+      <section id="intro">
+        <IntroCard />
+      </section>
+
+      {/* 2. How We Do (Linked from "Back to Home" buttons) */}
+      <section id="how-we-do">
+        <HowWeDo />
+      </section>
+
       <Count />
-      <HowWeWork/>
-      <Process />
-      <ProcessForMobile />
-      <PartnerSlider/>
-      {/* <DetailedProcess /> */}
-      {/* <ExpectedReturns /> */}
+
+      <section id="how-we-work">
+        <HowWeWork />
+      </section>
+
+      <section id="process">
+        <Process />
+        <ProcessForMobile />
+      </section>
+
+      <PartnerSlider />
     </div>
   );
 }

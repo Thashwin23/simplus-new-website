@@ -13,6 +13,7 @@ import {
   LampOn,
   QuoteDown,
 } from "iconsax-react";
+import { useRouter } from "next/navigation";
 
 // Animation Variants
 const containerVariants = {
@@ -29,6 +30,26 @@ const itemVariants = {
 };
 
 export default function OurCommitment() {
+  const router = useRouter(); // 2. Initialize Router
+
+  // 3. Smart Back Function
+  const handleBackToHome = () => {
+    if (typeof window === "undefined") return;
+
+    const referrer = document.referrer; // Previous page URL
+    const currentOrigin = window.location.origin;
+
+    // Check if user came from /home of same site
+    const cameFromHome =
+      referrer.startsWith(currentOrigin) && referrer.includes("/home");
+
+    if (cameFromHome) {
+      window.history.back(); // Go back (keeps scroll & state)
+    } else {
+      router.push("/home#how-we-do"); // Go directly
+    }
+  };
+
   return (
     <section className="bg-white py-16 md:py-32 overflow-hidden relative font-sans">
       {/* Decorative Background Gradients */}
@@ -231,17 +252,18 @@ export default function OurCommitment() {
 
         {/* --- BOTTOM CTA --- */}
         <div className="mt-16 md:mt-24 flex justify-center">
-          <Link href="/home#how-we-do">
-            <button className="group relative px-8 py-3 md:px-10 md:py-4 bg-transparent border border-[#111B22] text-[#111B22] rounded-full font-bold transition-all shadow-[0_0_20px_rgba(0,0,0,0.05)] hover:shadow-[0_0_30px_rgba(50,76,234,0.2)] hover:-translate-y-1 overflow-hidden text-base">
-              {/* Glossy Sheen Effect */}
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#324CEA]/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 ease-in-out" />
+          <button
+            onClick={handleBackToHome}
+            className="group relative px-8 py-3 md:px-10 md:py-4 bg-transparent border border-[#111B22] text-[#111B22] rounded-full font-bold transition-all shadow-[0_0_20px_rgba(0,0,0,0.05)] hover:shadow-[0_0_30px_rgba(50,76,234,0.2)] hover:-translate-y-1 overflow-hidden text-base"
+          >
+            {/* Glossy Sheen Effect */}
+            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#324CEA]/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 ease-in-out" />
 
-              <span className="relative z-10 flex items-center gap-2 group-hover:text-[#324CEA] transition-colors duration-300">
-                Back to Home
-                <ArrowRight className="w-4 h-4" />
-              </span>
-            </button>
-          </Link>
+            <span className="relative z-10 flex items-center gap-2 group-hover:text-[#324CEA] transition-colors duration-300">
+              Back to Home
+              <ArrowRight className="w-4 h-4" />
+            </span>
+          </button>
         </div>
       </div>
     </section>

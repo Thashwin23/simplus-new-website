@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { useRouter } from "next/navigation";
 import { ArrowRight, XCircle } from "lucide-react";
 
 // Updated Data with your Asset Links
@@ -31,6 +32,25 @@ const items = [
 ];
 
 export default function WhoWeAre() {
+  const router = useRouter(); // 2. Initialize Router
+
+  const handleBackToHome = () => {
+    if (typeof window === "undefined") return;
+
+    const referrer = document.referrer; // Previous page URL
+    const currentOrigin = window.location.origin;
+
+    // Check if user came from /home of same site
+    const cameFromHome =
+      referrer.startsWith(currentOrigin) && referrer.includes("/home");
+
+    if (cameFromHome) {
+      window.history.back(); // Go back (keeps scroll & state)
+    } else {
+      router.push("/home#intro"); // Go directly
+    }
+  };
+
   return (
     // DARK THEME BACKGROUND
     <section className="bg-[#111B22] py-16 md:py-32 overflow-hidden relative font-sans">
@@ -116,17 +136,18 @@ export default function WhoWeAre() {
 
         {/* --- BOTTOM CTA (GLOW EFFECT + SHEEN) --- */}
         <div className="mt-20 md:mt-28 flex justify-center">
-          <Link href="/home#how-we-do">
-            <button className="group relative px-8 py-3 md:px-10 md:py-4 bg-transparent border border-[#324CEA] text-white rounded-full font-bold transition-all shadow-[0_0_20px_rgba(50,76,234,0.1)] hover:shadow-[0_0_40px_rgba(50,76,234,0.6)] hover:-translate-y-1 overflow-hidden text-sm md:text-base">
-              {/* Glossy Sheen Effect (Passing through) */}
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 ease-in-out" />
+          <button
+            onClick={handleBackToHome}
+            className="group relative px-8 py-3 md:px-10 md:py-4 bg-transparent border border-[#324CEA] text-white rounded-full font-bold transition-all shadow-[0_0_20px_rgba(50,76,234,0.1)] hover:shadow-[0_0_40px_rgba(50,76,234,0.6)] hover:-translate-y-1 overflow-hidden text-sm md:text-base"
+          >
+            {/* Glossy Sheen Effect (Passing through) */}
+            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 ease-in-out" />
 
-              <span className="relative z-10 flex items-center gap-2 group-hover:text-white transition-colors duration-300">
-                Back to Home
-                <ArrowRight className="w-4 h-4" />
-              </span>
-            </button>
-          </Link>
+            <span className="relative z-10 flex items-center gap-2 group-hover:text-white transition-colors duration-300">
+              Back to Home
+              <ArrowRight className="w-4 h-4" />
+            </span>
+          </button>
         </div>
       </div>
     </section>
