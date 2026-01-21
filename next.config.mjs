@@ -4,14 +4,15 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "images.unsplash.com", // Added this line
-        pathname: "/**",
+        hostname: "framerusercontent.com",
       },
-      // Keep existing pexels config if you use it elsewhere
       {
         protocol: "https",
-        hostname: "images.pexels.com",
-        pathname: "/**",
+        hostname: "images.unsplash.com",
+      },
+      {
+        protocol: "https",
+        hostname: "placehold.co",
       },
     ],
   },

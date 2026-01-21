@@ -59,7 +59,6 @@ export default function HowWeDo() {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              {/* UPDATED: text-[10px] -> text-sm (14px) */}
               <span className="block text-[#324CEA] font-bold tracking-[0.2em] text-sm md:text-xs uppercase mb-3 md:mb-4">
                 Financial Reality
               </span>
@@ -76,7 +75,6 @@ export default function HowWeDo() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="max-w-xl"
           >
-            {/* UPDATED: text-lg is fine (18px) */}
             <p className="text-lg md:text-2xl text-gray-500 font-light leading-relaxed pb-2 md:pb-10">
               Navigating complexity to secure your financial future.
             </p>
@@ -104,8 +102,9 @@ export default function HowWeDo() {
             <div className="relative p-6 md:p-16">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 md:gap-8 mb-10 md:mb-16 border-b border-white/5 pb-8">
                 <div className="flex items-center gap-4 md:gap-6">
-                  <div className="h-12 w-12 md:h-16 md:w-16 rounded-2xl md:rounded-3xl bg-blue-50 flex items-center justify-center shadow-sm shrink-0">
-                    <Danger color="white" />
+                  {/* FIX: Changed background to transparent red and icon to red for visibility */}
+                  <div className="h-12 w-12 md:h-16 md:w-16 rounded-2xl md:rounded-3xl bg-rose-500/20 flex items-center justify-center shadow-sm shrink-0 ">
+                    <Danger color="#F43F5E" variant="Bold" />
                   </div>
 
                   <div>
@@ -132,7 +131,6 @@ export default function HowWeDo() {
                           </h3>
                         </div>
                       </div>
-                      {/* UPDATED: text-sm -> text-base (16px) for readability */}
                       <p className="text-slate-300 text-base mb-6 md:mb-8 leading-relaxed font-medium">
                         The financial services industry is riddled with
                         structural issues that work against you:
@@ -146,7 +144,6 @@ export default function HowWeDo() {
                         ].map((item, i) => (
                           <li
                             key={i}
-                            // UPDATED: text-sm -> text-base (16px)
                             className="flex items-center gap-3 md:gap-4 text-base font-medium text-slate-200 group/item"
                           >
                             <div className="shrink-0 w-6 h-6 md:w-7 md:h-7 rounded-full bg-rose-500/10 flex items-center justify-center border border-rose-500/20 group-hover/item:bg-rose-500/20 transition-colors">
@@ -177,7 +174,6 @@ export default function HowWeDo() {
                           </h3>
                         </div>
                       </div>
-                      {/* UPDATED: text-sm -> text-base (16px) */}
                       <p className="text-slate-300 text-base mb-6 md:mb-8 leading-relaxed font-medium">
                         Your own psychology presents obstacles that are just as
                         dangerous:
@@ -192,7 +188,6 @@ export default function HowWeDo() {
                         ].map((item, i) => (
                           <li
                             key={i}
-                            // UPDATED: text-sm -> text-base (16px)
                             className="flex items-center gap-3 md:gap-4 text-base font-medium text-slate-200 group/item"
                           >
                             <div className="shrink-0 w-6 h-6 md:w-7 md:h-7 rounded-full bg-amber-500/10 flex items-center justify-center border border-amber-500/20 group-hover/item:bg-amber-500/20 transition-colors">
@@ -222,7 +217,6 @@ export default function HowWeDo() {
                   <div className="hidden md:block shrink-0 bg-[#324CEA]/10 p-3 md:p-4 rounded-2xl border border-[#324CEA]/20">
                     <Quote className="w-6 h-6 md:w-8 md:h-8 text-[#324CEA] fill-[#324CEA]/20" />
                   </div>
-                  {/* UPDATED: text-sm -> text-base (16px) */}
                   <p className="text-[#111B22] text-sm md:text-xl font-medium leading-relaxed text-center sm:text-left italic">
                     "The real challenge is to safeguard people’s life savings
                     not only from markets and mis-selling, but also from their
@@ -231,11 +225,12 @@ export default function HowWeDo() {
                 </motion.div>
               </div>
 
-              <div className="relative z-10 flex flex-col lg:flex-row gap-8 md:gap-12 lg:items-center mt-12 md:mt-20 pt-8 md:pt-0">
+              <div className="relative z-10 flex flex-col lg:flex-row gap-8 md:gap-18 lg:items-center mt-12 md:mt-20 pt-8 md:pt-0">
                 <div className="lg:w-5/12 space-y-6 md:space-y-8">
                   <div className="flex items-center gap-4 md:gap-6">
-                    <div className="h-12 w-12 md:h-16 md:w-16 rounded-2xl md:rounded-3xl bg-blue-50  flex items-center justify-center shrink-0">
-                      <SunFog color="#324CEA" />
+                    {/* FIX: Ensure SunFog icon has proper contrast */}
+                    <div className="h-12 w-12 md:h-18 md:w-16 rounded-2xl md:rounded-3xl  flex items-center justify-center shrink-0">
+                      <SunFog color="#324CEA" variant="Bold" />
                     </div>
                     <div>
                       <h2 className="text-2xl md:text-5xl font-black text-[#111B22] tracking-tight">
@@ -243,16 +238,11 @@ export default function HowWeDo() {
                       </h2>
                     </div>
                   </div>
-                  {/* UPDATED: text-base (16px) is already set, ensuring text-base min */}
                   <p className="text-slate-600 text-base md:text-xl leading-relaxed font-medium">
                     We believe that ordinary investors need an ethical,
                     high-quality investment philosophy that is designed for the
                     long term.
                   </p>
-                </div>
-
-                <div className="hidden lg:flex w-12 justify-center items-center opacity-30">
-                  <ArrowRight className="w-10 h-10 text-slate-300" />
                 </div>
 
                 <div className="lg:w-6/12">
@@ -266,11 +256,16 @@ export default function HowWeDo() {
                     ].map((tag, i) => (
                       <motion.span
                         key={i}
-                        whileHover={{ scale: 1.05 }}
-                        // UPDATED: text-xs -> text-sm (14px)
-                        className="relative inline-flex items-center gap-2 md:gap-3 px-4 py-2 md:px-6 md:py-3 rounded-xl md:rounded-2xl bg-slate-50 border border-slate-200 shadow-sm text-sm md:text-base font-bold text-slate-600 hover:bg-white hover:border-[#324CEA] hover:text-[#324CEA] hover:shadow-lg transition-all duration-300 cursor-default select-none"
+                        // HOVER EFFECT: Lift Up (-translate-y-1) instead of color change
+                        whileHover={{ y: -4 }}
+                        className="group relative inline-flex items-center gap-2 md:gap-3 px-4 py-1 md:px-6 md:py-3 rounded-xl md:rounded-2xl 
+                                   bg-[#324CEA]/5 
+                                   border border-[#324CEA]/20 shadow-sm 
+                                   text-sm md:text-base font-bold text-[#324CEA] 
+                                   hover:shadow-md hover:bg-[#324CEA]/10 hover:border-[#324CEA]
+                                   transition-all duration-300 cursor-default select-none"
                       >
-                        <CheckCircle2 className="w-3 h-3 md:w-4 md:h-4 text-blue-300 group-hover:text-[#324CEA]" />
+                        <CheckCircle2 className="w-4 h-4 md:w-5 md:h-5 text-[#324CEA]" />
                         {tag}
                       </motion.span>
                     ))}
@@ -278,7 +273,6 @@ export default function HowWeDo() {
 
                   <div className="mt-8 md:mt-10 flex items-center gap-3 md:gap-4 text-[#324CEA] font-bold group cursor-pointer w-fit">
                     <span className="w-8 h-1 md:w-10 md:h-1 bg-[#324CEA] rounded-full transition-all duration-300 group-hover:w-16"></span>
-                    {/* UPDATED: text-base (16px) */}
                     <span className="text-base md:text-xl tracking-tight">
                       That is what we seek to provide
                     </span>
@@ -359,7 +353,6 @@ export default function HowWeDo() {
                       <h3 className="text-lg md:text-3xl font-bold text-[#111B22] mb-0.5 md:mb-1 group-hover:text-[#324CEA] transition-colors duration-300 tracking-tight">
                         {item.title}
                       </h3>
-                      {/* UPDATED: text-sm -> text-base (16px) for clarity */}
                       <p className="text-base md:text-lg font-medium text-slate-600 group-hover:text-slate-800 transition-colors duration-300">
                         {item.subtitle}
                       </p>

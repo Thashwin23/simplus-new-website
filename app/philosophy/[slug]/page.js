@@ -39,7 +39,8 @@ export default function PhilosophyDetailPage() {
   const { title, Component } = philosophy;
 
   return (
-    <div className="min-h-screen bg-[#111B22] relative font-sans overflow-hidden pt-28 pb-16 px-5 md:py-32 md:px-8">
+    // LIGHT THEME BACKGROUND: bg-[#F0F2F5]
+    <div className="min-h-screen bg-[#F0F2F5] relative font-sans overflow-hidden pt-28 pb-16 px-5 md:py-32 md:px-8">
       {/* --- Background Ambience --- */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
         <div className="absolute top-[-10%] right-[-5%] w-[400px] md:w-[600px] h-[400px] md:h-[600px] bg-[#324CEA]/5 rounded-full blur-[80px] md:blur-[120px]" />
@@ -57,12 +58,12 @@ export default function PhilosophyDetailPage() {
         >
           <Link
             href="/philosophy"
-            className="group inline-flex items-center gap-3 px-4 py-2 md:px-5 md:py-2.5 rounded-full bg-white/5 border border-white/10 hover:border-[#324CEA]/50 hover:bg-[#324CEA]/10 transition-all duration-300 backdrop-blur-sm"
+            className="group inline-flex items-center gap-3 px-4 py-2 md:px-5 md:py-2.5 rounded-full bg-white border border-gray-200 hover:border-[#324CEA]/30 hover:bg-white hover:shadow-md transition-all duration-300"
           >
-            <div className="w-5 h-5 md:w-6 md:h-6 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-[#324CEA] group-hover:text-white transition-colors">
+            <div className="w-5 h-5 md:w-6 md:h-6 rounded-full bg-gray-100 flex items-center justify-center group-hover:bg-[#324CEA] group-hover:text-white transition-colors text-gray-500">
               <ArrowLeft className="w-3 h-3 transition-transform group-hover:-translate-x-0.5" />
             </div>
-            <span className="text-xs md:text-sm font-bold text-gray-300 group-hover:text-white tracking-wide">
+            <span className="text-xs md:text-sm font-bold text-gray-600 group-hover:text-[#111B22] tracking-wide">
               Back to Philosophy
             </span>
           </Link>
@@ -84,7 +85,8 @@ export default function PhilosophyDetailPage() {
                 Core Principle
               </span>
             </div>
-            <h1 className="text-2xl sm:text-3xl md:text-5xl font-black text-white leading-tight">
+            {/* Dark Title for Light Background */}
+            <h1 className="text-2xl sm:text-3xl md:text-5xl font-black text-[#111B22] leading-tight">
               {title}
             </h1>
           </motion.div>
@@ -92,11 +94,12 @@ export default function PhilosophyDetailPage() {
           {/* --- Main Content Card --- */}
           <motion.div
             variants={itemVariants}
-            className="relative bg-[#1A202C]/80 backdrop-blur-md border border-white/10 p-6 md:p-12 rounded-[1.5rem] md:rounded-[2.5rem] shadow-2xl"
+            // Light Card: bg-white with shadow
+            className="relative bg-white border border-gray-100 p-6 md:p-12 rounded-[1.5rem] md:rounded-[2.5rem] shadow-sm"
           >
-            {/* Decorative Quote Icon */}
+            {/* Decorative Quote Icon (Darker Gray) */}
             <div className="absolute top-6 right-6 md:top-8 md:right-8 opacity-10 pointer-events-none">
-              <Quote className="w-12 h-12 md:w-20 md:h-20 text-white fill-white rotate-180" />
+              <Quote className="w-12 h-12 md:w-20 md:h-20 text-[#111B22] fill-[#111B22] rotate-180" />
             </div>
 
             {/* Content Wrapper */}
@@ -107,16 +110,21 @@ export default function PhilosophyDetailPage() {
               text-base md:text-lg
               leading-relaxed
               
+              /* Override Headings */
               [&_h3]:!text-[#324CEA] [&_h3]:!text-xl md:[&_h3]:!text-2xl [&_h3]:!font-bold [&_h3]:!mb-4 [&_h3]:!mt-2
-              [&_h4]:!text-white [&_h4]:!text-lg md:[&_h4]:!text-xl [&_h4]:!font-bold [&_h4]:!mt-6 [&_h4]:!mb-3
-              [&_h5]:!text-blue-200 [&_h5]:!text-base md:[&_h5]:!text-lg [&_h5]:!font-semibold [&_h5]:!mt-5
+              [&_h4]:!text-[#111B22] [&_h4]:!text-lg md:[&_h4]:!text-xl [&_h4]:!font-bold [&_h4]:!mt-6 [&_h4]:!mb-3
+              [&_h5]:!text-blue-600 [&_h5]:!text-base md:[&_h5]:!text-lg [&_h5]:!font-semibold [&_h5]:!mt-5
               
-              [&_p]:!text-gray-300 [&_p]:!leading-7 md:[&_p]:!leading-8
-              [&_strong]:!text-white [&_strong]:!font-bold
-              [&_ul]:!list-disc [&_ul]:!pl-5 [&_ul]:!text-gray-300 [&_ul]:!space-y-2
+              /* Override Paragraphs */
+              [&_p]:!text-gray-600 [&_p]:!leading-7 md:[&_p]:!leading-8
+              [&_strong]:!text-[#111B22] [&_strong]:!font-bold
+              
+              /* Override Lists */
+              [&_ul]:!list-disc [&_ul]:!pl-5 [&_ul]:!text-gray-600 [&_ul]:!space-y-2
               [&_li]:!marker:text-[#324CEA]
               
-              [&_a]:!text-[#324CEA] [&_a]:!underline [&_a]:!underline-offset-4 hover:[&_a]:!text-white
+              /* Override Links */
+              [&_a]:!text-[#324CEA] [&_a]:!underline [&_a]:!underline-offset-4 hover:[&_a]:!text-[#111B22]
             "
             >
               <Component />
@@ -126,17 +134,17 @@ export default function PhilosophyDetailPage() {
           {/* --- Bottom Footer Area --- */}
           <motion.div
             variants={itemVariants}
-            className="mt-12 md:mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-8"
+            className="mt-12 md:mt-16 pt-8 border-t border-gray-200 flex flex-col md:flex-row items-center justify-between gap-8"
           >
             <p className="text-gray-500 text-xs md:text-sm order-2 md:order-1">
               Simplus Wealth Private Limited • Philosophy Archive
             </p>
 
-            {/* --- ANIMATED BACK BUTTON --- */}
+            {/* --- ANIMATED BACK BUTTON (Light Theme) --- */}
             <Link href="/philosophy" className="order-1 md:order-2">
-              <button className="group relative px-8 py-3 md:px-10 md:py-4 bg-transparent border border-white/20 text-white rounded-full font-bold transition-all shadow-[0_0_20px_rgba(255,255,255,0.05)] hover:shadow-[0_0_30px_rgba(50,76,234,0.4)] hover:border-[#324CEA] hover:-translate-y-1 overflow-hidden text-sm md:text-base">
+              <button className="group relative px-8 py-3 md:px-10 md:py-4 bg-transparent border border-[#111B22] text-[#111B22] rounded-full font-bold transition-all   hover:border-[#324CEA] hover:-translate-y-1 overflow-hidden text-sm md:text-base">
                 {/* Glossy Sheen Effect (Passing through) */}
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#324CEA]/40 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 ease-in-out" />
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#324CEA]/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 ease-in-out" />
 
                 <span className="relative z-10 flex items-center gap-2 group-hover:text-[#324CEA] transition-colors duration-300">
                   Back to Philosophy

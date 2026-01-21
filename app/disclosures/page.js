@@ -2,16 +2,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import {
-  ShieldAlert,
-  FileText,
-  Info,
-  DollarSign,
-  MessageSquare,
-  Briefcase,
-  Link as LinkIcon,
-  ExternalLink,
-} from "lucide-react";
+import { ShieldAlert, Link as LinkIcon, ExternalLink } from "lucide-react";
 
 // --- Animation Variants ---
 const containerVariants = {
@@ -36,9 +27,11 @@ const itemVariants = {
 
 export default function Disclosures() {
   return (
-    <div className="min-h-screen bg-[#111B22] relative font-sans overflow-hidden pt-28 pb-16 px-6 md:py-32 md:px-12">
-      {/* --- Background Ambience --- */}
+    // LIGHT THEME BACKGROUND: bg-[#F0F2F5]
+    <div className="min-h-screen bg-[#F0F2F5] relative font-sans overflow-hidden pt-28 pb-16 px-6 md:py-32 md:px-12">
+      {/* --- Background Ambience (Light Mode) --- */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
+        {/* Subtle Gradient Blobs */}
         <div className="absolute top-[-10%] right-[-5%] w-[400px] md:w-[600px] h-[400px] md:h-[600px] bg-[#324CEA]/5 rounded-full blur-[80px] md:blur-[120px]" />
         <div className="absolute bottom-[10%] left-[-10%] w-[300px] md:w-[500px] h-[300px] md:h-[500px] bg-[#00CE67]/5 rounded-full blur-[80px] md:blur-[120px]" />
         <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.03] mix-blend-overlay" />
@@ -50,20 +43,20 @@ export default function Disclosures() {
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          // Updated container: 6px border, consistent padding/margins
           className="relative pl-6 md:pl-8 border-l-[6px] border-[#324CEA] mb-12 md:mb-20"
         >
-          {/* UPDATED: Exact font sizes and leading from 'Our Team' (White text for Dark Mode) */}
-          <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-white leading-[1.1] tracking-tight mb-6">
+          {/* Heading: Dark Text for Light Theme */}
+          <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-[#111B22] leading-[1.1] tracking-tight mb-6">
             Statutory, Brokerage, <br /> Risk & Other Disclosures
           </h1>
 
-          {/* Subtitle */}
-          <p className="text-gray-400 text-sm md:text-xl font-medium leading-relaxed max-w-4xl tracking-wide">
+          {/* Subtitle: Medium Gray */}
+          <p className="text-gray-500 text-sm md:text-xl font-medium leading-relaxed max-w-4xl tracking-wide">
             And Communication of General Policies to Mutual Fund Investors of
             This Company
           </p>
         </motion.div>
+
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -152,14 +145,14 @@ export default function Disclosures() {
             </p>
             <p>
               The most comprehensive document is the{" "}
-              <strong className="text-white">
+              <strong className="text-[#111B22]">
                 Scheme Information Document (SID)
               </strong>
               .
             </p>
             <p>
               Next is the{" "}
-              <strong className="text-white">
+              <strong className="text-[#111B22]">
                 Statement of Additional Information (SAI)
               </strong>
               .
@@ -173,7 +166,7 @@ export default function Disclosures() {
             </p>
             <p>
               The{" "}
-              <strong className="text-white">
+              <strong className="text-[#111B22]">
                 Key Information Memorandum (KIM)
               </strong>{" "}
               is essentially a summary of the SID and SAI.
@@ -239,7 +232,7 @@ export default function Disclosures() {
             {/* Sub-heading within the flow */}
             <div className="flex items-center gap-2 mt-4 mb-2">
               <ShieldAlert className="w-5 h-5 text-[#324CEA]" />
-              <span className="text-white font-bold uppercase tracking-wide">
+              <span className="text-[#111B22] font-bold uppercase tracking-wide">
                 Risk Disclosure
               </span>
             </div>
@@ -253,8 +246,7 @@ export default function Disclosures() {
               risks such as:
             </p>
 
-            {/* UPDATED: List visibility fixed. Inherits readable text size/color from parent */}
-            <ul className="list-disc pl-6 space-y-2 mt-2 mb-4">
+            <ul className="list-disc pl-6 space-y-2 mt-2 mb-4 text-gray-600">
               <li>
                 (i) Returns being subject to market risk including loss of
                 capital on account of market volatility, force majeure events,
@@ -351,13 +343,16 @@ export default function Disclosures() {
             </p>
             <p>
               Second, risk is of two types –{" "}
-              <strong className="text-white">
+              <strong className="text-[#111B22]">
                 risk that cannot be managed
               </strong>{" "}
               (for example, betting, gambling, speculation in financial,
               currency, cryptocurrency and commodity markets and games of pure
               chance) and{" "}
-              <strong className="text-white">risk that can be managed</strong>.
+              <strong className="text-[#111B22]">
+                risk that can be managed
+              </strong>
+              .
             </p>
             <p>
               The risk in equity and mutual fund investments can very definitely
@@ -391,7 +386,7 @@ export default function Disclosures() {
               read our basic papers on personal finance and investment.
             </p>
             <p>Our papers give you:</p>
-            <ul className="list-disc pl-6 space-y-2">
+            <ul className="list-disc pl-6 space-y-2 text-gray-600">
               <li>
                 A brief overview of personal investment (separate document sent)
               </li>
@@ -484,7 +479,7 @@ export default function Disclosures() {
               The actual brokerages we receive on these funds are as follows:
             </p>
             {/* Standard list */}
-            <ul className="list-disc pl-6 space-y-2 mt-2">
+            <ul className="list-disc pl-6 space-y-2 mt-2 text-gray-600">
               <li>
                 On overnight, liquid, ultra-short term, money market and low
                 duration funds:{" "}
@@ -541,25 +536,26 @@ export default function Disclosures() {
               investments to any one of the following:
             </p>
             <div className="grid md:grid-cols-2 gap-4 md:gap-6 mt-6">
-              <div className="p-5 md:p-6 bg-[#324CEA]/10 rounded-2xl border border-[#324CEA]/20 hover:border-[#324CEA]/50 transition-colors">
-                <p className="text-white text-base md:text-xl font-bold">
+              {/* Light Theme Card for Contacts */}
+              <div className="p-5 md:p-6 bg-[#324CEA]/5 rounded-2xl border border-[#324CEA]/20 hover:border-[#324CEA]/50 transition-colors">
+                <p className="text-[#111B22] text-base md:text-xl font-bold">
                   Mr Deepak K Rao
                 </p>
                 <p className="text-xs md:text-sm text-[#324CEA] uppercase tracking-wider mb-2 font-bold">
                   Founder & Director
                 </p>
-                <p className="text-gray-300 text-sm md:text-lg">
+                <p className="text-gray-600 text-sm md:text-lg">
                   +91 95355 69667
                 </p>
               </div>
-              <div className="p-5 md:p-6 bg-[#324CEA]/10 rounded-2xl border border-[#324CEA]/20 hover:border-[#324CEA]/50 transition-colors">
-                <p className="text-white text-base md:text-xl font-bold">
+              <div className="p-5 md:p-6 bg-[#324CEA]/5 rounded-2xl border border-[#324CEA]/20 hover:border-[#324CEA]/50 transition-colors">
+                <p className="text-[#111B22] text-base md:text-xl font-bold">
                   Ms. Nireeksha Karkera
                 </p>
                 <p className="text-xs md:text-sm text-[#324CEA] uppercase tracking-wider mb-2 font-bold">
                   Client Service
                 </p>
-                <p className="text-gray-300 text-sm md:text-lg">
+                <p className="text-gray-600 text-sm md:text-lg">
                   +91 93792 15250
                 </p>
               </div>
@@ -674,12 +670,12 @@ export default function Disclosures() {
           <motion.div variants={itemVariants} className="pt-8">
             <div className="flex items-center gap-4 mb-6 md:mb-10">
               <div className="h-8 md:h-10 w-2 bg-[#324CEA] rounded-full" />
-              <h2 className="text-xl md:text-4xl font-bold text-white">
+              <h2 className="text-xl md:text-4xl font-bold text-[#111B22]">
                 8. Important Links
               </h2>
             </div>
 
-            <p className="text-gray-300 text-sm md:text-lg mb-6 md:mb-8 max-w-4xl">
+            <p className="text-gray-600 text-sm md:text-lg mb-6 md:mb-8 max-w-4xl">
               Here are links to useful websites of the regulator and association
               of mutual funds and also to the SID, SAI and KIM of the main
               mutual funds with which we actively do business:
@@ -754,7 +750,7 @@ export default function Disclosures() {
                 url="https://www.motilaloswalmf.com/download/sid"
               />
 
-              {/* Special Resource */}
+              {/* Special Resource (Light Theme) */}
               <div className="md:col-span-2 lg:col-span-3">
                 <a
                   href="https://www.amfiindia.com/investor-corner/online-center/trackmfinvestment.html"
@@ -782,7 +778,7 @@ export default function Disclosures() {
           {/* === Sign Off === */}
           <motion.div
             variants={itemVariants}
-            className="mt-16 md:mt-20 pt-8 md:pt-10 border-t border-white/10 w-full"
+            className="mt-16 md:mt-20 pt-8 md:pt-10 border-t border-gray-200 w-full"
           >
             <div className="flex flex-col items-start">
               <p className="text-gray-500 text-xs md:text-sm font-medium mb-4 md:mb-6">
@@ -791,7 +787,7 @@ export default function Disclosures() {
 
               {/* Signature Block */}
               <div>
-                <h3 className="text-white font-serif text-lg md:text-2xl italic mb-1">
+                <h3 className="text-[#111B22] font-serif text-lg md:text-2xl italic mb-1">
                   Deepak Krishnamurty Rao
                 </h3>
                 <p className="text-[#324CEA] text-[10px] md:text-xs font-bold uppercase tracking-widest">
@@ -806,26 +802,25 @@ export default function Disclosures() {
   );
 }
 
-// --- Helper Components ---
+// --- Helper Components (Light Theme) ---
 
 function DisclosureCard({ number, title, children }) {
   return (
     <motion.div
       variants={itemVariants}
-      // Standardized padding and styling for ALL cards
-      className="bg-white/5 backdrop-blur-md border border-white/10 p-6 md:p-12 rounded-[1.5rem] md:rounded-[2.5rem] hover:border-[#324CEA]/30 transition-all duration-500 shadow-xl group"
+      // Light Card: Clean White background with Shadow
+      className="bg-white border border-gray-100 p-6 md:p-12 rounded-[1.5rem] md:rounded-[2.5rem] hover:border-[#324CEA]/30 transition-all duration-500 shadow-lg hover:shadow-xl group"
     >
       <div className="flex items-start gap-4 md:gap-5 mb-6 md:mb-8">
-        {/* Title & Number Styling: Fully Visible & Consistent */}
-        <h2 className="text-xl md:text-3xl font-bold text-white leading-tight">
+        <h2 className="text-xl md:text-3xl font-bold text-[#111B22] leading-tight">
           <span className="text-[#324CEA] font-bold mr-3 md:mr-4 opacity-100">
             {number}.
           </span>
           {title}
         </h2>
       </div>
-      {/* Body: text-sm mobile -> text-lg desktop */}
-      <div className="space-y-4 md:space-y-6 text-gray-300 leading-relaxed text-sm md:text-lg font-normal">
+      {/* Body: Darker Gray Text for readability */}
+      <div className="space-y-4 md:space-y-6 text-gray-600 leading-relaxed text-sm md:text-lg font-normal">
         {children}
       </div>
     </motion.div>
@@ -840,20 +835,21 @@ function LinkCard({ title, subtitle, url, featured }) {
       rel="noopener noreferrer"
       className={`group p-5 md:p-6 rounded-2xl md:rounded-3xl border transition-all duration-300 flex items-center justify-between h-full ${
         featured
-          ? "bg-gradient-to-br from-gray-800 to-gray-900 border-white/20 hover:border-[#324CEA]/50"
-          : "bg-white/5 border-white/10 hover:bg-white/10 hover:border-white/20"
+          ? "bg-[#111B22] border-gray-800 hover:border-[#324CEA]/50 shadow-md"
+          : "bg-white border-gray-100 hover:bg-gray-50 hover:border-[#324CEA]/20 shadow-sm"
       }`}
     >
       <div>
-        {/* Title: text-base mobile -> text-xl desktop */}
         <h4
           className={`text-base md:text-xl font-bold mb-1 ${
-            featured ? "text-white" : "text-gray-200 group-hover:text-white"
+            featured
+              ? "text-white"
+              : "text-[#111B22] group-hover:text-[#324CEA]"
           }`}
         >
           {title}
         </h4>
-        <p className="text-[10px] md:text-sm text-gray-500 font-medium group-hover:text-[#324CEA] transition-colors">
+        <p className="text-[10px] md:text-sm text-gray-400 font-medium transition-colors">
           {subtitle}
         </p>
       </div>

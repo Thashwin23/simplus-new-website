@@ -37,7 +37,7 @@ export default function Page() {
         <ScrollHandler />
       </Suspense>
 
-      <VideoSection />
+      {/* <VideoSection /> */}
       <OurPhilosophy />
 
       {/* ID: Who We Are */}

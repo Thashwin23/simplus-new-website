@@ -13,6 +13,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 
+// --- Data ---
 const principles = [
   {
     id: "01",
@@ -52,12 +53,36 @@ const principles = [
   },
 ];
 
-export default function HowWeWorkMarquee() {
+// --- Animations ---
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.15,
+    },
+  },
+};
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 50 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { type: "spring", stiffness: 50, damping: 15 },
+  },
+};
+
+export default function HowWeWork() {
   return (
-    <section className="relative py-20 md:py-32 bg-white overflow-hidden font-sans border-t border-gray-100">
+    <section className="relative py-20 md:py-32 bg-[#F8FAFC] overflow-hidden font-sans border-t border-gray-100">
+      {/* Background Decor */}
+      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#324CEA]/5 rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-purple-500/5 rounded-full blur-[100px] pointer-events-none" />
+
       {/* ================= HEADER ================= */}
-      <div className="max-w-[1400px] mx-auto px-6 md:px-12 relative z-10 mb-16 md:mb-24">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-10 md:gap-16 border-b border-gray-100 pb-10">
+      <div className="max-w-[1400px] mx-auto px-6 md:px-12 relative z-10 mb-12 md:mb-20">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-10 md:gap-16 border-b border-gray-200 pb-10">
           {/* Left Column: Title */}
           <div className="relative pl-6 md:pl-8 border-l-[6px] border-[#324CEA]">
             <motion.div
@@ -66,11 +91,9 @@ export default function HowWeWorkMarquee() {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              {/* UPDATED: text-sm (14px) Min on Mobile */}
               <span className="block text-[#324CEA] font-bold tracking-[0.25em] text-sm md:text-base uppercase mb-4">
                 Our Philosophy
               </span>
-
               <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold text-[#111B22] leading-[1] md:leading-[0.9] tracking-tighter">
                 How we <br /> work.
               </h1>
@@ -87,89 +110,86 @@ export default function HowWeWorkMarquee() {
           >
             <div className="relative pl-6 md:pl-8 border-l-2 border-[#324CEA]/30 mb-8 md:mb-10">
               <Quote className="w-6 h-6 md:w-8 md:h-8 text-[#324CEA]/50 mb-3 md:mb-4" />
-              {/* text-lg (18px) on mobile - Comfortable reading size */}
               <p className="text-lg md:text-2xl text-gray-500 font-medium leading-snug">
                 "In other words, we try to help you manage your own behaviour."
               </p>
             </div>
 
-            {/* UPDATED: text-base (16px) for button text */}
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#111B22] text-white text-base font-bold hover:bg-[#324CEA] transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#111B22] text-white text-base font-bold hover:bg-[#324CEA] transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5 group"
             >
-              Contact us <ArrowRight className="w-4 h-4" />
+              Contact us
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </a>
           </motion.div>
         </div>
       </div>
 
-      {/* ================= MARQUEE ================= */}
-      <div className="relative w-full">
-        {/* Gradient Masks */}
-        <div className="absolute top-0 left-0 w-12 md:w-32 h-full bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
-        <div className="absolute top-0 right-0 w-12 md:w-32 h-full bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
-
-        <div className="flex w-max animate-marquee py-4">
-          {[...principles, ...principles].map((item, i) => (
-            <div
-              key={i}
-              // Card Sizing
-              className="w-[300px] md:w-[400px] mx-4 md:mx-6 flex-shrink-0 group relative p-6 md:p-10 rounded-[2rem] bg-gray-50 border border-gray-200 hover:border-[#324CEA]/40 transition-all duration-500 overflow-hidden cursor-pointer hover:shadow-2xl hover:shadow-[#324CEA]/5"
+      {/* ================= CARD GRID ================= */}
+      <div className="max-w-[1400px] mx-auto px-6 md:px-12 relative z-10">
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-50px" }}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
+        >
+          {principles.map((item, i) => (
+            <motion.div
+              key={item.id}
+              variants={cardVariants}
+              // Reduced padding (p-6 md:p-8) for a tighter fit
+              // Kept staggered margin for visual flow
+              className={`group relative h-full bg-white rounded-[2rem] p-6 md:p-8 border border-gray-100 shadow-xl shadow-gray-200/50 hover:shadow-2xl hover:shadow-[#324CEA]/20 overflow-hidden transition-all duration-500 hover:-translate-y-2
+                ${i % 3 === 1 ? "lg:mt-12" : ""} 
+                ${i % 3 === 2 ? "lg:mt-24" : ""}
+              `}
             >
-              {/* INNER GRADIENT LAYER */}
-              <div className="absolute inset-0 bg-gradient-to-br from-[#6D28FF]/5 via-[#324CEA]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+              {/* --- Background Gradient Reveal --- */}
+              <div className="absolute inset-0 bg-gradient-to-br from-[#324CEA]/5 via-[#6D28FF]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
 
-              {/* Content */}
-              <div className="relative z-10 flex flex-col h-full items-start text-left">
-                {/* Icon Box */}
-                <div className="w-12 h-12 md:w-16 md:h-16 mb-5 md:mb-8 rounded-xl md:rounded-2xl bg-white border border-gray-200 flex items-center justify-center text-[#111B22] group-hover:bg-[#324CEA] group-hover:text-white transition-all duration-500 shadow-sm group-hover:rotate-6">
-                  <item.icon
-                    strokeWidth={1.5}
-                    className="w-6 h-6 md:w-8 md:h-8"
-                  />
+              {/* --- Decorative Circle --- */}
+              <div className="absolute -right-12 -top-12 w-40 h-40 bg-[#324CEA]/5 rounded-full group-hover:bg-[#324CEA]/10 transition-colors duration-500 blur-2xl pointer-events-none" />
+
+              {/* Min-height reduced significantly: min-h-[180px] */}
+              <div className="relative z-10 flex flex-col h-full justify-between min-h-[100px] md:min-h-[120px]">
+                {/* Top Section */}
+                <div>
+                  <div className="flex justify-between items-start mb-4">
+                    {/* Icon Box */}
+                    <div className="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-[#F8FAFC] border border-gray-200 flex items-center justify-center text-[#111B22] group-hover:bg-[#324CEA] group-hover:text-white group-hover:border-[#324CEA] transition-all duration-500 shadow-sm group-hover:rotate-12 group-hover:scale-110">
+                      <item.icon
+                        strokeWidth={1.5}
+                        className="w-6 h-6 md:w-7 md:h-7"
+                      />
+                    </div>
+
+                    {/* Number */}
+                    <span className="text-3xl md:text-4xl font-black text-gray-200 group-hover:text-[#324CEA]/20 transition-colors duration-500">
+                      {item.id}
+                    </span>
+                  </div>
+
+                  <h3 className="text-xl md:text-3xl font-bold text-[#111B22] mb-3 md:mb-0 group-hover:text-[#324CEA] transition-colors duration-300 leading-tight">
+                    {item.title}
+                  </h3>
                 </div>
 
-                {/* Text Content */}
-                {/* UPDATED: text-2xl mobile -> text-3xl desktop */}
-                <h3 className="text-2xl md:text-3xl font-bold text-[#111B22] mb-3 md:mb-4 group-hover:text-[#324CEA] transition-colors tracking-tight">
-                  {item.title}
-                </h3>
+                {/* Bottom Section */}
+                <div>
+                  {/* Decorative Line */}
+                  <div className="w-8 h-1 bg-gray-200 mb-4 group-hover:w-full group-hover:bg-[#324CEA]/30 transition-all duration-700 ease-in-out" />
 
-                {/* UPDATED: text-base (16px) mobile -> text-lg (18px) desktop */}
-                <p className="text-base md:text-lg text-gray-500 font-medium leading-relaxed group-hover:text-gray-700 transition-colors">
-                  {item.desc}
-                </p>
-
-                {/* Decorative Number */}
-                <span className="absolute bottom-6 right-8 text-5xl md:text-7xl font-bold text-[#324CEA]/5 group-hover:text-[#324CEA]/10 transition-colors pointer-events-none tracking-tighter">
-                  {item.id}
-                </span>
+                  <p className="text-base md:text-lg text-gray-500 font-medium leading-relaxed group-hover:text-gray-700 transition-colors">
+                    {item.desc}
+                  </p>
+                </div>
               </div>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
-
-      {/* ================= MARQUEE ANIMATION ================= */}
-      <style jsx global>{`
-        @keyframes marquee {
-          from {
-            transform: translateX(0);
-          }
-          to {
-            transform: translateX(-50%);
-          }
-        }
-        .animate-marquee {
-          animation: marquee 40s linear infinite;
-        }
-        @media (max-width: 768px) {
-          .animate-marquee {
-            animation: marquee 25s linear infinite; /* Faster on mobile */
-          }
-        }
-      `}</style>
     </section>
   );
 }

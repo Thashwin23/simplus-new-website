@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, useMemo, useEffect } from "react"; // Added useEffect
+import { useState, useMemo, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight } from "iconsax-react";
 import dynamic from "next/dynamic";
+import Link from "next/link"; // Added Link import
 
 // --- 1. Dynamic Import for Lottie ---
 const Lottie = dynamic(() => import("lottie-react"), { ssr: false });
@@ -26,14 +27,26 @@ const TEXT_SEGMENTS = [
     isHighlight: false,
     addDoubleBreak: false,
   },
+  // --- Split the final paragraph to isolate the link ---
   {
-    text: " We work only with clients who are willing to understand and accept our investment philosophy. We take on new clients only when they are comfortable with this approach.",
+    text: " We work only with clients who are willing to understand and accept our",
+    isHighlight: true,
+    addDoubleBreak: false,
+  },
+  {
+    text: "investment philosophy.", // The Link Text
+    isHighlight: true,
+    addDoubleBreak: false,
+    href: "/philosophy", // Destination
+  },
+  {
+    text: "We take on new clients only when they are comfortable with this approach.",
     isHighlight: true,
     addDoubleBreak: false,
   },
 ];
 
-const READ_DELAY_MS = 4000;
+const READ_DELAY_MS = 6000;
 
 // --- Animation Variants ---
 const containerVariants = {
@@ -41,13 +54,13 @@ const containerVariants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.04,
-      delayChildren: 0.5,
+      staggerChildren: 0.12, // UPDATED: Slowed down from 0.04 to 0.12 for readability
+      delayChildren: 0.7,
     },
   },
   exit: {
     opacity: 0,
-    transition: { duration: 0.5 },
+    transition: { duration: 0.7 },
   },
 };
 
@@ -76,11 +89,8 @@ const headingVariants = {
 export default function IntroSplash() {
   const router = useRouter();
   const [stage, setStage] = useState("logo");
-
-  // --- NEW: State to hold the animation data ---
   const [animationData, setAnimationData] = useState(null);
 
-  // --- NEW: Fetch the Lottie JSON from public folder ---
   useEffect(() => {
     fetch("/lottie/logo.json")
       .then((response) => {
@@ -98,10 +108,14 @@ export default function IntroSplash() {
     TEXT_SEGMENTS.forEach((segment) => {
       const words = segment.text.split(" ");
       words.forEach((word, index) => {
+        // Skip empty strings that might result from splitting spaces
+        if (word.trim() === "" && words.length > 1) return;
+
         flatList.push({
           text: word,
           isHighlight: segment.isHighlight,
           isExampleEnd: segment.addDoubleBreak && index === words.length - 1,
+          href: segment.href, // Pass the link property down to the word
         });
       });
     });
@@ -128,16 +142,11 @@ export default function IntroSplash() {
     <div className="min-h-[100dvh] bg-[#111B22] relative flex flex-col items-center justify-center p-6 overflow-hidden font-sans">
       <button
         onClick={handleSkip}
-        className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-5 py-2 md:px-6 md:py-2 rounded-full border border-[#00CE67]/30 text-[#00CE67] bg-[#111B22]/80 backdrop-blur-md hover:bg-[#00CE67] hover:text-[#111B22] transition-all duration-300 group shadow-[0_0_20px_rgba(0,206,103,0.1)]"
+        className="fixed bottom-6 right-6 z-50 flex items-center gap-2 py-2 px-2 md:px-6 md:py-2 rounded-full border border-[#00CE67]/30 text-[#00CE67] bg-[#111B22]/80 backdrop-blur-md hover:bg-[#00CE67] hover:text-[#111B22] transition-all duration-300 group shadow-[0_0_20px_rgba(0,206,103,0.1)]"
       >
-        <span className="text-[10px] md:text-xs font-bold tracking-[0.2em] uppercase">
-          Skip Intro
+        <span className="text-[12px] md:text-xs font-bold tracking-[0.2em] uppercase">
+          Skip
         </span>
-        <ArrowRight
-          size={16}
-          variant="Bold"
-          className="group-hover:translate-x-1 transition-transform"
-        />
       </button>
 
       <div className="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-[#324CEA]/5 to-transparent pointer-events-none" />
@@ -154,7 +163,6 @@ export default function IntroSplash() {
               className="flex flex-col items-center justify-center w-full h-full"
             >
               <div className="w-full max-w-[500px] h-64 md:h-96 relative flex items-center justify-center">
-                {/* Only render Lottie if data has fetched */}
                 {animationData && (
                   <Lottie
                     animationData={animationData}
@@ -192,23 +200,47 @@ export default function IntroSplash() {
               <motion.div
                 variants={containerVariants}
                 onAnimationComplete={handleTypingComplete}
-                className="text-sm sm:text-base md:text-xl lg:text-2xl leading-relaxed md:leading-[2] text-gray-300 font-light max-w-4xl mx-auto px-2"
+                // UPDATED STYLING:
+                // 1. font-medium instead of font-light
+                // 2. Larger text sizes (md:text-2xl, lg:text-3xl)
+                // 3. text-gray-200 for better contrast
+                className="text-base sm:text-lg md:text-2xl lg:text-3xl leading-relaxed md:leading-[1.8] text-gray-200 font-medium max-w-5xl mx-auto px-2"
               >
-                {allWords.map((item, index) => (
-                  <span key={index}>
+                {allWords.map((item, index) => {
+                  // The Motion Span component to render
+                  const WordSpan = (
                     <motion.span
                       variants={wordVariants}
-                      className={`inline-block mr-[0.3em] ${
-                        item.isHighlight ? "text-[#00CE67] font-medium" : ""
+                      className={`inline-block mr-[0.25em] ${
+                        // Added specific styling for the link text to make it stand out
+                        item.href
+                          ? "text-[#324CEA] underline underline-offset-4 decoration-[#324CEA]/50 hover:text-white transition-colors cursor-pointer"
+                          : item.isHighlight
+                            ? "text-[#00CE67]"
+                            : ""
                       }`}
                     >
                       {item.text}
                     </motion.span>
-                    {item.isExampleEnd && (
-                      <span className="block w-full h-4 md:h-10 content-['']" />
-                    )}
-                  </span>
-                ))}
+                  );
+
+                  return (
+                    <span key={index}>
+                      {/* Conditional Link Wrapping */}
+                      {item.href ? (
+                        <Link href={item.href} className="inline-block">
+                          {WordSpan}
+                        </Link>
+                      ) : (
+                        WordSpan
+                      )}
+
+                      {item.isExampleEnd && (
+                        <span className="block w-full h-4 md:h-10 content-['']" />
+                      )}
+                    </span>
+                  );
+                })}
               </motion.div>
             </motion.div>
           )}

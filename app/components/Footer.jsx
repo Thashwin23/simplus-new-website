@@ -135,7 +135,7 @@ const Footer = () => {
                         let clickHandler = null;
                         let href = null;
 
-                        if (item === "Home") clickHandler = () => send("/");
+                        if (item === "Home") clickHandler = () => send("/home");
                         else if (item === "About Us")
                           clickHandler = () => send("/about");
                         else if (item === "Our Philosophy")
@@ -199,9 +199,9 @@ const Footer = () => {
           </footer>
 
           {/* --- BOTTOM DISCLAIMER BAR --- */}
-          <div className="bg-[#0D1419] text-gray-400 py-10 px-6 md:px-12 border-t border-gray-800">
+          <div className=" bg-[#0D1419] text-gray-400 py-10 px-6 md:px-12 border-t border-gray-800">
             {/* UPDATED: Increased text size to text-sm and brightness */}
-            <div className="max-w-[1400px] mx-auto text-sm leading-7 space-y-4">
+            <div className=" px-6 max-w-[1400px] mx-auto text-sm leading-7 space-y-4">
               <p className="font-semibold text-gray-300">
                 © 2021–2025 Simplus Wealth Private Limited. All Rights Reserved.
               </p>
