@@ -11,20 +11,18 @@ export default function IntroCard() {
   const Data = [
     {
       keyword: "a Casino",
-      description:
-        "We do not “play” with your money. We do not treat investing as entertainment, nor do we take speculative bets that depend purely on luck. Speculation may be exciting, but it is also an expensive and dangerous way to handle life savings.",
+      description: "We do not “play” with your money",
       imglink: "/assets/introCard/img1.png",
     },
     {
       keyword: "Magicians",
-      description:
-        "We cannot make anyone rich overnight, and we do not pretend otherwise. There are no shortcuts, secret formulas or guaranteed paths to quick wealth.",
+      description: "We cannot make anyone rich overnight",
       imglink: "/assets/introCard/img2.png",
     },
     {
       keyword: "Astrologers",
       description:
-        "We do not claim to predict short-term movements of the stock market. No one can reliably and consistently forecast markets over days, weeks or months.",
+        "We do not claim to predict short-term movements of the stock market",
       imglink: "/assets/introCard/img3.png",
     },
   ];
@@ -113,7 +111,6 @@ export default function IntroCard() {
                   initial="rest"
                   animate="rest"
                   whileHover="hover"
-                  // HEIGHTS: Mobile max-h-[25vh], Desktop max-h-[70vh]
                   className="w-full max-w-[900px] max-h-[35vh] md:max-h-[50vh] lg:max-h-[70vh] object-contain rotate-8"
                 />
               </motion.div>
@@ -140,23 +137,25 @@ export default function IntroCard() {
                     </motion.span>
                   </h1>
 
-                  {/* Description - UPDATED: text-base (16px) on mobile */}
+                  {/* Description Section */}
                   <motion.div
                     variants={textVariants}
                     initial="initial"
                     animate="animate"
                     exit="exit"
                     transition={{ delay: 0.1 }}
+                    // Added Margin Top (mt-6 md:mt-8)
+                    className="mt-6 md:mt-8"
                   >
-                    <p className="text-gray-400 text-lg md:text-xl font-normal leading-relaxed max-w-lg lg:mx-0 line-clamp-4 md:line-clamp-none">
-                      {Data[activeData].description}
+                    <p className="text-white text-lg md:text-2xl font-bold leading-relaxed max-w-lg lg:mx-0 line-clamp-3 md:line-clamp-none">
+                      {Data[activeData].description}...
                     </p>
                   </motion.div>
                 </motion.div>
               </AnimatePresence>
             </div>
 
-            {/* Buttons - Left Aligned - UPDATED: text-base (16px) on mobile */}
+            {/* Buttons - Left Aligned */}
             <div className="flex flex-wrap gap-4 md:gap-8 items-center justify-start pt-6 md:pt-16">
               <button className="bg-[#00CE67] hover:bg-[#00b058] transition text-[#111B22] text-base md:text-lg font-bold rounded-full px-6 py-2.5 md:px-8 md:py-3 shadow-[0_0_20px_rgba(0,206,103,0.3)]">
                 Sign Up
@@ -174,7 +173,7 @@ export default function IntroCard() {
 
         {/* --- BOTTOM SECTION --- */}
         <div className="shrink-0 flex flex-col items-center justify-center pb-8 md:pb-14 z-20 mt-auto">
-          {/* Intro Text - UPDATED: text-sm (14px) on mobile */}
+          {/* Intro Text */}
           <p className="text-white text-base md:text-lg font-light text-center italic max-w-2xl mb-4 md:mb-6 leading-relaxed px-4 opacity-80 md:opacity-100">
             We are very clear about our role, and equally clear about what we
             will not do with your hard-earned money.
