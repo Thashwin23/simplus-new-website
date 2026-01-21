@@ -147,7 +147,7 @@ export default function IntroCard() {
                     // Added Margin Top (mt-6 md:mt-8)
                     className="mt-6 md:mt-8"
                   >
-                    <p className="text-white text-lg md:text-2xl font-bold leading-relaxed max-w-lg lg:mx-0 line-clamp-3 md:line-clamp-none">
+                    <p className="text-gray-400 text-lg md:text-xl font-medium leading-relaxed max-w-lg lg:mx-0 line-clamp-3 md:line-clamp-none">
                       {Data[activeData].description}...
                     </p>
                   </motion.div>

@@ -93,7 +93,7 @@ export default function HowWeDo() {
              ======================================================== */}
           <motion.div
             variants={itemVariants}
-            className="relative group rounded-[2rem] md:rounded-[3rem] shadow-2xl overflow-hidden bg-[#0B0F19] ring-1 ring-white/10"
+            className="relative group rounded-[2rem] md:rounded-[3rem] shadow-sm overflow-hidden bg-[#0B0F19] ring-1 ring-white/10"
           >
             {/* Background Glows */}
             <div className="absolute top-[-20%] left-[-10%] w-[400px] md:w-[800px] h-[400px] md:h-[800px] bg-[#324CEA]/20 rounded-full blur-[120px] pointer-events-none opacity-50 animate-pulse"></div>
@@ -206,7 +206,7 @@ export default function HowWeDo() {
             </div>
 
             {/* === LIGHT SECTION (Solution) === */}
-            <div className="relative bg-white p-6 md:p-16 border-t border-slate-100">
+            <div className="relative bg-gray-300 p-6 md:p-16 border-t border-slate-100">
               <div className="absolute top-4 left-0 right-0 -translate-y-1/2 z-20 flex justify-center px-4 w-full">
                 <motion.div
                   initial={{ y: 20, opacity: 0 }}
@@ -260,7 +260,7 @@ export default function HowWeDo() {
                         whileHover={{ y: -4 }}
                         className="group relative inline-flex items-center gap-2 md:gap-3 px-4 py-1 md:px-6 md:py-3 rounded-xl md:rounded-2xl 
                                    bg-[#324CEA]/5 
-                                   border border-[#324CEA]/20 shadow-sm 
+                                   border border-[#324CEA]/20 
                                    text-sm md:text-base font-bold text-[#324CEA] 
                                    hover:shadow-md hover:bg-[#324CEA]/10 hover:border-[#324CEA]
                                    transition-all duration-300 cursor-default select-none"

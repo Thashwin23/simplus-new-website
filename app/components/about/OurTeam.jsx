@@ -3,14 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  ArrowRight,
-  CheckCircle2,
-  Star,
-  ShieldCheck,
-  X,
-  ExternalLink,
-} from "lucide-react";
+import { ArrowRight, X, ExternalLink } from "lucide-react";
 
 // --- DATA CONFIGURATION ---
 
@@ -19,9 +12,9 @@ const knowledgeAssociatesData = [
   {
     name: "Gerard Colaco",
     role: "Mentor",
-    // Special link property for Gerard
+    // Special link
     specialLink: {
-      label: "Partner - Colaco & Aranha, Mangalore",
+      label: "Partner - Colaco & Aranha",
       url: "https://colacoaranha.in/",
     },
     image: "/assets/teams/Gerard Colaco - Mentor.jpg",
@@ -30,12 +23,17 @@ const knowledgeAssociatesData = [
   {
     name: "Reginald Aranha",
     role: "Mentor",
+    // ADDED LINK HERE
+    specialLink: {
+      label: "Partner - Colaco & Aranha",
+      url: "https://colacoaranha.in/",
+    },
     image: "/assets/teams/Reginald Aranha - Mentor.jpg",
     bio: "Expertise in strategic financial planning and legacy management.",
   },
 ];
 
-// 2. Mentors & Training Associates (With Modal Data)
+// 2. Mentors & Training Associates
 const trainingAssociatesData = [
   {
     name: "Amit Trivedi",
@@ -195,7 +193,7 @@ export default function OurTeam() {
           </h2>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-            {/* Left: Knowledge Associates */}
+            {/* Left: Knowledge Associates (VARIANT: OVERLAY) */}
             <div>
               <h3 className="text-[#324CEA] font-bold text-sm uppercase tracking-widest mb-8 flex items-center gap-3">
                 <span className="w-8 h-[1px] bg-[#324CEA]"></span>
@@ -206,13 +204,14 @@ export default function OurTeam() {
                   <TeamCard
                     key={i}
                     member={member}
-                    onSelect={() => {}} // No modal for these
+                    variant="overlay" // Slide up gradient + internal link
+                    onSelect={() => {}}
                   />
                 ))}
               </div>
             </div>
 
-            {/* Right: Training Associates */}
+            {/* Right: Training Associates (VARIANT: OVERLAY) */}
             <div>
               <h3 className="text-[#324CEA] font-bold text-sm uppercase tracking-widest mb-8 flex items-center gap-3">
                 <span className="w-8 h-[1px] bg-[#324CEA]"></span>
@@ -223,7 +222,8 @@ export default function OurTeam() {
                   <TeamCard
                     key={i}
                     member={member}
-                    onSelect={setSelectedMember} // Trigger Modal
+                    variant="overlay" // Slide up gradient + modal
+                    onSelect={setSelectedMember}
                   />
                 ))}
               </div>
@@ -231,97 +231,17 @@ export default function OurTeam() {
           </div>
         </div>
 
-        {/* --- COLACO & ARANHA SECTION --- */}
-        {/* <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="bg-[#F8F9FA] rounded-[2rem] md:rounded-[3rem] p-6 md:p-14 mb-24 border border-gray-100 relative overflow-hidden shadow-lg"
-        >
-          <div className="absolute top-0 right-0 w-64 h-64 bg-[#324CEA]/5 rounded-bl-full pointer-events-none" />
-          <div className="relative z-10">
-            <div className="mb-10 max-w-3xl">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-8 h-[2px] bg-[#324CEA]"></div>
-                <span className="text-[#324CEA] font-bold tracking-widest text-sm uppercase">
-                  Strategic Partners
-                </span>
-              </div>
-              <h2 className="text-2xl md:text-4xl font-bold text-[#111B22] mb-6">
-                Colaco & Aranha
-              </h2>
-              <p className="text-gray-600 text-base md:text-xl leading-relaxed">
-                Colaco & Aranha is a reputed investment services firm in
-                Mangalore, which keeps things clear, honest and simple.
-              </p>
-            </div>
-
-            <div className="grid lg:grid-cols-2 gap-8 md:gap-12">
-              <div className="bg-white p-6 md:p-8 rounded-3xl shadow-sm border border-gray-100">
-                <ul className="space-y-6">
-                  <li className="flex gap-4">
-                    <div className="w-10 h-10 rounded-full bg-[#324CEA]/10 flex items-center justify-center text-[#324CEA] shrink-0">
-                      <Star className="w-5 h-5" />
-                    </div>
-                    <p className="text-gray-700 text-base md:text-lg leading-relaxed">
-                      Providing simple, practical, ethical guidance solely based
-                      on the single most important criterion:{" "}
-                      <strong className="text-[#111B22]">
-                        the client’s interest.
-                      </strong>
-                    </p>
-                  </li>
-                  <li className="flex gap-4">
-                    <div className="w-10 h-10 rounded-full bg-[#324CEA]/10 flex items-center justify-center text-[#324CEA] shrink-0">
-                      <ShieldCheck className="w-5 h-5" />
-                    </div>
-                    <p className="text-gray-700 text-base md:text-lg leading-relaxed">
-                      Empowering common investors through financial literacy and
-                      financial responsibility.
-                    </p>
-                  </li>
-                </ul>
-                <div className="mt-8 pt-6 border-t border-gray-100">
-                  <a
-                    href="https://colacoaranha.in/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-[#324CEA] hover:text-[#1e2a9e] text-sm font-bold tracking-wide uppercase group"
-                  >
-                    Visit Website
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </a>
-                </div>
-              </div>
-
-              <div>
-                <h3 className="text-lg md:text-xl font-bold text-[#111B22] mb-6">
-                  The firm’s guidance services are:
-                </h3>
-                <ul className="space-y-4">
-                  {[
-                    "Based on expertise, which is constantly upgraded. The firm is equipped to handle most problems a common investor could face.",
-                    "Not just competent but also honest. It’s always ‘client-first’.",
-                    "Focussed on quality-driven and long-term investors. The firm does not entertain speculators.",
-                    "Completely non-intrusive. No sales calls. No referral requests. In fact, Colaco & Aranha has never had a marketing team.",
-                    "Professional, transparent and accountable.",
-                  ].map((item, idx) => (
-                    <li key={idx} className="flex gap-4 items-start group">
-                      <CheckCircle2 className="w-5 h-5 text-[#324CEA] mt-1 shrink-0 group-hover:scale-110 transition-transform" />
-                      <span className="text-gray-600 leading-relaxed text-base">
-                        {item}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-        </motion.div> */}
-
-        {/* Other Sections */}
-        <SectionGrid title="Leadership" data={leadershipData} />
-        <SectionGrid title="Client Service Team" data={clientServiceData} />
+        {/* Other Sections (VARIANT: ZOOM - No overlay, just image scale) */}
+        <SectionGrid
+          title="Leadership"
+          data={leadershipData}
+          cardVariant="zoom"
+        />
+        <SectionGrid
+          title="Client Service Team"
+          data={clientServiceData}
+          cardVariant="zoom"
+        />
 
         {/* Bottom Split */}
         <div className="mt-24 border-t border-gray-100 pt-16">
@@ -330,11 +250,13 @@ export default function OurTeam() {
               title="Technology Partners"
               data={techPartnersData}
               isNested
+              cardVariant="zoom"
             />
             <SectionGrid
               title="IT Consultants"
               data={consultantsData}
               isNested
+              cardVariant="zoom"
             />
           </div>
         </div>
@@ -410,12 +332,13 @@ export default function OurTeam() {
 }
 
 // --- UPDATED TEAM CARD ---
-function TeamCard({ member, onSelect }) {
+function TeamCard({ member, onSelect, variant = "zoom" }) {
   const [isHovered, setIsHovered] = useState(false);
   const imgPosition = member.objectPosition || "center top";
   const isTechPartner = member.role === "Technology Partner";
+  const isOverlay = variant === "overlay";
 
-  // Smaller Image Height: h-[320px] -> h-[280px]
+  // Smaller Image Height: h-[280px]
   return (
     <motion.div
       variants={cardVariants}
@@ -425,10 +348,13 @@ function TeamCard({ member, onSelect }) {
       onClick={() => member.hasModal && onSelect(member)}
     >
       <div
-        className={`relative w-full h-[320px] overflow-hidden ${isTechPartner ? "bg-gray-900" : "bg-gray-50"}`}
+        className={`relative w-full h-[320px] overflow-hidden ${
+          isTechPartner ? "bg-gray-900" : "bg-gray-50"
+        }`}
       >
         <motion.div
           className="w-full h-full"
+          // ZOOM ANIMATION: Applies to both variants
           animate={{ scale: isHovered ? 1.05 : 1 }}
           transition={{ duration: 0.5 }}
         >
@@ -441,24 +367,41 @@ function TeamCard({ member, onSelect }) {
           />
         </motion.div>
 
-        {/* Overlay for Bio on Hover */}
-        <motion.div
-          initial={{ y: "100%" }}
-          animate={{ y: isHovered ? 0 : "100%" }}
-          transition={{ duration: 0.4, ease: "easeInOut" }}
-          // UPDATED: 'to-[#111B22]/90' ensures it is fully faded/covered at the top
-          className="absolute inset-0 bg-gradient-to-t from-black/95 via-[#111B22]/95 to-[#111B22]/90 p-6 flex flex-col justify-end text-center pb-20"
-        >
-          <p className="text-white text-sm leading-relaxed font-medium">
-            {member.bio}
-          </p>
-          {member.hasModal && (
-            // UPDATED: 'text-blue-300' ensures the link is light blue and visible
-            <span className="mt-4 text-blue-300 text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-1">
-              Read Story <ArrowRight size={14} />
-            </span>
-          )}
-        </motion.div>
+        {/* OVERLAY: Only render if variant is 'overlay' */}
+        {isOverlay && (
+          <motion.div
+            initial={{ y: "100%" }}
+            animate={{ y: isHovered ? 0 : "100%" }}
+            transition={{ duration: 0.4, ease: "easeInOut" }}
+            // Full fade gradient
+            className="absolute inset-0 bg-gradient-to-t from-black/95 via-[#111B22]/95 to-[#111B22]/90 p-6 flex flex-col justify-end text-center pb-20"
+          >
+            <p className="text-white text-sm leading-relaxed font-medium">
+              {member.bio}
+            </p>
+
+            {/* Modal Link (Trainers) */}
+            {member.hasModal && (
+              <span className="mt-4 text-blue-300 text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-1">
+                Read Story <ArrowRight size={14} />
+              </span>
+            )}
+
+            {/* SPECIAL LINK (Gerald & Reginald) - INSIDE GRADIENT */}
+            {member.specialLink && (
+              <a
+                href={member.specialLink.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex items-center gap-2 text-white hover:text-[#324CEA] text-xs font-bold tracking-wide uppercase group/link border border-white/20 px-3 py-2 rounded-full hover:bg-white transition-all"
+                onClick={(e) => e.stopPropagation()}
+              >
+                {member.specialLink.label}
+                <ExternalLink size={12} />
+              </a>
+            )}
+          </motion.div>
+        )}
       </div>
 
       <div className="p-5 text-center relative bg-white z-20 border-t border-gray-50 min-h-[100px] flex flex-col justify-center">
@@ -469,25 +412,14 @@ function TeamCard({ member, onSelect }) {
           {member.role}
         </p>
 
-        {/* SPECIAL LINK FOR GERALD */}
-        {member.specialLink && (
-          <a
-            href={member.specialLink.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[10px] font-bold text-[#324CEA] hover:underline flex items-center justify-center gap-1 mt-1"
-            onClick={(e) => e.stopPropagation()} // Prevent card click
-          >
-            {member.specialLink.label} <ExternalLink size={10} />
-          </a>
-        )}
+        {/* Note: Special Link removed from here for overlay variants */}
       </div>
     </motion.div>
   );
 }
 
 // --- HELPER FOR OTHER SECTIONS ---
-function SectionGrid({ title, data, isNested = false }) {
+function SectionGrid({ title, data, isNested = false, cardVariant = "zoom" }) {
   if (!data || data.length === 0) return null;
   const gridClasses = isNested
     ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-2"
@@ -510,7 +442,12 @@ function SectionGrid({ title, data, isNested = false }) {
         className={`grid gap-8 ${gridClasses} justify-items-start`}
       >
         {data.map((member, index) => (
-          <TeamCard key={index} member={member} onSelect={() => {}} />
+          <TeamCard
+            key={index}
+            member={member}
+            variant={cardVariant}
+            onSelect={() => {}}
+          />
         ))}
       </motion.div>
     </div>
