@@ -206,7 +206,7 @@ export default function HowWeDo() {
             </div>
 
             {/* === LIGHT SECTION (Solution) === */}
-            <div className="relative bg-gray-300 p-6 md:p-16 border-t border-slate-100">
+            <div className="relative bg-white p-6 md:p-16 border-t border-slate-100">
               <div className="absolute top-4 left-0 right-0 -translate-y-1/2 z-20 flex justify-center px-4 w-full">
                 <motion.div
                   initial={{ y: 20, opacity: 0 }}
