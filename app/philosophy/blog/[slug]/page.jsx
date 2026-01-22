@@ -112,7 +112,7 @@ export default async function BlogPage({ params }) {
           </div>
 
           {/* Title Area */}
-          <div className="max-w-4xl">
+          <div className="max-w-5xl">
             <span className="inline-block px-3 py-1 bg-[#324CEA] rounded-lg text-xs font-bold text-white uppercase tracking-widest mb-6">
               {post.category || "BLOG"}
             </span>
