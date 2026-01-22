@@ -196,7 +196,7 @@ export default function OurTeam() {
             {/* Left: Knowledge Associates (VARIANT: OVERLAY) */}
             <div>
               <h3 className="text-[#324CEA] font-bold text-sm uppercase tracking-widest mb-8 flex items-center gap-3">
-                <span className="w-8 h-[1px] bg-[#324CEA]"></span>
+                <span className="w-8 h-px bg-[#324CEA]"></span>
                 Knowledge Associates
               </h3>
               <div className="grid sm:grid-cols-2 gap-8">
@@ -214,7 +214,7 @@ export default function OurTeam() {
             {/* Right: Training Associates (VARIANT: OVERLAY) */}
             <div>
               <h3 className="text-[#324CEA] font-bold text-sm uppercase tracking-widest mb-8 flex items-center gap-3">
-                <span className="w-8 h-[1px] bg-[#324CEA]"></span>
+                <span className="w-8 h-px bg-[#324CEA]"></span>
                 Training Associates
               </h3>
               <div className="grid sm:grid-cols-2 gap-8">
@@ -279,7 +279,7 @@ export default function OurTeam() {
               initial="hidden"
               animate="visible"
               exit="exit"
-              className="relative w-full max-w-4xl bg-white rounded-[2rem] overflow-hidden shadow-2xl z-10 flex flex-col md:flex-row max-h-[90vh]"
+              className="relative w-full max-w-4xl bg-white rounded-4xl overflow-hidden shadow-2xl z-10 flex flex-col md:flex-row max-h-[90vh]"
             >
               <button
                 onClick={() => setSelectedMember(null)}
@@ -299,7 +299,7 @@ export default function OurTeam() {
                     objectPosition: selectedMember.objectPosition || "center",
                   }}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent md:hidden" />
+                <div className="absolute inset-0 bg-linear-to-t from-black/80 to-transparent md:hidden" />
                 <div className="absolute bottom-4 left-4 text-white md:hidden">
                   <h3 className="text-2xl font-bold">{selectedMember.name}</h3>
                   <p className="text-[#324CEA] font-bold">
@@ -342,13 +342,13 @@ function TeamCard({ member, onSelect, variant = "zoom" }) {
   return (
     <motion.div
       variants={cardVariants}
-      className="w-full max-w-[280px] bg-white rounded-2xl overflow-hidden shadow-[0_4px_20px_rgb(0,0,0,0.04)] border border-gray-100 hover:shadow-[0_12px_30px_rgb(50,76,234,0.12)] transition-all duration-300 group flex-shrink-0 cursor-pointer"
+      className="w-full max-w-[280px] bg-white rounded-2xl overflow-hidden shadow-[0_4px_20px_rgb(0,0,0,0.04)] border border-gray-100 hover:shadow-[0_12px_30px_rgb(50,76,234,0.12)] transition-all duration-300 group shrink-0 cursor-pointer"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onClick={() => member.hasModal && onSelect(member)}
     >
       <div
-        className={`relative w-full h-[320px] overflow-hidden ${
+        className={`relative w-full h-80 overflow-hidden ${
           isTechPartner ? "bg-gray-900" : "bg-gray-50"
         }`}
       >
@@ -374,7 +374,7 @@ function TeamCard({ member, onSelect, variant = "zoom" }) {
             animate={{ y: isHovered ? 0 : "100%" }}
             transition={{ duration: 0.4, ease: "easeInOut" }}
             // Full fade gradient
-            className="absolute inset-0 bg-gradient-to-t from-black/95 via-[#111B22]/95 to-[#111B22]/90 p-6 flex flex-col justify-end text-center pb-20"
+            className="absolute inset-0 bg-linear-to-t from-black/95 via-[#111B22]/95 to-[#111B22]/90 p-6 flex flex-col justify-end text-center pb-20"
           >
             <p className="text-white text-sm leading-relaxed font-medium">
               {member.bio}
@@ -428,11 +428,11 @@ function SectionGrid({ title, data, isNested = false, cardVariant = "zoom" }) {
   return (
     <div className={isNested ? "mb-0 w-full" : "mb-20 w-full"}>
       <div className="flex items-center gap-4 mb-10">
-        {!isNested && <div className="h-[1px] w-8 bg-[#324CEA]"></div>}
+        {!isNested && <div className="h-px w-8 bg-[#324CEA]"></div>}
         <h3 className="text-xl md:text-2xl font-bold text-[#111B22]">
           {title}
         </h3>
-        <div className="h-[1px] flex-1 bg-gray-100"></div>
+        <div className="h-px flex-1 bg-gray-100"></div>
       </div>
       <motion.div
         variants={containerVariants}

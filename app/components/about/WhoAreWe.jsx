@@ -43,8 +43,8 @@ export default function WhoAreWe() {
   return (
     <section className="w-full min-h-screen bg-white py-16 md:py-24 px-6 md:px-12 relative overflow-hidden font-sans flex flex-col justify-center">
       {/* --- Background Ambience --- */}
-      <div className="absolute top-0 right-0 w-[400px] md:w-[800px] h-[400px] md:h-[800px] bg-gradient-to-b from-[#324CEA]/5 via-[#00CE67]/5 to-transparent blur-[80px] md:blur-[100px] pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-[300px] md:w-[600px] h-[300px] md:h-[600px] bg-gradient-to-t from-[#324CEA]/5 to-transparent blur-[80px] md:blur-[100px] pointer-events-none" />
+      <div className="absolute top-0 right-0 w-[400px] md:w-[800px] h-[400px] md:h-[800px] bg-linear-to-b from-[#324CEA]/5 via-[#00CE67]/5 to-transparent blur-[80px] md:blur-[100px] pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-[300px] md:w-[600px] h-[300px] md:h-[600px] bg-linear-to-t from-[#324CEA]/5 to-transparent blur-[80px] md:blur-[100px] pointer-events-none" />
       <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.03] mix-blend-overlay pointer-events-none" />
 
       <div className="max-w-[1400px] mx-auto w-full relative z-10">
@@ -118,10 +118,10 @@ export default function WhoAreWe() {
               transition={{ duration: 0.3 }}
             >
               {/* Glow Behind Image */}
-              <div className="absolute inset-0 bg-gradient-to-tr from-[#324CEA]/30 to-purple-500/30 rounded-full blur-[60px] md:blur-[80px] opacity-60 group-hover:opacity-80 transition-opacity duration-500 transform scale-90" />
+              <div className="absolute inset-0 bg-linear-to-tr from-[#324CEA]/30 to-purple-500/30 rounded-full blur-[60px] md:blur-[80px] opacity-60 group-hover:opacity-80 transition-opacity duration-500 transform scale-90" />
 
               {/* Image Container */}
-              <div className="  relative rounded-[2rem] md:rounded-[2.5rem] overflow-hidden border border-white/60 bg-white/20 backdrop-blur-sm shadow-xl group-hover:shadow-2xl transition-all duration-300 z-20">
+              <div className="  relative rounded-4xl md:rounded-[2.5rem] overflow-hidden border border-white/60 bg-white/20 backdrop-blur-sm shadow-xl group-hover:shadow-2xl transition-all duration-300 z-20">
                 <Image
                   src="/assets/about/whoAreWe/img2.png"
                   alt="Payment app interface"
@@ -147,7 +147,7 @@ function FeatureItem({ icon: Icon, text }) {
       className="group relative w-full flex items-start md:items-center gap-4 md:gap-6 
                  p-5 md:px-8 md:py-6
                  rounded-xl md:rounded-2xl border border-gray-100 
-                 bg-gradient-to-r from-[#F5F7FA] to-white 
+                 bg-linear-to-r from-[#F5F7FA] to-white 
                  hover:from-white hover:to-[#324CEA]/5 
                  hover:border-[#324CEA]/30 hover:shadow-lg transition-all duration-300 cursor-default"
     >

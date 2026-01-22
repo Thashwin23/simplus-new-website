@@ -47,7 +47,7 @@ export default function HowWeDo() {
   return (
     <div className="w-full bg-[#F0F2F5] py-16 md:py-32 px-4 md:px-8 flex justify-center relative overflow-hidden font-sans">
       {/* Background Decor */}
-      <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(#324CEA_1px,transparent_1px)] [background-size:32px_32px] opacity-[0.03] pointer-events-none" />
+      <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(#324CEA_1px,transparent_1px)] bg-size-[32px_32px] opacity-[0.03] pointer-events-none" />
 
       <div className="max-w-7xl w-full relative z-10">
         {/* --- 1. HEADER --- */}
@@ -93,7 +93,7 @@ export default function HowWeDo() {
              ======================================================== */}
           <motion.div
             variants={itemVariants}
-            className="relative group rounded-[2rem] md:rounded-[3rem] shadow-sm overflow-hidden bg-[#0B0F19] ring-1 ring-white/10"
+            className="relative group rounded-4xl md:rounded-[3rem] shadow-sm overflow-hidden bg-[#0B0F19] ring-1 ring-white/10"
           >
             {/* Background Glows */}
             <div className="absolute top-[-20%] left-[-10%] w-[400px] md:w-[800px] h-[400px] md:h-[800px] bg-[#324CEA]/20 rounded-full blur-[120px] pointer-events-none opacity-50 animate-pulse"></div>
@@ -118,8 +118,8 @@ export default function HowWeDo() {
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-12 pb-6">
                 {/* Card 1: External */}
                 <div className="relative group/card h-full">
-                  <div className="absolute -inset-[1px] bg-gradient-to-b from-rose-500/30 to-transparent rounded-[2.2rem] opacity-50 group-hover/card:opacity-100 transition duration-500 blur-sm"></div>
-                  <div className="relative h-full bg-white/5 backdrop-blur-xl rounded-[2rem] border-t border-l border-white/10 p-6 md:p-10 flex flex-col shadow-2xl">
+                  <div className="absolute -inset-px bg-linear-to-b from-rose-500/30 to-transparent rounded-[2.2rem] opacity-50 group-hover/card:opacity-100 transition duration-500 blur-sm"></div>
+                  <div className="relative h-full bg-white/5 backdrop-blur-xl rounded-4xl border-t border-l border-white/10 p-6 md:p-10 flex flex-col shadow-2xl">
                     <div className="relative z-10">
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6 md:mb-8 gap-4">
                         <div className="flex items-center gap-3 md:gap-4">
@@ -161,8 +161,8 @@ export default function HowWeDo() {
 
                 {/* Card 2: Internal */}
                 <div className="relative group/card h-full mb-4 md:mb-0">
-                  <div className="absolute -inset-[1px] bg-gradient-to-b from-amber-500/30 to-transparent rounded-[2.2rem] opacity-50 group-hover/card:opacity-100 transition duration-500 blur-sm"></div>
-                  <div className="relative h-full bg-white/5 backdrop-blur-xl rounded-[2rem] border-t border-l border-white/10 p-6 md:p-10 flex flex-col shadow-2xl">
+                  <div className="absolute -inset-px bg-linear-to-b from-amber-500/30 to-transparent rounded-[2.2rem] opacity-50 group-hover/card:opacity-100 transition duration-500 blur-sm"></div>
+                  <div className="relative h-full bg-white/5 backdrop-blur-xl rounded-4xl border-t border-l border-white/10 p-6 md:p-10 flex flex-col shadow-2xl">
                     <div className="relative z-10">
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6 md:mb-8 gap-4">
                         <div className="flex items-center gap-3 md:gap-4">
@@ -332,10 +332,10 @@ export default function HowWeDo() {
                 <motion.div
                   variants={itemVariants}
                   whileHover={{ scale: 1.02, y: -5 }}
-                  className={`group relative bg-white p-5 md:p-8 rounded-2xl md:rounded-[2rem] border border-gray-100 shadow-sm transition-all duration-300 cursor-pointer flex items-center justify-between hover:shadow-[0_20px_50px_-12px_rgba(0,0,0,0.1)] ${item.hoverBorder} overflow-hidden h-full`}
+                  className={`group relative bg-white p-5 md:p-8 rounded-2xl md:rounded-4xl border border-gray-100 shadow-sm transition-all duration-300 cursor-pointer flex items-center justify-between hover:shadow-[0_20px_50px_-12px_rgba(0,0,0,0.1)] ${item.hoverBorder} overflow-hidden h-full`}
                 >
                   <div
-                    className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-br from-transparent to-${item.bgGradientColor}-50/30`}
+                    className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-linear-to-br from-transparent to-${item.bgGradientColor}-50/30`}
                   ></div>
 
                   <div className="relative z-10 flex items-center gap-4 md:gap-6">

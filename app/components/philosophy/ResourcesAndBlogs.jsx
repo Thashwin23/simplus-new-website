@@ -32,7 +32,7 @@ export default function ResourcesAndBlogs({ resources }) {
   return (
     <div className="w-full bg-[#111B22] py-16 md:py-24 px-6 md:px-8 relative overflow-hidden font-sans">
       {/* Background Decor */}
-      <div className="absolute top-0 right-0 w-full h-full bg-[radial-gradient(rgba(255,255,255,0.05)_1px,transparent_1px)] [background-size:32px_32px] opacity-50 pointer-events-none" />
+      <div className="absolute top-0 right-0 w-full h-full bg-[radial-gradient(rgba(255,255,255,0.05)_1px,transparent_1px)] bg-size-[32px_32px] opacity-50 pointer-events-none" />
       <div className="absolute top-[-10%] right-[-5%] w-[400px] md:w-[600px] h-[400px] md:h-[600px] bg-[#324CEA]/10 rounded-full blur-[100px] md:blur-[120px] pointer-events-none" />
       <div className="absolute bottom-0 left-[-10%] w-[300px] md:w-[500px] h-[300px] md:h-[500px] bg-[#00CE67]/5 rounded-full blur-[80px] md:blur-[100px] pointer-events-none" />
 
@@ -48,7 +48,7 @@ export default function ResourcesAndBlogs({ resources }) {
             <span className="block text-[#324CEA] font-bold tracking-[0.25em] text-sm uppercase mb-3 md:mb-4">
               Latest Insights
             </span>
-            <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold text-white leading-[1] md:leading-[0.9] tracking-tighter">
+            <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold text-white leading-none md:leading-[0.9] tracking-tighter">
               Resources & <br /> Blogs.
             </h1>
           </motion.div>
@@ -83,7 +83,7 @@ function BlogCard({ post }) {
     <motion.div
       variants={cardVariants}
       whileHover={{ y: -10 }}
-      className="group relative bg-white/5 backdrop-blur-xl rounded-[2rem] md:rounded-[2.5rem] overflow-hidden border border-white/10 flex flex-col h-full cursor-pointer hover:border-[#324CEA]/50 hover:shadow-[0_20px_50px_-12px_rgba(50,76,234,0.15)] transition-all duration-500"
+      className="group relative bg-white/5 backdrop-blur-xl rounded-4xl md:rounded-[2.5rem] overflow-hidden border border-white/10 flex flex-col h-full cursor-pointer hover:border-[#324CEA]/50 hover:shadow-[0_20px_50px_-12px_rgba(50,76,234,0.15)] transition-all duration-500"
     >
       {/* 1. Image Container */}
       <div className="relative h-56 md:h-64 w-full overflow-hidden">
@@ -98,7 +98,7 @@ function BlogCard({ post }) {
           <div className="w-full h-full bg-gray-800" />
         )}
 
-        <div className="absolute inset-0 bg-gradient-to-t from-[#111B22] via-[#111B22]/60 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-t from-[#111B22] via-[#111B22]/60 to-transparent" />
 
         {/* Date Badge */}
         <div className="absolute top-4 left-4 md:top-5 md:left-5 bg-black/40 backdrop-blur-md px-3 py-2 md:px-4 md:py-3 rounded-2xl border border-white/10 shadow-lg group-hover:bg-[#324CEA] group-hover:border-[#324CEA] transition-colors duration-300">
@@ -112,8 +112,8 @@ function BlogCard({ post }) {
       </div>
 
       {/* 2. Content Container */}
-      <div className="p-6 md:p-8 pt-2 flex flex-col flex-grow relative z-10">
-        <div className="absolute top-0 left-8 right-8 h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+      <div className="p-6 md:p-8 pt-2 flex flex-col grow relative z-10">
+        <div className="absolute top-0 left-8 right-8 h-px bg-linear-to-r from-transparent via-white/10 to-transparent" />
 
         <div className="flex items-center gap-4 text-gray-400 text-sm font-medium mb-4 md:mb-5">
           <div className="flex items-center gap-1.5">
@@ -141,7 +141,7 @@ function BlogCard({ post }) {
 
           <div className="relative w-8 h-8 md:w-10 md:h-10 rounded-full bg-white/5 border border-white/5 flex items-center justify-center overflow-hidden group-hover:border-[#324CEA] transition-all duration-300">
             <div className="absolute inset-0 bg-[#324CEA] translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
-            <ArrowRight className="relative z-10 w-3 h-3 md:w-4 md:h-4 text-gray-400 group-hover:text-white transition-colors duration-300 -rotate-45 group-hover:rotate-0 transform transition-transform" />
+            <ArrowRight className="relative z-10 w-3 h-3 md:w-4 md:h-4 text-gray-400 group-hover:text-white transition-colors duration-300 -rotate-45 group-hover:rotate-0 transform" />
           </div>
         </div>
       </div>

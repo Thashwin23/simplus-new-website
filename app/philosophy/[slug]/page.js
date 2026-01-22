@@ -77,7 +77,7 @@ export default function PhilosophyDetailPage() {
           {/* --- Title Section --- */}
           <motion.div
             variants={itemVariants}
-            className="mb-8 md:mb-12 border-l-[4px] md:border-l-[6px] border-[#324CEA] pl-5 md:pl-8"
+            className="mb-8 md:mb-12 border-l-4 md:border-l-[6px] border-[#324CEA] pl-5 md:pl-8"
           >
             <div className="flex items-center gap-2 md:gap-3 mb-3 md:mb-4">
               <BookOpen className="w-4 h-4 md:w-5 md:h-5 text-[#324CEA]" />
@@ -95,7 +95,7 @@ export default function PhilosophyDetailPage() {
           <motion.div
             variants={itemVariants}
             // Light Card: bg-white with shadow
-            className="relative bg-white border border-gray-100 p-6 md:p-12 rounded-[1.5rem] md:rounded-[2.5rem] shadow-sm"
+            className="relative bg-white border border-gray-100 p-6 md:p-12 rounded-3xl md:rounded-[2.5rem] shadow-sm"
           >
             {/* Decorative Quote Icon (Darker Gray) */}
             <div className="absolute top-6 right-6 md:top-8 md:right-8 opacity-10 pointer-events-none">
@@ -111,20 +111,20 @@ export default function PhilosophyDetailPage() {
               leading-relaxed
               
               /* Override Headings */
-              [&_h3]:!text-[#324CEA] [&_h3]:!text-xl md:[&_h3]:!text-2xl [&_h3]:!font-bold [&_h3]:!mb-4 [&_h3]:!mt-2
-              [&_h4]:!text-[#111B22] [&_h4]:!text-lg md:[&_h4]:!text-xl [&_h4]:!font-bold [&_h4]:!mt-6 [&_h4]:!mb-3
-              [&_h5]:!text-blue-600 [&_h5]:!text-base md:[&_h5]:!text-lg [&_h5]:!font-semibold [&_h5]:!mt-5
+              [&_h3]:text-[#324CEA]! [&_h3]:text-xl! md:[&_h3]:text-2xl! [&_h3]:font-bold! [&_h3]:mb-4! [&_h3]:mt-2!
+              [&_h4]:text-[#111B22]! [&_h4]:text-lg! md:[&_h4]:text-xl! [&_h4]:font-bold! [&_h4]:mt-6! [&_h4]:mb-3!
+              [&_h5]:text-blue-600! [&_h5]:text-base! md:[&_h5]:text-lg! [&_h5]:font-semibold! [&_h5]:mt-5!
               
               /* Override Paragraphs */
-              [&_p]:!text-gray-600 [&_p]:!leading-7 md:[&_p]:!leading-8
-              [&_strong]:!text-[#111B22] [&_strong]:!font-bold
+              [&_p]:text-gray-600! [&_p]:leading-7! md:[&_p]:leading-8!
+              [&_strong]:text-[#111B22]! [&_strong]:font-bold!
               
               /* Override Lists */
-              [&_ul]:!list-disc [&_ul]:!pl-5 [&_ul]:!text-gray-600 [&_ul]:!space-y-2
+              [&_ul]:list-disc! [&_ul]:pl-5! [&_ul]:text-gray-600! [&_ul]:space-y-2!
               [&_li]:!marker:text-[#324CEA]
               
               /* Override Links */
-              [&_a]:!text-[#324CEA] [&_a]:!underline [&_a]:!underline-offset-4 hover:[&_a]:!text-[#111B22]
+              [&_a]:text-[#324CEA]! [&_a]:underline! [&_a]:underline-offset-4! hover:[&_a]:text-[#111B22]!
             "
             >
               <Component />
@@ -144,7 +144,7 @@ export default function PhilosophyDetailPage() {
             <Link href="/philosophy" className="order-1 md:order-2">
               <button className="group relative px-8 py-3 md:px-10 md:py-4 bg-transparent border border-[#111B22] text-[#111B22] rounded-full font-bold transition-all   hover:border-[#324CEA] hover:-translate-y-1 overflow-hidden text-sm md:text-base">
                 {/* Glossy Sheen Effect (Passing through) */}
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#324CEA]/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 ease-in-out" />
+                <div className="absolute inset-0 bg-linear-to-r from-transparent via-[#324CEA]/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out" />
 
                 <span className="relative z-10 flex items-center gap-2 group-hover:text-[#324CEA] transition-colors duration-300">
                   Back to Philosophy

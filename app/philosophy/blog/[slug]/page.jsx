@@ -98,7 +98,7 @@ export default async function BlogPage({ params }) {
             priority
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#111B22] via-[#111B22]/50 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-t from-[#111B22] via-[#111B22]/50 to-transparent" />
 
         <div className="absolute inset-0 max-w-[1400px] mx-auto px-6 md:px-12 flex flex-col justify-between py-12">
           {/* Back Button */}
@@ -167,7 +167,7 @@ export default async function BlogPage({ params }) {
           <div className="w-full lg:w-[400px] flex flex-col gap-6 pt-12 pb-12 lg:pt-0">
             {/* --- SUBSCRIBE BOX --- */}
             <div className="bg-[#111B22] rounded-3xl p-8 pb-26 shadow-xl border border-gray-800 relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-[#324CEA]/20 rounded-full blur-[40px] pointer-events-none" />
+              <div className="absolute top-0 right-0 w-32 h-32 bg-[#324CEA]/20 rounded-full blur-2xl pointer-events-none" />
               <div className="relative z-10">
                 <div className="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center mb-6">
                   <Mail className="text-white w-6 h-6" />
@@ -208,7 +208,7 @@ export default async function BlogPage({ params }) {
                     href={`/philosophy/blog/${relatedPost.slug}`}
                     className="group flex flex-col sm:flex-row gap-4 items-start p-3 rounded-2xl transition-all duration-300 hover:bg-gray-50 border border-transparent"
                   >
-                    <div className="w-full sm:w-28 h-20 rounded-xl overflow-hidden relative flex-shrink-0 border border-gray-100">
+                    <div className="w-full sm:w-28 h-20 rounded-xl overflow-hidden relative shrink-0 border border-gray-100">
                       {relatedPost.mainImage && (
                         <Image
                           src={urlFor(relatedPost.mainImage).width(300).url()}

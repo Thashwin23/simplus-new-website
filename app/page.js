@@ -132,9 +132,9 @@ export default function IntroSplash() {
   const handleGoToPhilosophy = () => router.push("/philosophy");
 
   return (
-    <div className="h-[100dvh] w-full bg-[#111B22] relative flex flex-col items-center justify-center p-4 overflow-hidden font-sans">
+    <div className="h-dvh w-full bg-[#111B22] relative flex flex-col items-center justify-center p-4 overflow-hidden font-sans">
       {/* Background Ambience */}
-      <div className="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-[#324CEA]/5 to-transparent pointer-events-none" />
+      <div className="absolute top-0 left-0 w-full h-1/2 bg-linear-to-b from-[#324CEA]/5 to-transparent pointer-events-none" />
 
       <div className="w-full max-w-[1200px] flex flex-col items-center justify-center relative z-10 h-full">
         <AnimatePresence mode="wait">

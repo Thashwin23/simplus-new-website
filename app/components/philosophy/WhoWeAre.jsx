@@ -70,7 +70,7 @@ export default function WhoWeAre() {
               <span className="block text-[#324CEA] font-bold tracking-[0.25em] text-[10px] md:text-xs uppercase mb-3 md:mb-4">
                 Our Identity
               </span>
-              <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold text-white leading-[1] md:leading-[0.9] tracking-tighter">
+              <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold text-white leading-none md:leading-[0.9] tracking-tighter">
                 Who We <br /> Are.
               </h1>
             </motion.div>
@@ -106,9 +106,9 @@ export default function WhoWeAre() {
               className="group flex flex-col h-full"
             >
               {/* Illustration Container */}
-              <div className="relative h-[250px] md:h-[300px] w-full mb-8 flex items-center justify-center bg-white/5 border border-white/5 rounded-[2rem] p-6 overflow-hidden group-hover:border-[#324CEA]/30 transition-all duration-500">
+              <div className="relative h-[250px] md:h-[300px] w-full mb-8 flex items-center justify-center bg-white/5 border border-white/5 rounded-4xl p-6 overflow-hidden group-hover:border-[#324CEA]/30 transition-all duration-500">
                 {/* Background Glow inside card */}
-                <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#111B22]/80 z-0" />
+                <div className="absolute inset-0 bg-linear-to-b from-transparent to-[#111B22]/80 z-0" />
 
                 {/* Illustration Image */}
                 <motion.img
@@ -119,7 +119,7 @@ export default function WhoWeAre() {
               </div>
 
               {/* Text Content */}
-              <div className="flex flex-col flex-grow px-2">
+              <div className="flex flex-col grow px-2">
                 <h3 className="text-2xl md:text-3xl font-bold text-white mb-4 leading-tight group-hover:text-[#324CEA] transition-colors duration-300">
                   {item.title}
                 </h3>
@@ -141,7 +141,7 @@ export default function WhoWeAre() {
             className="group relative px-8 py-3 md:px-10 md:py-4 bg-transparent border border-[#324CEA] text-white rounded-full font-bold transition-all shadow-[0_0_20px_rgba(50,76,234,0.1)] hover:shadow-[0_0_40px_rgba(50,76,234,0.6)] hover:-translate-y-1 overflow-hidden text-sm md:text-base"
           >
             {/* Glossy Sheen Effect (Passing through) */}
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 ease-in-out" />
+            <div className="absolute inset-0 bg-linear-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out" />
 
             <span className="relative z-10 flex items-center gap-2 group-hover:text-white transition-colors duration-300">
               Back to Home

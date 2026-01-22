@@ -82,7 +82,7 @@ export default function HowWeWork() {
 
       {/* ================= HEADER ================= */}
       <div className="max-w-[1400px] mx-auto px-6 md:px-12 relative z-10 mb-12 md:mb-20">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-10 md:gap-16 border-b border-gray-200 pb-10">
+        <div className="flex flex-col justify-between gap-10 pb-10 border-b border-gray-200 lg:flex-row lg:items-end md:gap-16">
           {/* Left Column: Title */}
           <div className="relative pl-6 md:pl-8 border-l-[6px] border-[#324CEA]">
             <motion.div
@@ -94,7 +94,7 @@ export default function HowWeWork() {
               <span className="block text-[#324CEA] font-bold tracking-[0.25em] text-sm md:text-base uppercase mb-4">
                 Our Philosophy
               </span>
-              <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold text-[#111B22] leading-[1] md:leading-[0.9] tracking-tighter">
+              <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold text-[#111B22] leading-none md:leading-[0.9] tracking-tighter">
                 How we <br /> work.
               </h1>
             </motion.div>
@@ -110,7 +110,7 @@ export default function HowWeWork() {
           >
             <div className="relative pl-6 md:pl-8 border-l-2 border-[#324CEA]/30 mb-8 md:mb-10">
               <Quote className="w-6 h-6 md:w-8 md:h-8 text-[#324CEA]/50 mb-3 md:mb-4" />
-              <p className="text-lg md:text-2xl text-gray-500 font-medium leading-snug">
+              <p className="text-lg font-medium leading-snug text-gray-500 md:text-2xl">
                 "In other words, we try to help you manage your own behaviour."
               </p>
             </div>
@@ -120,7 +120,7 @@ export default function HowWeWork() {
               className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#111B22] text-white text-base font-bold hover:bg-[#324CEA] transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5 group"
             >
               Contact us
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </a>
           </motion.div>
         </div>
@@ -133,7 +133,7 @@ export default function HowWeWork() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
+          className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 md:gap-8"
         >
           {principles.map((item, i) => (
             <motion.div
@@ -141,13 +141,13 @@ export default function HowWeWork() {
               variants={cardVariants}
               // Reduced padding (p-6 md:p-8) for a tighter fit
               // Kept staggered margin for visual flow
-              className={`group relative h-full bg-white rounded-[2rem] p-6 md:p-8 border border-gray-100 shadow-xl shadow-gray-200/50 hover:shadow-2xl hover:shadow-[#324CEA]/20 overflow-hidden transition-all duration-500 hover:-translate-y-2
+              className={`group relative h-full bg-white rounded-4xl p-6 md:p-8 border border-gray-100 shadow-xl shadow-gray-200/50 hover:shadow-2xl hover:shadow-[#324CEA]/20 overflow-hidden transition-all duration-500 hover:-translate-y-2
                 ${i % 3 === 1 ? "lg:mt-12" : ""} 
                 ${i % 3 === 2 ? "lg:mt-24" : ""}
               `}
             >
               {/* --- Background Gradient Reveal --- */}
-              <div className="absolute inset-0 bg-gradient-to-br from-[#324CEA]/5 via-[#6D28FF]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+              <div className="absolute inset-0 bg-linear-to-br from-[#324CEA]/5 via-[#6D28FF]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
 
               {/* --- Decorative Circle --- */}
               <div className="absolute -right-12 -top-12 w-40 h-40 bg-[#324CEA]/5 rounded-full group-hover:bg-[#324CEA]/10 transition-colors duration-500 blur-2xl pointer-events-none" />
@@ -156,7 +156,7 @@ export default function HowWeWork() {
               <div className="relative z-10 flex flex-col h-full justify-between min-h-[100px] md:min-h-[120px]">
                 {/* Top Section */}
                 <div>
-                  <div className="flex justify-between items-start mb-4">
+                  <div className="flex items-start justify-between mb-4">
                     {/* Icon Box */}
                     <div className="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-[#F8FAFC] border border-gray-200 flex items-center justify-center text-[#111B22] group-hover:bg-[#324CEA] group-hover:text-white group-hover:border-[#324CEA] transition-all duration-500 shadow-sm group-hover:rotate-12 group-hover:scale-110">
                       <item.icon
@@ -181,7 +181,7 @@ export default function HowWeWork() {
                   {/* Decorative Line */}
                   <div className="w-8 h-1 bg-gray-200 mb-4 group-hover:w-full group-hover:bg-[#324CEA]/30 transition-all duration-700 ease-in-out" />
 
-                  <p className="text-base md:text-lg text-gray-500 font-medium leading-relaxed group-hover:text-gray-700 transition-colors">
+                  <p className="text-base font-medium leading-relaxed text-gray-500 transition-colors md:text-lg group-hover:text-gray-700">
                     {item.desc}
                   </p>
                 </div>

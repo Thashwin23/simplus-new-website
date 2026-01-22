@@ -26,7 +26,7 @@ const Footer = () => {
         <>
           <footer className="bg-[#111B22] text-gray-300 relative z-10 overflow-hidden font-sans border-t border-[#324CEA]/20">
             {/* Glossy Top Highlight */}
-            <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#324CEA]/50 to-transparent shadow-[0_0_10px_#324CEA]" />
+            <div className="absolute top-0 left-0 w-full h-px bg-linear-to-r from-transparent via-[#324CEA]/50 to-transparent shadow-[0_0_10px_#324CEA]" />
 
             {/* Background Texture (Subtle) */}
             <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.02] mix-blend-overlay pointer-events-none" />
@@ -70,7 +70,7 @@ const Footer = () => {
                   <div className="space-y-6">
                     <h4 className="text-white font-bold text-lg tracking-wide mb-6 relative inline-block">
                       Get in Touch
-                      <span className="absolute -bottom-2 left-0 w-8 h-[2px] bg-[#324CEA]" />
+                      <span className="absolute -bottom-2 left-0 w-8 h-0.5 bg-[#324CEA]" />
                     </h4>
 
                     <div className="space-y-5">
@@ -121,7 +121,7 @@ const Footer = () => {
                   <div>
                     <h4 className="text-white font-bold text-lg tracking-wide mb-6 relative inline-block">
                       Quick Links
-                      <span className="absolute -bottom-2 left-0 w-8 h-[2px] bg-[#324CEA]" />
+                      <span className="absolute -bottom-2 left-0 w-8 h-0.5 bg-[#324CEA]" />
                     </h4>
                     <ul className="space-y-3 text-sm">
                       {[
@@ -172,7 +172,7 @@ const Footer = () => {
                   <div>
                     <h4 className="text-white font-bold text-lg tracking-wide mb-6 relative inline-block">
                       Legal
-                      <span className="absolute -bottom-2 left-0 w-8 h-[2px] bg-[#324CEA]" />
+                      <span className="absolute -bottom-2 left-0 w-8 h-0.5 bg-[#324CEA]" />
                     </h4>
                     <ul className="space-y-3 text-sm">
                       {[
@@ -205,7 +205,7 @@ const Footer = () => {
               <p className="font-semibold text-gray-300">
                 © 2021–2025 Simplus Wealth Private Limited. All Rights Reserved.
               </p>
-              <div className="h-[1px] w-full bg-gray-800/50 my-4" />
+              <div className="h-px w-full bg-gray-800/50 my-4" />
               <p>
                 We act as mutual fund distributors registered with AMFI
                 (ARN-XXXXX). We do not provide portfolio management services or

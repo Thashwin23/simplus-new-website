@@ -53,8 +53,8 @@ export default function OurCommitment() {
   return (
     <section className="bg-white py-16 md:py-32 overflow-hidden relative font-sans">
       {/* Decorative Background Gradients */}
-      <div className="absolute top-0 right-0 w-[400px] md:w-[800px] h-[400px] md:h-[800px] bg-gradient-to-b from-blue-50/50 to-transparent rounded-full blur-[60px] md:blur-[100px] pointer-events-none -translate-y-1/2 translate-x-1/3" />
-      <div className="absolute bottom-0 left-0 w-[300px] md:w-[600px] h-[300px] md:h-[600px] bg-gradient-to-t from-slate-50 to-transparent rounded-full blur-[60px] md:blur-[80px] pointer-events-none translate-y-1/3 -translate-x-1/4" />
+      <div className="absolute top-0 right-0 w-[400px] md:w-[800px] h-[400px] md:h-[800px] bg-linear-to-b from-blue-50/50 to-transparent rounded-full blur-[60px] md:blur-[100px] pointer-events-none -translate-y-1/2 translate-x-1/3" />
+      <div className="absolute bottom-0 left-0 w-[300px] md:w-[600px] h-[300px] md:h-[600px] bg-linear-to-t from-slate-50 to-transparent rounded-full blur-[60px] md:blur-[80px] pointer-events-none translate-y-1/3 -translate-x-1/4" />
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
         {/* --- SECTION 1: AGENDA --- */}
@@ -71,7 +71,7 @@ export default function OurCommitment() {
                 <span className="block text-[#324CEA] font-bold tracking-[0.25em] text-sm uppercase mb-3 md:mb-4">
                   The Objective
                 </span>
-                <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold text-[#111B22] leading-[1] md:leading-[0.9] tracking-tighter">
+                <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold text-[#111B22] leading-none md:leading-[0.9] tracking-tighter">
                   Our Single <br /> Agenda.
                 </h1>
               </motion.div>
@@ -84,7 +84,7 @@ export default function OurCommitment() {
               <p className="text-lg md:text-2xl text-gray-500 font-light leading-relaxed mb-8 md:mb-10">
                 Our overarching objective is simple: to help our investors move
                 towards a{" "}
-                <span className="text-[#111B22] font-semibold bg-gradient-to-r from-[#324CEA]/20 to-transparent px-1 rounded">
+                <span className="text-[#111B22] font-semibold bg-linear-to-r from-[#324CEA]/20 to-transparent px-1 rounded">
                   secure financial life.
                 </span>
               </p>
@@ -137,7 +137,7 @@ export default function OurCommitment() {
                   key={i}
                   variants={itemVariants}
                   whileHover={{ scale: 1.02, x: 10 }}
-                  className={`group flex items-center gap-4 md:gap-6 p-4 md:p-6 rounded-xl md:rounded-2xl bg-gradient-to-r ${item.bgGradient} border border-white shadow-sm hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.05)] ${item.border} transition-all duration-300 cursor-default relative overflow-hidden`}
+                  className={`group flex items-center gap-4 md:gap-6 p-4 md:p-6 rounded-xl md:rounded-2xl bg-linear-to-r ${item.bgGradient} border border-white shadow-sm hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.05)] ${item.border} transition-all duration-300 cursor-default relative overflow-hidden`}
                 >
                   <div className="relative z-10 w-10 h-10 md:w-14 md:h-14 rounded-lg md:rounded-xl bg-white shadow-sm flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300">
                     <item.icon
@@ -171,7 +171,7 @@ export default function OurCommitment() {
                 <span className="block text-[#324CEA] font-bold tracking-[0.3em] text-sm uppercase mb-3 md:mb-4">
                   The Foundation
                 </span>
-                <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold text-[#111B22] leading-[1] md:leading-[0.9] tracking-tighter">
+                <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold text-[#111B22] leading-none md:leading-[0.9] tracking-tighter">
                   Research & <br /> Influences.
                 </h1>
               </motion.div>
@@ -208,10 +208,10 @@ export default function OurCommitment() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.15 }}
-                className="group relative h-full bg-white p-5 md:p-8 rounded-[1.5rem] md:rounded-[2.5rem] border border-gray-100 shadow-sm hover:shadow-[0_30px_60px_-15px_rgba(50,76,234,0.15)] hover:border-[#324CEA]/30 transition-all duration-500 overflow-hidden"
+                className="group relative h-full bg-white p-5 md:p-8 rounded-3xl md:rounded-[2.5rem] border border-gray-100 shadow-sm hover:shadow-[0_30px_60px_-15px_rgba(50,76,234,0.15)] hover:border-[#324CEA]/30 transition-all duration-500 overflow-hidden"
               >
                 <div
-                  className={`absolute inset-0 bg-gradient-to-br ${item.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500`}
+                  className={`absolute inset-0 bg-linear-to-br ${item.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500`}
                 />
                 <div className="relative z-10">
                   <div className="w-12 h-12 md:w-16 md:h-16 bg-white rounded-xl md:rounded-2xl shadow-sm border border-gray-50 flex items-center justify-center mb-5 md:mb-8 group-hover:-translate-y-2 group-hover:shadow-md transition-all duration-300">
@@ -257,7 +257,7 @@ export default function OurCommitment() {
             className="group relative px-8 py-3 md:px-10 md:py-4 bg-transparent border border-[#111B22] text-[#111B22] rounded-full font-bold transition-all shadow-[0_0_20px_rgba(0,0,0,0.05)] hover:shadow-[0_0_30px_rgba(50,76,234,0.2)] hover:-translate-y-1 overflow-hidden text-base"
           >
             {/* Glossy Sheen Effect */}
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#324CEA]/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 ease-in-out" />
+            <div className="absolute inset-0 bg-linear-to-r from-transparent via-[#324CEA]/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out" />
 
             <span className="relative z-10 flex items-center gap-2 group-hover:text-[#324CEA] transition-colors duration-300">
               Back to Home

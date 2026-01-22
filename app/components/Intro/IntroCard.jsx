@@ -84,12 +84,12 @@ export default function IntroCard() {
   };
 
   return (
-    <div className="w-full min-h-[100dvh] bg-[#111B22] relative overflow-hidden flex flex-col justify-between font-sans">
+    <div className="w-full min-h-dvh bg-[#111B22] relative overflow-hidden flex flex-col justify-between font-sans">
       {/* Background Glow Effect */}
       <div className="absolute top-1/2 right-0 -translate-y-1/2 w-[300px] md:w-[600px] h-[300px] md:h-[600px] bg-[#324CEA]/5 rounded-full blur-[120px] pointer-events-none" />
 
       {/* Padding: pt-16 for mobile */}
-      <div className="max-w-[1400px] w-full mx-auto px-6 md:px-12 h-full flex flex-col pt-16 md:pt-6 relative z-10 flex-grow">
+      <div className="max-w-[1400px] w-full mx-auto px-6 md:px-12 h-full flex flex-col pt-16 md:pt-6 relative z-10 grow">
         {/* --- MAIN CONTENT --- */}
         <div className="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-8 lg:gap-16 items-center pb-10 lg:pb-0">
           {/* RIGHT: Image Content (Order 1 on Mobile - Top) */}
