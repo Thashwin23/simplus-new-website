@@ -1,7 +1,5 @@
-"use client";
-
-import React, { useEffect, Suspense } from "react";
-import { useSearchParams } from "next/navigation";
+import React, { Suspense } from "react";
+import { client } from "../lib/sanity";
 import VideoSection from "../components/philosophy/VideoSection";
 import OurPhilosophy from "../components/philosophy/OurPhilosophy";
 import OurPolicies from "../components/philosophy/OurPolicies";
@@ -9,28 +7,45 @@ import ResourcesAndBlogs from "../components/philosophy/ResourcesAndBlogs";
 import WhoWeAre from "../components/philosophy/WhoWeAre";
 import InvestmentApproach from "../components/philosophy/InvestmentApproach";
 import OurCommitment from "../components/philosophy/OurCommitment";
+import ScrollHandler from "../components/philosophy/ScrollHandler";
 
-// Scroll Handler
-function ScrollHandler() {
-  const searchParams = useSearchParams();
+// Date Formatter
+const formatDate = (dateString) => {
+  if (!dateString) return { day: "", month: "", year: "" };
+  const date = new Date(dateString);
+  return {
+    day: date.getDate().toString(),
+    month: date.toLocaleString("default", { month: "short" }).toUpperCase(),
+    year: date.getFullYear().toString(),
+  };
+};
 
-  useEffect(() => {
-    const section = searchParams.get("section");
-    if (section) {
-      const element = document.getElementById(section);
-      if (element) {
-        // Short timeout ensures the DOM is fully ready before scrolling
-        setTimeout(() => {
-          element.scrollIntoView({ behavior: "smooth", block: "start" });
-        }, 100);
-      }
-    }
-  }, [searchParams]);
+// Query
+const query = `
+  *[_type == "post"] | order(publishedAt desc) {
+    _id,
+    title,
+    excerpt,
+    "slug": slug.current,
+    publishedAt,
+    mainImage,
+    "comments": 0 
+  }
+`;
 
-  return null;
-}
+export default async function Page() {
+  const data = await client.fetch(query, { next: { revalidate: 60 } });
 
-export default function Page() {
+  const formattedResources = data.map((post) => ({
+    id: post._id,
+    slug: post.slug,
+    title: post.title,
+    excerpt: post.excerpt,
+    comments: post.comments,
+    date: formatDate(post.publishedAt),
+    image: post.mainImage,
+  }));
+
   return (
     <div>
       <Suspense fallback={null}>
@@ -40,26 +55,23 @@ export default function Page() {
       {/* <VideoSection /> */}
       <OurPhilosophy />
 
-      {/* ID: Who We Are */}
       <div id="who-we-are">
         <WhoWeAre />
       </div>
 
       <OurPolicies />
 
-      {/* ID: Investment Approach */}
       <div id="investment-approach">
         <InvestmentApproach />
       </div>
 
-      {/* ID: Our Commitment */}
       <div id="our-commitment">
         <OurCommitment />
       </div>
 
-      {/* --- ADDED ID HERE --- */}
       <div id="resources">
-        <ResourcesAndBlogs />
+        {/* Pass data to component */}
+        <ResourcesAndBlogs resources={formattedResources} />
       </div>
     </div>
   );
