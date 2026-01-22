@@ -60,16 +60,16 @@ export default function ProfessionalMissionVision() {
           className="relative bg-white rounded-[27px] overflow-hidden flex flex-col lg:flex-row shadow-2xl shadow-black/20"
         >
           {/* LEFT: IMAGE SECTION */}
-          <div className="relative w-full lg:w-[320px] h-[300px] lg:h-auto shrink-0">
+          <div className="relative w-full lg:w-[320px] h-[300px] lg:h-auto shrink-0 ">
             <img
               src="/assets/about/mission.png"
               alt="Benjamin Graham Philosophy"
-              className="absolute inset-0 w-full h-full object-cover object-top"
+              className="absolute inset-0 w-full h-full object-cover lg:pt-0"
             />
           </div>
 
           {/* RIGHT: CONTENT SECTION */}
-          <div className="relative p-8 md:p-10 lg:pl-12 lg:pr-16 flex flex-col justify-center flex-grow bg-white">
+          <div className="relative p-8 md:p-10 lg:pl-12 lg:pr-16 flex flex-col justify-center grow bg-white">
             {/* MAIN TEXT */}
             {/* Checked: text-base (16px) on mobile -> Safe */}
             <div className="space-y-4 text-gray-700 italic text-base md:text-lg leading-relaxed mb-8">
@@ -98,7 +98,7 @@ export default function ProfessionalMissionVision() {
 
             {/* BOTTOM BOX: Jason Zweig */}
             <div
-              className="w-full p-6 md:px-[25px] md:py-[20px] border-l-[7px] border-[#5A71FF] flex flex-col justify-center gap-2"
+              className="w-full p-6 md:px-[25px] md:py-5 border-l-[7px] border-[#5A71FF] flex flex-col justify-center gap-2"
               style={{
                 background:
                   "linear-gradient(90deg, rgba(90, 113, 255, 0.13) 0%, rgba(255, 255, 255, 0.13) 100%)",

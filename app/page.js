@@ -196,7 +196,7 @@ export default function IntroSplash() {
                 <motion.div
                   variants={containerVariants}
                   onAnimationComplete={handleTypingComplete}
-                  className="text-xs sm:text-sm md:text-2xl lg:text-2xl leading-relaxed md:leading-loose text-gray-300 font-medium text-center max-w-4xl mx-auto"
+                  className="text-sm sm:text-md md:text-2xl lg:text-2xl leading-relaxed md:leading-loose text-gray-300 font-medium text-center max-w-4xl mx-auto"
                 >
                   {allWords.map((item, index) => (
                     <span key={index}>
