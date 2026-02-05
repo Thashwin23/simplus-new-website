@@ -89,7 +89,7 @@ export default function OurPhilosophy() {
           </div>
 
           {/* --- RIGHT COLUMN: CONTENT (Buttons Removed) --- */}
-          <div className="flex flex-col justify-center lg:pt-32 h-full">
+          <div className="flex flex-col justify-center lg:pt-32 h-full ">
             {/* Paragraphs */}
             <motion.div
               variants={contentVariants}

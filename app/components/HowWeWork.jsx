@@ -81,7 +81,7 @@ export default function HowWeWork() {
       <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-purple-500/5 rounded-full blur-[100px] pointer-events-none" />
 
       {/* ================= HEADER ================= */}
-      <div className="max-w-[1400px] mx-auto px-6 md:px-12 relative z-10 mb-12 md:mb-20">
+      <div className="max-w-[1400px] mx-auto px-6 md:px-12 relative z-10 mb-8 md:mb-8">
         <div className="flex flex-col justify-between gap-10 pb-10 border-b border-gray-200 lg:flex-row lg:items-end md:gap-16">
           {/* Left Column: Title */}
           <div className="relative pl-6 md:pl-8 border-l-[6px] border-[#324CEA]">
@@ -133,17 +133,16 @@ export default function HowWeWork() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
-          className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 md:gap-8"
+          // FIX 1: Added 'items-start' to prevent cards from stretching vertically to fill the row height
+          className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 md:gap-8 items-start"
         >
           {principles.map((item, i) => (
             <motion.div
               key={item.id}
               variants={cardVariants}
-              // Reduced padding (p-6 md:p-8) for a tighter fit
-              // Kept staggered margin for visual flow
-              className={`group relative h-full bg-white rounded-4xl p-6 md:p-8 border border-gray-100 shadow-xl shadow-gray-200/50 hover:shadow-2xl hover:shadow-[#324CEA]/20 overflow-hidden transition-all duration-500 hover:-translate-y-2
-                ${i % 3 === 1 ? "lg:mt-12" : ""} 
-                ${i % 3 === 2 ? "lg:mt-24" : ""}
+              // FIX 2: Removed 'h-full'. Now the card wraps content tightly.
+              className={`group relative bg-white rounded-4xl p-6 md:p-6 border border-gray-100 shadow-xl shadow-gray-200/50 hover:shadow-2xl hover:shadow-[#324CEA]/20 overflow-hidden transition-all duration-500 hover:-translate-y-2
+               
               `}
             >
               {/* --- Background Gradient Reveal --- */}
@@ -152,13 +151,13 @@ export default function HowWeWork() {
               {/* --- Decorative Circle --- */}
               <div className="absolute -right-12 -top-12 w-40 h-40 bg-[#324CEA]/5 rounded-full group-hover:bg-[#324CEA]/10 transition-colors duration-500 blur-2xl pointer-events-none" />
 
-              {/* Min-height reduced significantly: min-h-[180px] */}
-              <div className="relative z-10 flex flex-col h-full justify-between min-h-[100px] md:min-h-[120px]">
+              {/* FIX 3: Removed 'h-full' and 'justify-between'. Used 'gap-8' instead to keep Title and Line close. */}
+              <div className="relative z-10 flex flex-col gap-8 md:gap-10">
                 {/* Top Section */}
                 <div>
-                  <div className="flex items-start justify-between mb-4">
+                  <div className="flex items-start justify-between mb-2">
                     {/* Icon Box */}
-                    <div className="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-[#F8FAFC] border border-gray-200 flex items-center justify-center text-[#111B22] group-hover:bg-[#324CEA] group-hover:text-white group-hover:border-[#324CEA] transition-all duration-500 shadow-sm group-hover:rotate-12 group-hover:scale-110">
+                    <div className="w-12 h-12 md:w-10 md:h-10 rounded-2xl bg-[#F8FAFC] border border-gray-200 flex items-center justify-center text-[#111B22] group-hover:bg-[#324CEA] group-hover:text-white group-hover:border-[#324CEA] transition-all duration-500 shadow-sm group-hover:rotate-12 group-hover:scale-110">
                       <item.icon
                         strokeWidth={1.5}
                         className="w-6 h-6 md:w-7 md:h-7"
@@ -171,7 +170,7 @@ export default function HowWeWork() {
                     </span>
                   </div>
 
-                  <h3 className="text-xl md:text-3xl font-bold text-[#111B22] mb-3 md:mb-0 group-hover:text-[#324CEA] transition-colors duration-300 leading-tight">
+                  <h3 className="text-xl md:text-3xl font-bold text-[#111B22] mb-0 group-hover:text-[#324CEA] transition-colors duration-300 leading-tight">
                     {item.title}
                   </h3>
                 </div>
@@ -193,3 +192,6 @@ export default function HowWeWork() {
     </section>
   );
 }
+
+//  ${i % 3 === 1 ? "lg:mt-8" : ""}
+// ${i % 3 === 2 ? "lg:mt-18" : ""}

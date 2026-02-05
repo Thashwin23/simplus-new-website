@@ -132,8 +132,8 @@ export default function HowWeDo() {
                         </div>
                       </div>
                       <p className="text-slate-300 text-base mb-6 md:mb-8 leading-relaxed font-medium">
-                        The financial services industry is riddled with
-                        structural issues that work against you:
+                        n much of the world, the personal financial services
+                        industry is plagued by:
                       </p>
                       <ul className="space-y-3 md:space-y-5 mt-auto">
                         {[
@@ -175,8 +175,9 @@ export default function HowWeDo() {
                         </div>
                       </div>
                       <p className="text-slate-300 text-base mb-6 md:mb-8 leading-relaxed font-medium">
-                        Your own psychology presents obstacles that are just as
-                        dangerous:
+                        On top of this, human financial behaviour presents its
+                        own challenges. People often struggle to protect their
+                        own savings from:
                       </p>
                       <ul className="space-y-3 md:space-y-5 mt-auto">
                         {[
@@ -240,8 +241,7 @@ export default function HowWeDo() {
                   </div>
                   <p className="text-slate-600 text-base md:text-xl leading-relaxed font-medium">
                     We believe that ordinary investors need an ethical,
-                    high-quality investment philosophy that is designed for the
-                    long term.
+                    high-quality investment philosophy that is:
                   </p>
                 </div>
 
@@ -256,14 +256,14 @@ export default function HowWeDo() {
                     ].map((tag, i) => (
                       <motion.span
                         key={i}
-                        // HOVER EFFECT: Lift Up (-translate-y-1) instead of color change
                         whileHover={{ y: -4 }}
-                        className="group relative inline-flex items-center gap-2 md:gap-3 px-4 py-1 md:px-6 md:py-3 rounded-xl md:rounded-2xl 
-                                   bg-[#324CEA]/5 
-                                   border border-[#324CEA]/20 
-                                   text-sm md:text-base font-bold text-[#324CEA] 
-                                   hover:shadow-md hover:bg-[#324CEA]/10 hover:border-[#324CEA]
-                                   transition-all duration-300 cursor-default select-none"
+                        // Added 'flex-grow' to expand and 'justify-center' to center content
+                        className="group relative inline-flex flex-grow justify-center items-center gap-2 md:gap-3 px-4 py-2 md:px-6 md:py-3 rounded-xl md:rounded-2xl 
+                 bg-[#324CEA]/5 
+                 border border-[#324CEA]/20 
+                 text-sm md:text-base font-bold text-[#324CEA] 
+                 hover:shadow-md hover:bg-[#324CEA]/10 hover:border-[#324CEA]
+                 transition-all duration-300 cursor-default select-none"
                       >
                         <CheckCircle2 className="w-4 h-4 md:w-5 md:h-5 text-[#324CEA]" />
                         {tag}
@@ -318,7 +318,7 @@ export default function HowWeDo() {
                 link: "/philosophy?section=investment-approach",
               },
               {
-                title: "Our agenda",
+                title: "Our single agenda",
                 subtitle: "What is our end goal",
                 icon: Flag,
                 iconBg: "bg-blue-50",

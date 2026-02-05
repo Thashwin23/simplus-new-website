@@ -203,7 +203,7 @@ export default function IntroSplash() {
                       <motion.span
                         variants={wordVariants}
                         className={`inline-block mr-[0.25em] ${
-                          item.isHighlight ? "text-white font-semibold" : ""
+                          item.isHighlight ? "text-[#00CE67] font-semibold" : ""
                         }`}
                       >
                         {item.text}
