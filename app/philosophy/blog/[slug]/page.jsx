@@ -166,7 +166,7 @@ export default async function BlogPage({ params }) {
           {/* RIGHT COLUMN: Sidebar (Subscribe + Related) */}
           <div className="w-full lg:w-[400px] flex flex-col gap-6 pt-12 pb-12 lg:pt-0">
             {/* --- SUBSCRIBE BOX --- */}
-            <div className="bg-[#111B22] rounded-3xl p-8 pb-26 shadow-xl border border-gray-800 relative overflow-hidden">
+            {/* <div className="bg-[#111B22] rounded-3xl p-8 pb-26 shadow-xl border border-gray-800 relative overflow-hidden">
               <div className="absolute top-0 right-0 w-32 h-32 bg-[#324CEA]/20 rounded-full blur-2xl pointer-events-none" />
               <div className="relative z-10">
                 <div className="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center mb-6">
@@ -193,7 +193,7 @@ export default async function BlogPage({ params }) {
                   </button>
                 </div>
               </div>
-            </div>
+            </div> */}
 
             {/* --- Related Posts Container (Dynamic) --- */}
             <div className="bg-white rounded-3xl p-8 shadow-sm border border-gray-100 ">
