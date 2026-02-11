@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, X, ExternalLink } from "lucide-react";
+import { ArrowRight, X, ExternalLink, Globe, Linkedin } from "lucide-react";
+import { createPortal } from "react-dom";
 
 // --- DATA CONFIGURATION ---
 
@@ -39,26 +40,55 @@ const trainingAssociatesData = [
     name: "Amit Trivedi",
     role: "Mentor & Trainer",
     image: "/assets/teams/Amit Trivedi - Mentor & Trainer.jpg",
-    bio: "Renowned financial trainer specializing in behavioral finance.",
+    bio: "Author, Speaker and Trainer with more than 3 decades of experience.",
     objectPosition: "center 40%",
     hasModal: true,
-    fullBio: `Amit Trivedi is a renowned figure in the Indian financial training landscape. With over two decades of experience, he has conducted workshops for thousands of investors and distributors across the country.
+    website: "www.amittrivedi.in",
+    social: "@AmitMTrivedi",
+    fullBio: `Profile of Amit Trivedi
+Author, Speaker and Trainer
+Adjunct Faculty – National Institute of Securities Markets (NISM)
+Visiting Faculty – IIM Jammu
+Guest Faculty – IIM Mumbai
+Independent Director, Wealth First Portfolio Managers Ltd
 
-His expertise lies in Behavioral Finance—understanding why investors make irrational money decisions and how to correct them. He is the author of several best-selling books on personal finance and serves as a visiting faculty member at premier management institutes.
+More than 3 decades of professional experience in capital markets.
+Trained more than 5,00,000 participants through over 2,100 workshops. Participants include employees of regulatory bodies; employees of AMCs, insurance companies, banks and distribution firms; MFDs; RIAs; students and general public.
 
-Amit believes that 'Investing is simple, but not easy,' and his mission is to bridge the gap between financial complexity and investor understanding.`,
+Written over 1,000 articles for mainstream media. Authored the following books:
+• Riding the Roller Coaster – Lessons from financial market cycles we repeatedly forget
+• Moneywise – Perspectives for Women – co-authored with Kiran Telang, Financial Planner
+• The Price of Ignorance – A financial wake-up call
+• Our Two Cents – Real People, Real Stories – co-authored with Mohini K Mahadevia
+• Also co-authored Series V-A, and Series V-B certification exam workbooks for NISM.
+
+Involved in various projects with National Institute of Securities Markets (NISM) including development of certification programs for the intermediaries. On the examination committee for the following NISM Series X-A, Series X-B and Series XVII Certification Examinations.
+
+Research work:
+• Co-author of the following research papers:
+o “Exploring Childhood Trauma’s Impact on Women's Financial Well-Being” jointly with Ruhi Pabari and Dr. Gunjan Y. Trivedi. The paper was presented at the 4th International Conference on Harmony in Innovation: Navigating Global Business Landscapes Through Emerging Technologies and Dynamic Management Strategies at the Dr D Y Patil B-School, Pune. It was also published in the conference proceedings booklet.
+o “The Impact of Financial Well-Being on Subjective Well-Being – Exploring the Mediating Effects of Resilience and Loneliness” jointly with Ruhi Pabari and Dr. Gunjan Y. Trivedi. The paper was presented at the 2nd International Finance and Accounting Conference at IIM, Jammu
+
+Awards and recognition:
+• Chosen by Chitralekha magazine as 50 Glorious Gujaratis for the year 2019
+• Recognised as among India’s 25 best finance teachers 2021 by Association of International Wealth Management of India
+• Awarded the inaugural Guru Gaurav Puraskar at the Artha Mitra Gurukulam National Conference 2023 for contribution in the field of education and knowledge.
+
+Educational qualifications: BE (Instrumentation and Control); MBA (Marketing)`,
   },
   {
     name: "Harish Rao",
     role: "Mentor & Trainer",
     image: "/assets/teams/Harish Rao - Mentor & Trainer.jpg",
-    bio: "Expert mentor guiding the team through complex market dynamics.",
+    bio: "Co-Founder and Director at OSAT Knowledge with over 1700 training sessions.",
     hasModal: true,
-    fullBio: `Harish Rao is a veteran in the financial services industry with a career spanning over 25 years. He has held senior leadership positions in top Asset Management Companies (AMCs) and has been instrumental in shaping distribution networks in South India.
+    fullBio: `Harish Rao is a Co-Founder and Director at OSAT Knowledge. OSAT Knowledge is one of India’s premier Investment and Personal Finance Education initiatives.
 
-A master strategist, Harish specializes in simplifying complex market dynamics for the common investor. He is a sought-after speaker at industry forums and a mentor to countless financial advisors.
+After working for over a decade with Franklin Templeton AMC, where his last held position was National Head – Institutional Business and PMS, he started on his own in 2008.
 
-His core philosophy revolves around 'Process over Prediction'—teaching investors to trust a disciplined investment process rather than trying to predict market movements.`,
+He has conducted over 1700 training and mentoring programmes for leading Asset Management Cos, Banks and Investment Firms at over 160 locations across India. This has given him an excellent understanding of the practice of Investment Advisory across the investing populace of India. 
+
+He has also addressed over 200 Investor Education and Awareness Programmes in partnership with several leading Asset Management Cos and Media houses.`,
   },
 ];
 
@@ -120,8 +150,7 @@ const consultantsData = [
   {
     name: "Lizzel",
     role: "IT Consultant",
-    image:
-      "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=400",
+    image: "/assets/teams/Lizzel.jpeg",
     bio: "Strategic technology consulting.",
   },
 ];
@@ -148,6 +177,151 @@ const modalVariants = {
 
 export default function OurTeam() {
   const [selectedMember, setSelectedMember] = useState(null);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const renderModal = () => (
+    <AnimatePresence>
+      {selectedMember && (
+        <div className="fixed inset-0 z-[99999] flex items-center justify-center p-4 md:p-6">
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="absolute inset-0 bg-[#0a0f14]/50 backdrop-blur-sm"
+            onClick={() => setSelectedMember(null)}
+          />
+
+          <motion.div
+            initial={{ opacity: 0, y: 50, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 50, scale: 0.95 }}
+            className="relative w-full max-w-5xl bg-white rounded-3xl overflow-hidden shadow-[0_35px_60px_-15px_rgba(0,0,0,0.5)] z-[100000] flex flex-col md:flex-row h-auto max-h-[90vh] md:max-h-[600px]"
+          >
+            <button
+              onClick={() => setSelectedMember(null)}
+              className="absolute top-4 right-4 z-[100001] p-2 rounded-full bg-white/10 text-white md:bg-gray-100 md:text-gray-500 hover:bg-[#324CEA] hover:text-white transition-all shadow-lg"
+            >
+              <X size={20} />
+            </button>
+
+            {/* Left Side: Dark Sidebar */}
+            <div className="w-full md:w-[320px] bg-[#111B22] flex flex-col p-8 items-center text-center justify-center border-r border-white/5 shrink-0">
+              <div className="relative w-32 h-32 md:w-44 md:h-44 rounded-2xl overflow-hidden shadow-2xl mb-6 border-2 border-white/10">
+                <Image
+                  src={selectedMember.image}
+                  alt={selectedMember.name}
+                  fill
+                  className="object-cover"
+                  style={{
+                    objectPosition: selectedMember.objectPosition || "center",
+                  }}
+                />
+              </div>
+              <h3 className="text-xl md:text-2xl font-bold text-white mb-1">
+                {selectedMember.name}
+              </h3>
+              <p className="text-[#324CEA] font-bold text-xs md:text-sm uppercase tracking-widest mb-6">
+                {selectedMember.role}
+              </p>
+
+              <div className="w-full space-y-3 pt-6 border-t border-white/10 hidden md:block">
+                {selectedMember.website && (
+                  <div className="flex items-center gap-3 text-gray-400 text-xs justify-center hover:text-white transition-colors">
+                    <Globe size={14} className="text-[#324CEA]" />
+                    <a
+                      href={`https://${selectedMember.website}`}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {selectedMember.website}
+                    </a>
+                  </div>
+                )}
+                {selectedMember.social && (
+                  <div className="flex items-center gap-3 text-gray-400 text-xs justify-center mr-4">
+                    <Linkedin size={14} className="text-[#324CEA]" />
+                    <span className="truncate max-w-[150px]">
+                      {selectedMember.social}
+                    </span>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Right Side: Clean Bio & Aligned Points */}
+            <div className="flex-1 overflow-y-auto p-8 md:p-12 bg-white scrollbar-thin scrollbar-thumb-gray-200">
+              <div className="max-w-2xl">
+                <div className="flex items-center gap-3 mb-10">
+                  <span className="h-px w-8 bg-[#324CEA]/30"></span>
+                  <h4 className="text-[10px] md:text-xs font-black text-[#324CEA] uppercase tracking-[0.4em]">
+                    Expert Biography
+                  </h4>
+                </div>
+
+                <div className="text-gray-600 leading-relaxed text-sm md:text-base space-y-6 font-normal">
+                  {selectedMember.fullBio.split("\n").map((line, index) => {
+                    const trimmedLine = line.trim();
+                    if (!trimmedLine)
+                      return <div key={index} className="h-2" />;
+
+                    // 1. STYLE MAIN HEADINGS
+                    const isMainHeading =
+                      trimmedLine === "Research work:" ||
+                      trimmedLine === "Awards and recognition:" ||
+                      trimmedLine === "Educational qualifications:" ||
+                      trimmedLine.startsWith("Profile of");
+
+                    if (isMainHeading) {
+                      return (
+                        <p
+                          key={index}
+                          className="text-[#111B22] font-bold text-lg md:text-xl pt-6 mb-3 flex items-center gap-3"
+                        >
+                          <span className="w-1.5 h-6 bg-[#324CEA] rounded-full"></span>
+                          {trimmedLine}
+                        </p>
+                      );
+                    }
+
+                    // 2. STYLE BULLET POINTS (Proper Alignment)
+                    if (
+                      trimmedLine.startsWith("•") ||
+                      trimmedLine.startsWith("o")
+                    ) {
+                      return (
+                        <div key={index} className="flex gap-4 pl-2 group">
+                          <span className="text-[#324CEA] font-bold mt-1 group-hover:scale-125 transition-transform">
+                            •
+                          </span>
+                          <p className="flex-1 text-gray-600">
+                            {trimmedLine.replace(/^[•o]\s*/, "")}
+                          </p>
+                        </div>
+                      );
+                    }
+
+                    // 3. REGULAR PARAGRAPHS
+                    return (
+                      <p
+                        key={index}
+                        className="whitespace-pre-line text-gray-600 leading-relaxed"
+                      >
+                        {line}
+                      </p>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      )}
+    </AnimatePresence>
+  );
 
   return (
     <div className="w-full min-h-screen bg-white pb-20 overflow-hidden relative z-10 font-sans">
@@ -263,70 +437,7 @@ export default function OurTeam() {
       </div>
 
       {/* --- MODAL FOR TRAINERS --- */}
-      <AnimatePresence>
-        {selectedMember && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-8">
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="absolute inset-0 bg-black/60 backdrop-blur-sm"
-              onClick={() => setSelectedMember(null)}
-            />
-
-            <motion.div
-              variants={modalVariants}
-              initial="hidden"
-              animate="visible"
-              exit="exit"
-              className="relative w-full max-w-4xl bg-white rounded-4xl overflow-hidden shadow-2xl z-10 flex flex-col md:flex-row max-h-[90vh]"
-            >
-              <button
-                onClick={() => setSelectedMember(null)}
-                className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white md:text-[#111B22] hover:bg-[#324CEA] hover:text-white transition-colors"
-              >
-                <X size={24} />
-              </button>
-
-              {/* Modal Image */}
-              <div className="w-full md:w-2/5 h-64 md:h-auto relative">
-                <Image
-                  src={selectedMember.image}
-                  alt={selectedMember.name}
-                  fill
-                  className="object-cover"
-                  style={{
-                    objectPosition: selectedMember.objectPosition || "center",
-                  }}
-                />
-                <div className="absolute inset-0 bg-linear-to-t from-black/80 to-transparent md:hidden" />
-                <div className="absolute bottom-4 left-4 text-white md:hidden">
-                  <h3 className="text-2xl font-bold">{selectedMember.name}</h3>
-                  <p className="text-[#324CEA] font-bold">
-                    {selectedMember.role}
-                  </p>
-                </div>
-              </div>
-
-              {/* Modal Content */}
-              <div className="w-full md:w-3/5 p-8 md:p-12 overflow-y-auto bg-white">
-                <div className="hidden md:block mb-8">
-                  <h3 className="text-3xl md:text-4xl font-bold text-[#111B22] mb-2">
-                    {selectedMember.name}
-                  </h3>
-                  <p className="text-[#324CEA] font-bold text-lg uppercase tracking-wide">
-                    {selectedMember.role}
-                  </p>
-                </div>
-
-                <div className="prose prose-lg text-gray-600 leading-relaxed whitespace-pre-line">
-                  {selectedMember.fullBio}
-                </div>
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
+      {mounted && createPortal(renderModal(), document.body)}
     </div>
   );
 }

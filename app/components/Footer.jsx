@@ -83,7 +83,7 @@ const Footer = () => {
                           </div>
                           {/* UPDATED: Added whitespace-nowrap to lg screens or ensured width allows 3 lines */}
                           <p className="text-sm text-gray-400 leading-relaxed group-hover:text-gray-300 transition-colors">
-                            No. 269, Ground Floor, 12th Cross,
+                            No. 296, Ground Floor, 12th Cross,
                             <br />
                             9th Main, 2nd Block, Jayanagar,
                             <br />
