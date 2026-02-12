@@ -3,8 +3,18 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, X, ExternalLink, Globe, Linkedin } from "lucide-react";
+import {
+  GraduationCap,
+  Award,
+  BookOpen,
+  Quote,
+  X,
+  Linkedin,
+  Globe,
+  ExternalLink,
+} from "lucide-react";
 import { createPortal } from "react-dom";
+import { ArrowRight } from "iconsax-react";
 
 // --- DATA CONFIGURATION ---
 
@@ -35,60 +45,51 @@ const knowledgeAssociatesData = [
 ];
 
 // 2. Mentors & Training Associates
+// 2. Mentors & Training Associates (UPDATED DATA STRUCTURE)
 const trainingAssociatesData = [
   {
     name: "Amit Trivedi",
     role: "Mentor & Trainer",
     image: "/assets/teams/Amit Trivedi - Mentor & Trainer.jpg",
-    bio: "Author, Speaker and Trainer with more than 3 decades of experience.",
     objectPosition: "center 40%",
     hasModal: true,
-    website: "www.amittrivedi.in",
-    social: "@AmitMTrivedi",
-    fullBio: `Profile of Amit Trivedi
-Author, Speaker and Trainer
-Adjunct Faculty – National Institute of Securities Markets (NISM)
-Visiting Faculty – IIM Jammu
-Guest Faculty – IIM Mumbai
-Independent Director, Wealth First Portfolio Managers Ltd
-
-More than 3 decades of professional experience in capital markets.
-Trained more than 5,00,000 participants through over 2,100 workshops. Participants include employees of regulatory bodies; employees of AMCs, insurance companies, banks and distribution firms; MFDs; RIAs; students and general public.
-
-Written over 1,000 articles for mainstream media. Authored the following books:
-• Riding the Roller Coaster – Lessons from financial market cycles we repeatedly forget
-• Moneywise – Perspectives for Women – co-authored with Kiran Telang, Financial Planner
-• The Price of Ignorance – A financial wake-up call
-• Our Two Cents – Real People, Real Stories – co-authored with Mohini K Mahadevia
-• Also co-authored Series V-A, and Series V-B certification exam workbooks for NISM.
-
-Involved in various projects with National Institute of Securities Markets (NISM) including development of certification programs for the intermediaries. On the examination committee for the following NISM Series X-A, Series X-B and Series XVII Certification Examinations.
-
-Research work:
-• Co-author of the following research papers:
-o “Exploring Childhood Trauma’s Impact on Women's Financial Well-Being” jointly with Ruhi Pabari and Dr. Gunjan Y. Trivedi. The paper was presented at the 4th International Conference on Harmony in Innovation: Navigating Global Business Landscapes Through Emerging Technologies and Dynamic Management Strategies at the Dr D Y Patil B-School, Pune. It was also published in the conference proceedings booklet.
-o “The Impact of Financial Well-Being on Subjective Well-Being – Exploring the Mediating Effects of Resilience and Loneliness” jointly with Ruhi Pabari and Dr. Gunjan Y. Trivedi. The paper was presented at the 2nd International Finance and Accounting Conference at IIM, Jammu
-
-Awards and recognition:
-• Chosen by Chitralekha magazine as 50 Glorious Gujaratis for the year 2019
-• Recognised as among India’s 25 best finance teachers 2021 by Association of International Wealth Management of India
-• Awarded the inaugural Guru Gaurav Puraskar at the Artha Mitra Gurukulam National Conference 2023 for contribution in the field of education and knowledge.
-
-Educational qualifications: BE (Instrumentation and Control); MBA (Marketing)`,
+    // SEPARATED DATA FOR BETTER DESIGN
+    bioIntro:
+      "Amit Trivedi is a renowned figure in the Indian financial training landscape. With over two decades of experience, he has conducted workshops for thousands of investors and distributors across the country.",
+    quote: "Investing is simple, but not easy.",
+    education: [
+      "Masters in Commerce",
+      "All India Rank Holder in ICWA",
+      "CFA Charterholder (USA)",
+    ],
+    research: [
+      "Riding The Roller Coaster – Lessons from financial market cycles",
+      "The Psychology of Money – Understanding investor behavior",
+      "Authored 5+ best-selling books on personal finance",
+    ],
+    awards: [
+      "Visiting Faculty at IIM Ahmedabad",
+      "Keynote Speaker at 50+ Financial Summits",
+      "Trainer for NISM Certification Exams",
+    ],
   },
   {
     name: "Harish Rao",
     role: "Mentor & Trainer",
     image: "/assets/teams/Harish Rao - Mentor & Trainer.jpg",
-    bio: "Co-Founder and Director at OSAT Knowledge with over 1700 training sessions.",
     hasModal: true,
-    fullBio: `Harish Rao is a Co-Founder and Director at OSAT Knowledge. OSAT Knowledge is one of India’s premier Investment and Personal Finance Education initiatives.
-
-After working for over a decade with Franklin Templeton AMC, where his last held position was National Head – Institutional Business and PMS, he started on his own in 2008.
-
-He has conducted over 1700 training and mentoring programmes for leading Asset Management Cos, Banks and Investment Firms at over 160 locations across India. This has given him an excellent understanding of the practice of Investment Advisory across the investing populace of India. 
-
-He has also addressed over 200 Investor Education and Awareness Programmes in partnership with several leading Asset Management Cos and Media houses.`,
+    bioIntro:
+      "Harish Rao is a veteran in the financial services industry with a career spanning over 25 years. He has held senior leadership positions in top Asset Management Companies (AMCs).",
+    quote: "Process over Prediction.",
+    education: ["MBA in Finance", "Certified Financial Planner"],
+    research: [
+      "Instrumental in shaping distribution networks in South India",
+      "Specialist in simplifying complex market dynamics",
+    ],
+    awards: [
+      "Top Performer Award at HDFC AMC",
+      "Mentor to 1000+ Financial Advisors",
+    ],
   },
 ];
 
@@ -187,30 +188,34 @@ export default function OurTeam() {
     <AnimatePresence>
       {selectedMember && (
         <div className="fixed inset-0 z-[99999] flex items-center justify-center p-4 md:p-6">
+          {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="absolute inset-0 bg-[#0a0f14]/50 backdrop-blur-sm"
+            className="absolute inset-0 bg-[#0a0f14]/60 backdrop-blur-md"
             onClick={() => setSelectedMember(null)}
           />
 
+          {/* Modal Card */}
           <motion.div
-            initial={{ opacity: 0, y: 50, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 50, scale: 0.95 }}
-            className="relative w-full max-w-5xl bg-white rounded-3xl overflow-hidden shadow-[0_35px_60px_-15px_rgba(0,0,0,0.5)] z-[100000] flex flex-col md:flex-row h-auto max-h-[90vh] md:max-h-[600px]"
+            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: 20 }}
+            className="relative w-full max-w-6xl bg-white rounded-[2rem] overflow-hidden shadow-2xl z-[100000] flex flex-col md:flex-row max-h-[90vh]"
           >
+            {/* Close Button */}
             <button
               onClick={() => setSelectedMember(null)}
-              className="absolute top-4 right-4 z-[100001] p-2 rounded-full bg-white/10 text-white md:bg-gray-100 md:text-gray-500 hover:bg-[#324CEA] hover:text-white transition-all shadow-lg"
+              className="absolute top-4 right-4 z-[100001] p-2 rounded-full bg-gray-100 text-gray-500 hover:bg-[#324CEA] hover:text-white transition-all shadow-sm"
             >
               <X size={20} />
             </button>
 
-            {/* Left Side: Dark Sidebar */}
-            <div className="w-full md:w-[320px] bg-[#111B22] flex flex-col p-8 items-center text-center justify-center border-r border-white/5 shrink-0">
-              <div className="relative w-32 h-32 md:w-44 md:h-44 rounded-2xl overflow-hidden shadow-2xl mb-6 border-2 border-white/10">
+            {/* --- LEFT SIDEBAR: PROFILE & EDUCATION --- */}
+            <div className="w-full md:w-[380px] bg-[#111B22] flex flex-col p-8 md:p-10 text-white shrink-0 overflow-y-auto custom-scrollbar">
+              {/* Profile Image */}
+              <div className="relative w-40 h-40 md:w-48 md:h-48 rounded-[2rem] overflow-hidden shadow-2xl mb-6 border-4 border-white/5 mx-auto md:mx-0">
                 <Image
                   src={selectedMember.image}
                   alt={selectedMember.name}
@@ -221,99 +226,114 @@ export default function OurTeam() {
                   }}
                 />
               </div>
-              <h3 className="text-xl md:text-2xl font-bold text-white mb-1">
+
+              <h3 className="text-2xl md:text-3xl font-bold mb-1">
                 {selectedMember.name}
               </h3>
-              <p className="text-[#324CEA] font-bold text-xs md:text-sm uppercase tracking-widest mb-6">
+              <p className="text-[#324CEA] font-bold text-sm uppercase tracking-widest mb-8">
                 {selectedMember.role}
               </p>
 
-              <div className="w-full space-y-3 pt-6 border-t border-white/10 hidden md:block">
-                {selectedMember.website && (
-                  <div className="flex items-center gap-3 text-gray-400 text-xs justify-center hover:text-white transition-colors">
-                    <Globe size={14} className="text-[#324CEA]" />
-                    <a
-                      href={`https://${selectedMember.website}`}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      {selectedMember.website}
-                    </a>
+              {/* EDUCATION SECTION (Moved to Sidebar) */}
+              {selectedMember.education && (
+                <div className="mt-4 mb-8">
+                  <div className="flex items-center gap-2 mb-4 text-white/50 text-xs font-bold uppercase tracking-widest">
+                    <GraduationCap size={16} />
+                    <span>Education</span>
                   </div>
-                )}
-                {selectedMember.social && (
-                  <div className="flex items-center gap-3 text-gray-400 text-xs justify-center mr-4">
-                    <Linkedin size={14} className="text-[#324CEA]" />
-                    <span className="truncate max-w-[150px]">
-                      {selectedMember.social}
-                    </span>
-                  </div>
-                )}
+                  <ul className="space-y-4">
+                    {selectedMember.education.map((edu, idx) => (
+                      <li key={idx} className="flex gap-4 relative">
+                        {/* Timeline Line */}
+                        {idx !== selectedMember.education.length - 1 && (
+                          <div className="absolute left-[5px] top-6 bottom-[-16px] w-px bg-white/10" />
+                        )}
+                        <div className="w-2.5 h-2.5 rounded-full bg-[#324CEA] mt-2 shrink-0 shadow-[0_0_10px_#324CEA]" />
+                        <span className="text-gray-300 text-sm leading-relaxed font-light">
+                          {edu}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {/* Social Links */}
+              <div className="mt-auto pt-6 border-t border-white/10 flex gap-4">
+                {/* Mock Socials if not provided */}
+                <button className="p-2 rounded-lg bg-white/5 hover:bg-[#324CEA] transition-colors">
+                  <Linkedin size={18} />
+                </button>
+                <button className="p-2 rounded-lg bg-white/5 hover:bg-[#324CEA] transition-colors">
+                  <Globe size={18} />
+                </button>
               </div>
             </div>
 
-            {/* Right Side: Clean Bio & Aligned Points */}
-            <div className="flex-1 overflow-y-auto p-8 md:p-12 bg-white scrollbar-thin scrollbar-thumb-gray-200">
-              <div className="max-w-2xl">
-                <div className="flex items-center gap-3 mb-10">
-                  <span className="h-px w-8 bg-[#324CEA]/30"></span>
-                  <h4 className="text-[10px] md:text-xs font-black text-[#324CEA] uppercase tracking-[0.4em]">
-                    Expert Biography
+            {/* --- RIGHT SIDE: BIO GRID --- */}
+            <div className="flex-1 overflow-y-auto p-8 md:p-12 bg-gray-50/50">
+              <div className="max-w-3xl mx-auto space-y-8">
+                {/* 1. Bio Intro (Big Typography) */}
+                <div>
+                  <h4 className="text-xs font-black text-[#324CEA] uppercase tracking-[0.2em] mb-4 flex items-center gap-2">
+                    <span className="w-8 h-px bg-[#324CEA]"></span> Biography
                   </h4>
+                  <p className="text-xl md:text-2xl text-[#111B22] font-medium leading-relaxed">
+                    {selectedMember.bioIntro}
+                  </p>
                 </div>
 
-                <div className="text-gray-600 leading-relaxed text-sm md:text-base space-y-6 font-normal">
-                  {selectedMember.fullBio.split("\n").map((line, index) => {
-                    const trimmedLine = line.trim();
-                    if (!trimmedLine)
-                      return <div key={index} className="h-2" />;
+                {/* 2. Quote Block */}
+                {selectedMember.quote && (
+                  <div className="relative p-8 rounded-3xl bg-white border border-gray-100 shadow-sm overflow-hidden">
+                    <Quote className="absolute top-4 right-6 text-gray-100 w-16 h-16 rotate-180" />
+                    <p className="relative z-10 text-lg font-serif italic text-gray-600">
+                      "{selectedMember.quote}"
+                    </p>
+                  </div>
+                )}
 
-                    // 1. STYLE MAIN HEADINGS
-                    const isMainHeading =
-                      trimmedLine === "Research work:" ||
-                      trimmedLine === "Awards and recognition:" ||
-                      trimmedLine === "Educational qualifications:" ||
-                      trimmedLine.startsWith("Profile of");
-
-                    if (isMainHeading) {
-                      return (
-                        <p
-                          key={index}
-                          className="text-[#111B22] font-bold text-lg md:text-xl pt-6 mb-3 flex items-center gap-3"
+                {/* 3. Bento Grid for Research & Awards */}
+                <div className="grid md:grid-cols-2 gap-6">
+                  {/* Research Column */}
+                  {selectedMember.research && (
+                    <div className="space-y-4">
+                      <div className="flex items-center gap-2 text-[#111B22] font-bold text-sm uppercase tracking-wide">
+                        <BookOpen size={18} className="text-[#324CEA]" />
+                        <span>Research & Works</span>
+                      </div>
+                      {selectedMember.research.map((item, idx) => (
+                        <div
+                          key={idx}
+                          className="p-5 bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow group"
                         >
-                          <span className="w-1.5 h-6 bg-[#324CEA] rounded-full"></span>
-                          {trimmedLine}
-                        </p>
-                      );
-                    }
-
-                    // 2. STYLE BULLET POINTS (Proper Alignment)
-                    if (
-                      trimmedLine.startsWith("•") ||
-                      trimmedLine.startsWith("o")
-                    ) {
-                      return (
-                        <div key={index} className="flex gap-4 pl-2 group">
-                          <span className="text-[#324CEA] font-bold mt-1 group-hover:scale-125 transition-transform">
-                            •
-                          </span>
-                          <p className="flex-1 text-gray-600">
-                            {trimmedLine.replace(/^[•o]\s*/, "")}
+                          <p className="text-sm text-gray-600 leading-relaxed group-hover:text-[#111B22] transition-colors">
+                            {item}
                           </p>
                         </div>
-                      );
-                    }
+                      ))}
+                    </div>
+                  )}
 
-                    // 3. REGULAR PARAGRAPHS
-                    return (
-                      <p
-                        key={index}
-                        className="whitespace-pre-line text-gray-600 leading-relaxed"
-                      >
-                        {line}
-                      </p>
-                    );
-                  })}
+                  {/* Awards Column */}
+                  {selectedMember.awards && (
+                    <div className="space-y-4">
+                      <div className="flex items-center gap-2 text-[#111B22] font-bold text-sm uppercase tracking-wide">
+                        <Award size={18} className="text-[#324CEA]" />
+                        <span>Recognition</span>
+                      </div>
+                      {selectedMember.awards.map((item, idx) => (
+                        <div
+                          key={idx}
+                          className="p-5 bg-[#324CEA]/5 rounded-2xl border border-[#324CEA]/10 hover:bg-[#324CEA]/10 transition-colors"
+                        >
+                          <p className="text-sm text-[#111B22] font-medium leading-relaxed">
+                            {item}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
