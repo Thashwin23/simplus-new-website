@@ -98,9 +98,9 @@ const Footer = () => {
                           </div>
                           <p className="text-sm text-gray-400 group-hover:text-gray-300 transition-colors pt-1">
                             +91 93792 15250 <br />
-                            0824 - 4281155
+                            0824 - 4281155 (Mangalore)
                             <br />
-                            080-26578496 (Bengaluru)
+                            080-26578496 (Bangalore)
                           </p>
                         </div>
 

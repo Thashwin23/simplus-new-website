@@ -107,11 +107,11 @@ export default function OurCommitment() {
                 <div className="absolute top-0 left-0 w-[120%] h-full bg-gradient-to-r from-transparent via-white/5 to-transparent -skew-x-12 translate-x-[-150%] group-hover:translate-x-[150%] transition-transform duration-1000 ease-in-out pointer-events-none" />
 
                 <QuoteDown
-                  size={32}
+                  size={28}
                   variant="Bulk"
-                  className="text-[#324CEA] mb-3 md:mb-4 opacity-50 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300"
+                  className="text-[#324CEA] h-1 pt-0! mb-3 md:mb-4 opacity-50 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300"
                 />
-                <p className="relative z-10 text-base md:text-lg font-medium italic leading-relaxed text-gray-300 group-hover:text-white transition-colors duration-300">
+                <p className="relative z-10  text-base md:text-lg font-medium italic leading-relaxed text-gray-300 group-hover:text-white transition-colors duration-300">
                   "We cannot guarantee a stress-free life, but we provide a
                   clear, disciplined framework to move in that direction."
                 </p>
@@ -215,18 +215,9 @@ export default function OurCommitment() {
               >
                 {/* Glow Effect */}
                 <div className="absolute top-0 left-0 w-[120%] h-full bg-gradient-to-r from-transparent via-white/5 to-transparent -skew-x-12 translate-x-[-150%] group-hover:translate-x-[150%] transition-transform duration-1000 ease-in-out pointer-events-none" />
-
-                <div className="w-10 h-1 bg-[#324CEA] mb-6 rounded-full group-hover:w-16 transition-all duration-300"></div>
-                <p className="relative z-10 text-lg md:text-xl font-bold text-gray-100 leading-relaxed">
-                  "We prefer clear thinking and sound principles over{" "}
-                  <span className="text-gray-500 line-through decoration-2 decoration-red-400/50 group-hover:text-red-300/70 group-hover:decoration-red-400 transition-all duration-300">
-                    complicated forecasts
-                  </span>{" "}
-                  and{" "}
-                  <span className="text-gray-500 line-through decoration-2 decoration-red-400/50 group-hover:text-red-300/70 group-hover:decoration-red-400 transition-all duration-300">
-                    fashionable products
-                  </span>
-                  ."
+                <p className="relative z-10 text-base md:text-lg font-medium italic leading-relaxed text-gray-300 group-hover:text-white">
+                  "We prefer clear thinking and sound principles over
+                  complicated forecasts and fashionable products ."
                 </p>
               </motion.div>
             </div>

@@ -132,7 +132,7 @@ export default function HowWeDo() {
                         </div>
                       </div>
                       <p className="text-slate-300 text-base mb-6 md:mb-8 leading-relaxed font-medium">
-                        n much of the world, the personal financial services
+                        In much of the world, the personal financial services
                         industry is plagued by:
                       </p>
                       <ul className="space-y-3 md:space-y-5 mt-auto">
