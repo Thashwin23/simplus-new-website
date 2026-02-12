@@ -36,19 +36,19 @@ const principles = [
   {
     id: "04",
     title: "Keep it simple",
-    desc: "Avoid unnecessary complexity.",
+    desc: "Avoid unnecessary complexity and fashionable products.",
     icon: Minimize2,
   },
   {
     id: "05",
     title: "Do less",
-    desc: "Resist the urge to trade frequently.",
+    desc: "Resist the urge to trade or tinker frequently.",
     icon: PauseCircle,
   },
   {
     id: "06",
     title: "Manage behaviour",
-    desc: "Work against emotional impulses.",
+    desc: "Work against your own emotional, short-term impulses to protect your long-term interests.",
     icon: BrainCircuit,
   },
 ];

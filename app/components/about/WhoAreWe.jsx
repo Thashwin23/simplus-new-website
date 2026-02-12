@@ -56,7 +56,7 @@ export default function WhoAreWe() {
                 Who are we?
               </span>
               <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-[#111B22] leading-[1.1] tracking-tight">
-                Wealth Management, <br /> Built Around You.
+                Goal-Based <br /> Investing
               </h1>
             </motion.div>
           </div>
@@ -69,8 +69,8 @@ export default function WhoAreWe() {
             className="max-w-xl"
           >
             <p className="text-base md:text-xl text-gray-500 leading-relaxed font-light">
-              Personalized Financial Guidance. Our recommendations are driven by
-              your goals, not market noise.
+              We create personalized strategies designed for your needs,
+              timelines, and financial priorities.
             </p>
           </motion.div>
         </div>

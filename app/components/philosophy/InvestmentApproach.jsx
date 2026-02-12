@@ -73,7 +73,7 @@ export default function InvestmentApproach() {
                 Suitability
               </h3>
               <p className="text-gray-400 text-base md:text-lg leading-relaxed mb-6">
-                Who we are right for. Our approach is suitable if:
+                Our approach is suitable if:
               </p>
 
               {/* Note Box */}
@@ -131,13 +131,9 @@ export default function InvestmentApproach() {
                   Risk Management
                 </h3>
                 <p className="text-gray-400 mb-6 leading-relaxed text-base md:text-lg">
-                  We take risk very seriously. Risk that cannot be reasonably
-                  understood, quantified or managed{" "}
-                  <span className="text-white font-semibold">
-                    should be avoided
-                  </span>
-                  , because it depends mainly on chance – which is under
-                  nobody’s control.
+                  Risk that cannot be reasonably understood, quantified or
+                  managed should be avoided, because it depends mainly on chance
+                  – which is under nobody’s control.
                 </p>
                 <div className="flex items-start gap-3 md:gap-4 p-4 rounded-xl bg-amber-500/10 border border-amber-500/20">
                   <AlertTriangle className="w-5 h-5 md:w-6 md:h-6 text-amber-500 shrink-0 mt-0.5" />
@@ -220,24 +216,25 @@ export default function InvestmentApproach() {
               <div className="p-6 md:p-12 bg-white/5 flex flex-col justify-center gap-4">
                 {[
                   {
-                    title: "Minimise Risk",
-                    desc: "Minimise avoidable risk.",
+                    title: "Minimise avoidable risk",
+
                     icon: ShieldCheck,
                     color: "text-blue-400",
                     bg: "bg-blue-400/10",
                     border: "border-blue-400/20",
                   },
                   {
-                    title: "Reduce Volatility",
-                    desc: "Reduce unnecessary volatility.",
+                    title: "Reduce unnecessary volatility",
+
                     icon: TrendingUp,
                     color: "text-purple-400",
                     bg: "bg-purple-400/10",
                     border: "border-purple-400/20",
                   },
                   {
-                    title: "Keep Costs Low",
-                    desc: "Keep costs as low as reasonably possible.",
+                    title:
+                      "Keep costs as low as reasonably possible and thereby help you pursue sensible, long-term returns aligned with your investment horizon and goals.",
+
                     icon: Minimize2,
                     color: "text-emerald-400",
                     bg: "bg-emerald-400/10",
@@ -257,7 +254,7 @@ export default function InvestmentApproach() {
                       <h4 className="text-base md:text-lg font-bold text-white">
                         {item.title}
                       </h4>
-                      <p className="text-sm text-gray-400">{item.desc}</p>
+                      {/* <p className="text-sm text-gray-400">{item.desc}</p> */}
                     </div>
                   </div>
                 ))}
