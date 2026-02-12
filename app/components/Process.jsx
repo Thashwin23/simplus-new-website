@@ -55,8 +55,6 @@ export default function Process() {
         {/* --- MAIN GRID LAYOUT --- */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           {/* --- LEFT COLUMN: STICKY HEADER + IMAGE --- */}
-          {/* Sticky container that holds BOTH the Header and the Image */}
-          {/* h-screen sticky top-0 ensures this column stays fixed while the right side scrolls */}
           <div className="lg:col-span-6 hidden lg:flex flex-col sticky top-0 h-screen justify-center py-10 pr-12">
             {/* 1. Header (Fixed on Left) */}
             <motion.div
@@ -75,51 +73,46 @@ export default function Process() {
               </h2>
             </motion.div>
 
-            {/* 2. Image Container (Fixed on Left) */}
+            {/* 2. Image Container */}
             <motion.div
-              className="relative w-full aspect-square max-h-[450px] rounded-[2.5rem] p-3 border border-white/10 bg-white/5 backdrop-blur-2xl shadow-2xl ring-1 ring-white/5 overflow-hidden group cursor-pointer"
+              className="relative w-full h-[500px] rounded-[2.5rem] border border-white/10 bg-[#0d141b] shadow-2xl ring-1 ring-white/5 overflow-hidden group cursor-pointer"
               whileHover={{
                 scale: 1.02,
                 boxShadow: "0 25px 50px -12px rgba(50, 76, 234, 0.25)",
               }}
               transition={{ duration: 0.4, ease: "easeOut" }}
             >
-              {/* Inner Frame */}
-              <div className="relative w-full h-full rounded-[2rem] overflow-hidden bg-[#0d141b] border border-white/5">
-                <AnimatePresence mode="wait">
-                  <motion.img
-                    key={activeStep}
-                    src={images[activeStep - 1]}
-                    alt={`Step ${activeStep}`}
-                    initial={{ opacity: 0, scale: 1.05, filter: "blur(8px)" }}
-                    animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-                    exit={{ opacity: 0, scale: 0.95, filter: "blur(4px)" }}
-                    transition={{ duration: 0.5, ease: "easeInOut" }}
-                    className="absolute w-full h-full object-fill z-10"
-                    onError={(e) => {
-                      e.currentTarget.style.display = "none";
-                    }}
-                  />
-                </AnimatePresence>
-
-                {/* Subtle Gradient Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#111B22]/20 via-transparent to-transparent pointer-events-none z-20" />
-
-                {/* Hover Gloss Sweep */}
-                <motion.div
-                  className="absolute inset-0 w-[200%] h-full bg-gradient-to-r from-transparent via-white/10 to-transparent -skew-x-12 pointer-events-none z-30"
-                  initial={{ x: "-150%" }}
-                  whileHover={{
-                    x: "150%",
-                    transition: { duration: 1.2, ease: "easeInOut" },
-                  }}
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={activeStep}
+                  src={images[activeStep - 1]}
+                  alt={`Step ${activeStep}`}
+                  initial={{ opacity: 0, scale: 1.05 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  transition={{ duration: 0.5, ease: "easeInOut" }}
+                  // object-cover ensures no gaps/compression
+                  className="absolute inset-0 w-full h-full object-cover z-10"
                 />
-              </div>
+              </AnimatePresence>
+
+              {/* Gradient Overlay */}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#111B22]/50 via-transparent to-transparent pointer-events-none z-20" />
+
+              {/* Gloss Sweep Animation */}
+              <motion.div
+                className="absolute inset-0 w-[200%] h-full bg-gradient-to-r from-transparent via-white/10 to-transparent -skew-x-12 pointer-events-none z-40"
+                initial={{ x: "-150%" }}
+                whileHover={{
+                  x: "150%",
+                  transition: { duration: 1.2, ease: "easeInOut" },
+                }}
+              />
             </motion.div>
           </div>
 
           {/* --- RIGHT COLUMN: SCROLLABLE STEPS --- */}
-          <div className="lg:col-span-6 lg:pl-8  pt-28">
+          <div className="lg:col-span-6 lg:pl-8">
             <div className="flex flex-col">
               {processSteps.map((step) => (
                 <StepCard
@@ -130,9 +123,6 @@ export default function Process() {
                 />
               ))}
             </div>
-
-            {/* Small bottom buffer to allow the last item to be centered before section ends */}
-            <div className="h-[10vh]"></div>
           </div>
         </div>
       </div>
@@ -144,8 +134,6 @@ export default function Process() {
 function StepCard({ data, isActive, setActiveStep }) {
   const ref = useRef(null);
 
-  // LOGIC: 'isInView' becomes true when the element crosses the EXACT center of the viewport.
-  // This ensures perfect synchronization with the image update.
   const isInView = useInView(ref, {
     margin: "-50% 0px -50% 0px",
     amount: "some",
@@ -160,13 +148,13 @@ function StepCard({ data, isActive, setActiveStep }) {
   return (
     <div
       ref={ref}
-      // h-screen: Ensures each step occupies full viewport height.
-      // justify-center: Ensures the content is vertically centered in that height.
-      className="h-screen flex flex-col justify-center"
+      // UPDATED: Added 'pt-32' (approx 128px) to push the centered text down.
+      // This counteracts the height of the "Seamless Investing" header on the left.
+      className="h-screen flex flex-col justify-center pt-32"
     >
       <motion.div
         animate={{
-          opacity: isActive ? 1 : 0.2,
+          opacity: isActive ? 1 : 0.3,
           x: isActive ? 0 : 20,
           scale: isActive ? 1 : 0.95,
         }}

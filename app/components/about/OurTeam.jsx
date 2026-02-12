@@ -4,17 +4,22 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
+  ArrowRight,
+  X,
+  ExternalLink,
   GraduationCap,
   Award,
   BookOpen,
   Quote,
-  X,
   Linkedin,
   Globe,
-  ExternalLink,
+  Briefcase,
+  FileText,
+  Target,
+  MapPin,
+  Users,
 } from "lucide-react";
 import { createPortal } from "react-dom";
-import { ArrowRight } from "iconsax-react";
 
 // --- DATA CONFIGURATION ---
 
@@ -45,51 +50,88 @@ const knowledgeAssociatesData = [
 ];
 
 // 2. Mentors & Training Associates
-// 2. Mentors & Training Associates (UPDATED DATA STRUCTURE)
 const trainingAssociatesData = [
   {
     name: "Amit Trivedi",
-    role: "Mentor & Trainer",
+    role: "Author, Speaker & Trainer",
     image: "/assets/teams/Amit Trivedi - Mentor & Trainer.jpg",
     objectPosition: "center 40%",
+    bio: "Author, Speaker and Trainer with more than 3 decades of experience.",
     hasModal: true,
-    // SEPARATED DATA FOR BETTER DESIGN
+    // AMIT: Education Left, Content Right
     bioIntro:
-      "Amit Trivedi is a renowned figure in the Indian financial training landscape. With over two decades of experience, he has conducted workshops for thousands of investors and distributors across the country.",
-    quote: "Investing is simple, but not easy.",
-    education: [
-      "Masters in Commerce",
-      "All India Rank Holder in ICWA",
-      "CFA Charterholder (USA)",
+      "Amit Trivedi has more than 3 decades of professional experience in capital markets. He has trained more than 5,00,000 participants through over 2,100 workshops.",
+    social: "@AmitMTrivedi",
+    website: "www.amittrivedi.in",
+    positions: [
+      "Adjunct Faculty – NISM",
+      "Visiting Faculty – IIM Jammu",
+      "Guest Faculty – IIM Mumbai",
+      "Independent Director, Wealth First Portfolio Managers",
+    ],
+    // LEFT SIDE
+    education: ["BE (Instrumentation and Control)", "MBA (Marketing)"],
+    // RIGHT SIDE
+    books: [
+      "Riding the Roller Coaster",
+      "Moneywise – Perspectives for Women",
+      "The Price of Ignorance",
+      "Our Two Cents – Real People, Real Stories",
     ],
     research: [
-      "Riding The Roller Coaster – Lessons from financial market cycles",
-      "The Psychology of Money – Understanding investor behavior",
-      "Authored 5+ best-selling books on personal finance",
+      "Exploring Childhood Trauma’s Impact on Financial Well-Being",
+      "The Impact of Financial Well-Being on Subjective Well-Being",
     ],
     awards: [
-      "Visiting Faculty at IIM Ahmedabad",
-      "Keynote Speaker at 50+ Financial Summits",
-      "Trainer for NISM Certification Exams",
+      "50 Glorious Gujaratis (2019)",
+      "India’s 25 best finance teachers (2021)",
+      "Guru Gaurav Puraskar (2023)",
     ],
   },
   {
     name: "Harish Rao",
-    role: "Mentor & Trainer",
+    bio: "Co-Founder and Director at OSAT Knowledge with over 1700 training sessions.",
+
+    role: "Co-Founder & Director, OSAT Knowledge",
     image: "/assets/teams/Harish Rao - Mentor & Trainer.jpg",
     hasModal: true,
+    // HARISH: Milestones Right, Prof Background Left
     bioIntro:
-      "Harish Rao is a veteran in the financial services industry with a career spanning over 25 years. He has held senior leadership positions in top Asset Management Companies (AMCs).",
-    quote: "Process over Prediction.",
-    education: ["MBA in Finance", "Certified Financial Planner"],
-    research: [
-      "Instrumental in shaping distribution networks in South India",
-      "Specialist in simplifying complex market dynamics",
+      "Harish Rao is a Co-Founder and Director at OSAT Knowledge, one of India’s premier Investment and Personal Finance Education initiatives.",
+    expertise:
+      "His extensive experience gives him an excellent understanding of the practice of Investment Advisory across the investing populace of India.",
+
+    // LEFT SIDE (Professional Background acting as Education/Creds)
+    education: [
+      "Co-Founder - OSAT Knowledge",
+      "Ex-National Head (Institutional) - Franklin Templeton AMC",
+      "10+ Years at Franklin Templeton",
     ],
-    awards: [
-      "Top Performer Award at HDFC AMC",
-      "Mentor to 1000+ Financial Advisors",
+
+    // RIGHT SIDE (Milestones moved here)
+    milestones: [
+      {
+        label: "Training Programs",
+        value: "1700+",
+        desc: "Conducted for leading AMCs & Banks",
+        icon: Users,
+      },
+      {
+        label: "Locations Covered",
+        value: "160+",
+        desc: "Across India",
+        icon: MapPin,
+      },
+      {
+        label: "Investor Programs",
+        value: "200+",
+        desc: "Education & Awareness Sessions",
+        icon: Target,
+      },
     ],
+
+    clients:
+      "Leading Asset Management Cos, Banks, Investment Firms, and Media houses.",
   },
 ];
 
@@ -188,7 +230,6 @@ export default function OurTeam() {
     <AnimatePresence>
       {selectedMember && (
         <div className="fixed inset-0 z-[99999] flex items-center justify-center p-4 md:p-6">
-          {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -197,14 +238,12 @@ export default function OurTeam() {
             onClick={() => setSelectedMember(null)}
           />
 
-          {/* Modal Card */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             className="relative w-full max-w-6xl bg-white rounded-[2rem] overflow-hidden shadow-2xl z-[100000] flex flex-col md:flex-row max-h-[90vh]"
           >
-            {/* Close Button */}
             <button
               onClick={() => setSelectedMember(null)}
               className="absolute top-4 right-4 z-[100001] p-2 rounded-full bg-gray-100 text-gray-500 hover:bg-[#324CEA] hover:text-white transition-all shadow-sm"
@@ -212,10 +251,9 @@ export default function OurTeam() {
               <X size={20} />
             </button>
 
-            {/* --- LEFT SIDEBAR: PROFILE & EDUCATION --- */}
-            <div className="w-full md:w-[380px] bg-[#111B22] flex flex-col p-8 md:p-10 text-white shrink-0 overflow-y-auto custom-scrollbar">
-              {/* Profile Image */}
-              <div className="relative w-40 h-40 md:w-48 md:h-48 rounded-[2rem] overflow-hidden shadow-2xl mb-6 border-4 border-white/5 mx-auto md:mx-0">
+            {/* --- LEFT SIDEBAR --- */}
+            <div className="w-full md:w-[400px] bg-[#111B22] flex flex-col p-8 md:p-12 text-white shrink-0 overflow-y-auto custom-scrollbar border-r border-white/5">
+              <div className="relative w-40 h-40 md:w-56 md:h-56 rounded-[2rem] overflow-hidden shadow-2xl mb-8 border-4 border-white/5 mx-auto md:mx-0">
                 <Image
                   src={selectedMember.image}
                   alt={selectedMember.name}
@@ -227,114 +265,208 @@ export default function OurTeam() {
                 />
               </div>
 
-              <h3 className="text-2xl md:text-3xl font-bold mb-1">
+              {/* TEXT SIZE UPDATE: Larger Name */}
+              <h3 className="text-3xl md:text-4xl font-bold mb-2 leading-tight">
                 {selectedMember.name}
               </h3>
-              <p className="text-[#324CEA] font-bold text-sm uppercase tracking-widest mb-8">
+              <p className="text-[#324CEA] font-bold text-base uppercase tracking-widest mb-10 leading-relaxed">
                 {selectedMember.role}
               </p>
 
-              {/* EDUCATION SECTION (Moved to Sidebar) */}
+              {/* LEFT SIDEBAR: LISTS */}
               {selectedMember.education && (
-                <div className="mt-4 mb-8">
-                  <div className="flex items-center gap-2 mb-4 text-white/50 text-xs font-bold uppercase tracking-widest">
-                    <GraduationCap size={16} />
-                    <span>Education</span>
+                <div className="space-y-8">
+                  <div>
+                    {/* TEXT SIZE UPDATE: Larger Header */}
+                    <div className="flex items-center gap-2 mb-4 text-white/50 text-sm font-bold uppercase tracking-widest">
+                      <GraduationCap size={18} />
+                      <span>Background & Credentials</span>
+                    </div>
+                    <ul className="space-y-5">
+                      {selectedMember.education.map((edu, idx) => (
+                        <li key={idx} className="flex gap-4 relative">
+                          {idx !== selectedMember.education.length - 1 && (
+                            <div className="absolute left-[5px] top-6 bottom-[-16px] w-px bg-white/10" />
+                          )}
+                          <div className="w-2.5 h-2.5 rounded-full bg-[#324CEA] mt-2.5 shrink-0 shadow-[0_0_10px_#324CEA]" />
+                          {/* TEXT SIZE UPDATE: Base text size for lists */}
+                          <span className="text-gray-300 text-base leading-relaxed font-light">
+                            {edu}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                  <ul className="space-y-4">
-                    {selectedMember.education.map((edu, idx) => (
-                      <li key={idx} className="flex gap-4 relative">
-                        {/* Timeline Line */}
-                        {idx !== selectedMember.education.length - 1 && (
-                          <div className="absolute left-[5px] top-6 bottom-[-16px] w-px bg-white/10" />
-                        )}
-                        <div className="w-2.5 h-2.5 rounded-full bg-[#324CEA] mt-2 shrink-0 shadow-[0_0_10px_#324CEA]" />
-                        <span className="text-gray-300 text-sm leading-relaxed font-light">
-                          {edu}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
                 </div>
               )}
 
-              {/* Social Links */}
-              <div className="mt-auto pt-6 border-t border-white/10 flex gap-4">
-                {/* Mock Socials if not provided */}
-                <button className="p-2 rounded-lg bg-white/5 hover:bg-[#324CEA] transition-colors">
-                  <Linkedin size={18} />
-                </button>
-                <button className="p-2 rounded-lg bg-white/5 hover:bg-[#324CEA] transition-colors">
-                  <Globe size={18} />
-                </button>
+              <div className="mt-auto pt-10 border-t border-white/10 flex flex-col gap-4">
+                {selectedMember.website && (
+                  <a
+                    href={`https://${selectedMember.website}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center gap-3 text-gray-400 text-sm hover:text-[#324CEA] transition-colors"
+                  >
+                    <Globe size={18} /> {selectedMember.website}
+                  </a>
+                )}
+                {selectedMember.social && (
+                  <div className="flex items-center gap-3 text-gray-400 text-sm">
+                    <Linkedin size={18} /> {selectedMember.social}
+                  </div>
+                )}
               </div>
             </div>
 
-            {/* --- RIGHT SIDE: BIO GRID --- */}
-            <div className="flex-1 overflow-y-auto p-8 md:p-12 bg-gray-50/50">
-              <div className="max-w-3xl mx-auto space-y-8">
-                {/* 1. Bio Intro (Big Typography) */}
+            {/* --- RIGHT SIDE: DETAILED CONTENT --- */}
+            <div className="flex-1 overflow-y-auto p-8 md:p-14 bg-gray-50/50">
+              <div className="max-w-4xl space-y-12">
+                {/* Bio Intro */}
                 <div>
-                  <h4 className="text-xs font-black text-[#324CEA] uppercase tracking-[0.2em] mb-4 flex items-center gap-2">
-                    <span className="w-8 h-px bg-[#324CEA]"></span> Biography
+                  <h4 className="text-sm font-black text-[#324CEA] uppercase tracking-[0.2em] mb-5 flex items-center gap-2">
+                    <span className="w-8 h-px bg-[#324CEA]"></span> Overview
                   </h4>
+                  {/* TEXT SIZE UPDATE: Larger Bio Intro */}
                   <p className="text-xl md:text-2xl text-[#111B22] font-medium leading-relaxed">
                     {selectedMember.bioIntro}
                   </p>
+                  {selectedMember.expertise && (
+                    /* TEXT SIZE UPDATE: Larger Body Text */
+                    <p className="mt-5 text-lg text-gray-600 leading-relaxed">
+                      {selectedMember.expertise}
+                    </p>
+                  )}
                 </div>
 
-                {/* 2. Quote Block */}
-                {selectedMember.quote && (
-                  <div className="relative p-8 rounded-3xl bg-white border border-gray-100 shadow-sm overflow-hidden">
-                    <Quote className="absolute top-4 right-6 text-gray-100 w-16 h-16 rotate-180" />
-                    <p className="relative z-10 text-lg font-serif italic text-gray-600">
-                      "{selectedMember.quote}"
-                    </p>
+                {/* KEY MILESTONES (Harish) */}
+                {selectedMember.milestones && (
+                  <div>
+                    <div className="flex items-center gap-2 text-[#111B22] font-bold text-sm uppercase tracking-wide mb-6">
+                      <Target size={20} className="text-[#324CEA]" />
+                      <span>Key Milestones</span>
+                    </div>
+                    <div className="grid md:grid-cols-3 gap-5">
+                      {selectedMember.milestones.map((m, idx) => (
+                        <div
+                          key={idx}
+                          className="p-6 bg-white rounded-2xl border border-gray-100 shadow-sm flex flex-col items-center text-center"
+                        >
+                          <div className="w-12 h-12 bg-emerald-50 rounded-full flex items-center justify-center mb-4">
+                            <m.icon size={24} className="text-emerald-600" />
+                          </div>
+                          {/* TEXT SIZE UPDATE: Huge Numbers */}
+                          <h4 className="text-3xl md:text-4xl font-bold text-[#111B22] mb-1">
+                            {m.value}
+                          </h4>
+                          <p className="text-base font-bold text-gray-700">
+                            {m.label}
+                          </p>
+                          <p className="text-sm text-gray-500 mt-2">{m.desc}</p>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 )}
 
-                {/* 3. Bento Grid for Research & Awards */}
-                <div className="grid md:grid-cols-2 gap-6">
-                  {/* Research Column */}
-                  {selectedMember.research && (
-                    <div className="space-y-4">
-                      <div className="flex items-center gap-2 text-[#111B22] font-bold text-sm uppercase tracking-wide">
-                        <BookOpen size={18} className="text-[#324CEA]" />
-                        <span>Research & Works</span>
-                      </div>
-                      {selectedMember.research.map((item, idx) => (
+                {/* Positions Held */}
+                {selectedMember.positions && (
+                  <div>
+                    <div className="flex items-center gap-2 text-[#111B22] font-bold text-sm uppercase tracking-wide mb-6">
+                      <Briefcase size={20} className="text-[#324CEA]" />
+                      <span>Positions & Roles</span>
+                    </div>
+                    <div className="grid md:grid-cols-2 gap-4">
+                      {selectedMember.positions.map((pos, idx) => (
                         <div
                           key={idx}
-                          className="p-5 bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow group"
+                          className="p-5 bg-white rounded-xl border border-gray-100 shadow-sm"
                         >
-                          <p className="text-sm text-gray-600 leading-relaxed group-hover:text-[#111B22] transition-colors">
-                            {item}
+                          {/* TEXT SIZE UPDATE: Larger Item Text */}
+                          <p className="text-base md:text-lg text-gray-700 font-medium">
+                            {pos}
                           </p>
                         </div>
                       ))}
                     </div>
-                  )}
+                  </div>
+                )}
 
-                  {/* Awards Column */}
-                  {selectedMember.awards && (
+                {/* Books */}
+                {selectedMember.books && (
+                  <div>
+                    <div className="flex items-center gap-2 text-[#111B22] font-bold text-sm uppercase tracking-wide mb-6">
+                      <BookOpen size={20} className="text-[#324CEA]" />
+                      <span>Authored Books</span>
+                    </div>
                     <div className="space-y-4">
-                      <div className="flex items-center gap-2 text-[#111B22] font-bold text-sm uppercase tracking-wide">
-                        <Award size={18} className="text-[#324CEA]" />
-                        <span>Recognition</span>
-                      </div>
-                      {selectedMember.awards.map((item, idx) => (
+                      {selectedMember.books.map((book, idx) => (
                         <div
                           key={idx}
-                          className="p-5 bg-[#324CEA]/5 rounded-2xl border border-[#324CEA]/10 hover:bg-[#324CEA]/10 transition-colors"
+                          className="flex items-start gap-5 p-5 bg-white rounded-xl border border-gray-100 shadow-sm hover:border-[#324CEA]/30 transition-colors"
                         >
-                          <p className="text-sm text-[#111B22] font-medium leading-relaxed">
-                            {item}
+                          <span className="text-[#324CEA] font-serif font-bold italic text-2xl">
+                            “
+                          </span>
+                          {/* TEXT SIZE UPDATE: Larger Item Text */}
+                          <p className="text-base md:text-lg text-gray-700 leading-relaxed pt-1">
+                            {book}
                           </p>
                         </div>
                       ))}
                     </div>
-                  )}
-                </div>
+                  </div>
+                )}
+
+                {/* Research & Papers */}
+                {selectedMember.research && (
+                  <div>
+                    <div className="flex items-center gap-2 text-[#111B22] font-bold text-sm uppercase tracking-wide mb-6">
+                      <FileText size={20} className="text-[#324CEA]" />
+                      <span>Research & Papers</span>
+                    </div>
+                    <div className="space-y-5">
+                      {selectedMember.research.map((paper, idx) => (
+                        <div
+                          key={idx}
+                          className="pl-5 border-l-4 border-[#324CEA] py-1"
+                        >
+                          {/* TEXT SIZE UPDATE: Larger Item Text */}
+                          <p className="text-base md:text-lg text-gray-700 leading-relaxed">
+                            {paper}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Awards */}
+                {selectedMember.awards && (
+                  <div>
+                    <div className="flex items-center gap-2 text-[#111B22] font-bold text-sm uppercase tracking-wide mb-6">
+                      <Award size={20} className="text-[#324CEA]" />
+                      <span>Awards & Recognition</span>
+                    </div>
+                    <div className="grid gap-4">
+                      {selectedMember.awards.map((award, idx) => (
+                        <div
+                          key={idx}
+                          className="flex items-center gap-4 p-5 bg-amber-50/50 rounded-xl border border-amber-100"
+                        >
+                          <Award
+                            size={20}
+                            className="text-amber-500 shrink-0"
+                          />
+                          {/* TEXT SIZE UPDATE: Larger Item Text */}
+                          <p className="text-base md:text-lg text-gray-800 font-medium">
+                            {award}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           </motion.div>
@@ -513,7 +645,7 @@ function TeamCard({ member, onSelect, variant = "zoom" }) {
 
             {/* Modal Link (Trainers) */}
             {member.hasModal && (
-              <span className="mt-4 text-blue-300 text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-1">
+              <span className=" mt-4 text-grey-300 text-xs font-bold uppercase tracking-widest hover:text-white hover:animate-pulse flex items-center justify-center gap-1">
                 Read Story <ArrowRight size={14} />
               </span>
             )}
