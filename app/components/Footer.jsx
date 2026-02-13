@@ -171,8 +171,7 @@ const Footer = () => {
                         })}
                       </ul>
                     </div>
-
-                    {/* Column C: Legal (Narrower) */}
+                    {/* Column C: Legal */}
                     <div>
                       <h4 className="text-white font-bold text-lg tracking-wide mb-6 relative inline-block">
                         Legal
@@ -180,18 +179,21 @@ const Footer = () => {
                       </h4>
                       <ul className="space-y-3 text-sm">
                         {[
-                          "Disclaimer",
-                          "Privacy Policy",
-                          "Terms & Conditions",
-                          "Help & Support",
-                          "Security",
+                          { name: "Disclaimer", link: "/legal#disclaimer" }, // Updated Link
+                          { name: "Privacy Policy", link: "/legal#privacy" }, // Updated Link
+                          { name: "Terms & Conditions", link: "/legal#terms" }, // Updated Link
+                          { name: "Security", link: "/legal#security" }, // Updated Link
+                          {
+                            name: "Help & Support",
+                            link: "mailto:contact@simpluswealth.com",
+                          },
                         ].map((item, i) => (
                           <li key={i}>
                             <a
-                              href="#"
+                              href={item.link}
                               className="text-gray-400 hover:text-[#324CEA] hover:translate-x-1 transition-all duration-300 block"
                             >
-                              {item}
+                              {item.name}
                             </a>
                           </li>
                         ))}
