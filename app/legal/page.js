@@ -8,10 +8,13 @@ import {
   FileWarning,
   Lock,
   ScrollText,
-  Eye,
-  Server,
+  LifeBuoy,
   AlertTriangle,
-  Home,
+  Scale,
+  Fingerprint,
+  Database,
+  ShieldAlert,
+  Clock,
 } from "lucide-react";
 
 export default function LegalPage() {
@@ -27,7 +30,14 @@ export default function LegalPage() {
     }
   };
 
-  // Scroll to section handling
+  const navItems = [
+    { id: "disclaimer", label: "Disclaimer", icon: FileWarning },
+    { id: "privacy", label: "Privacy Policy", icon: Lock },
+    { id: "terms", label: "Terms & Conditions", icon: ScrollText },
+    { id: "security", label: "Security", icon: ShieldCheck },
+    { id: "support", label: "Help & Support", icon: LifeBuoy },
+  ];
+
   useEffect(() => {
     const handleHashChange = () => {
       setTimeout(() => {
@@ -48,7 +58,6 @@ export default function LegalPage() {
     handleHashChange();
   }, []);
 
-  // Intersection Observer
   useEffect(() => {
     observer.current = new IntersectionObserver(
       (entries) => {
@@ -62,21 +71,10 @@ export default function LegalPage() {
       },
       { rootMargin: "-20% 0px -60% 0px", threshold: 0.1 },
     );
-
     const sections = document.querySelectorAll("section[id]");
     sections.forEach((section) => observer.current.observe(section));
-
-    return () => {
-      if (observer.current) observer.current.disconnect();
-    };
+    return () => observer.current?.disconnect();
   }, []);
-
-  const navItems = [
-    { id: "disclaimer", label: "Disclaimer", icon: FileWarning },
-    { id: "privacy", label: "Privacy Policy", icon: Lock },
-    { id: "terms", label: "Terms & Conditions", icon: ScrollText },
-    { id: "security", label: "Security", icon: ShieldCheck },
-  ];
 
   const scrollToSection = (id) => {
     const element = document.getElementById(id);
@@ -91,90 +89,65 @@ export default function LegalPage() {
 
   return (
     <div className="min-h-screen bg-[#F9FAFB] font-sans text-[#111B22] scroll-smooth relative">
-      {/* --- TOP STICKY HEADER --- */}
-      <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-xl border-b border-gray-200/60 shadow-[0_4px_20px_-5px_rgba(0,0,0,0.05)] transition-all duration-300">
+      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-xl border-b border-gray-200/60 shadow-sm">
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-          {/* Brand Identity */}
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 bg-[#324CEA]/10 rounded-xl flex items-center justify-center border border-[#324CEA]/20">
               <ShieldCheck className="w-5 h-5 text-[#324CEA]" />
             </div>
             <div>
-              <h1 className="text-lg font-bold tracking-tight text-[#111B22] leading-tight">
+              <h1 className="text-lg font-bold tracking-tight text-[#111B22]">
                 Legal Center
               </h1>
-              <p className="text-[10px] md:text-xs text-gray-500 font-bold uppercase tracking-wider">
+              <p className="text-[10px] text-gray-500 font-bold uppercase tracking-wider">
                 Simplus Wealth
               </p>
             </div>
           </div>
-
-          {/* Mobile Back Button (Hidden on Large Screens) */}
           <button
             onClick={handleBack}
-            className="lg:hidden group flex items-center gap-2 px-4 py-2 rounded-full bg-gray-100 text-[#111B22] font-bold text-sm hover:bg-[#324CEA] hover:text-white transition-all"
+            className="lg:hidden p-2 rounded-full bg-gray-100"
           >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Back</span>
+            <ArrowLeft className="w-5 h-5" />
           </button>
         </div>
       </header>
 
-      <div className="max-w-7xl mx-auto px-6 py-12 md:py-20 lg:flex gap-16 relative">
-        {/* --- LEFT SIDEBAR (Desktop Navigation) --- */}
-        <aside className="hidden lg:block w-72 shrink-0 relative">
+      <div className="max-w-7xl mx-auto px-6 py-12 lg:flex gap-16">
+        <aside className="hidden lg:block w-72 shrink-0">
           <div className="sticky top-32 space-y-8">
-            {/* 1. BACK BUTTON (Top of Sidebar) */}
             <button
               onClick={handleBack}
-              className="w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#111B22] text-white shadow-lg shadow-gray-300 hover:shadow-xl hover:shadow-[#324CEA]/20 hover:bg-[#324CEA] transition-all duration-300 transform hover:-translate-y-1 font-bold text-sm"
+              className="w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#111B22] text-white font-bold text-sm hover:bg-[#324CEA] transition-all"
             >
-              <ArrowLeft className="w-4 h-4" />
-              <span>Back to previous</span>
+              <ArrowLeft className="w-4 h-4" /> <span>Back to Home</span>
             </button>
-
-            {/* Navigation List */}
             <div className="space-y-2">
-              <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4 px-2">
+              <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest px-2 mb-4">
                 Table of Contents
               </p>
               {navItems.map((item) => (
                 <button
                   key={item.id}
                   onClick={() => scrollToSection(item.id)}
-                  className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-sm font-bold transition-all duration-300 group relative overflow-hidden ${
+                  className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-sm font-bold transition-all ${
                     activeSection === item.id
-                      ? "bg-white text-[#324CEA] shadow-md border border-gray-100 translate-x-2"
-                      : "text-gray-500 hover:text-[#324CEA] hover:bg-white/50"
+                      ? "bg-white text-[#324CEA] shadow-md border border-gray-100 translate-x-1"
+                      : "text-gray-500 hover:text-[#324CEA]"
                   }`}
                 >
-                  <item.icon
-                    className={`w-5 h-5 transition-colors relative z-10 ${
-                      activeSection === item.id
-                        ? "text-[#324CEA]"
-                        : "text-gray-400 group-hover:text-[#324CEA]"
-                    }`}
-                  />
-                  <span className="relative z-10">{item.label}</span>
-
-                  {/* Active Indicator Bar */}
-                  {activeSection === item.id && (
-                    <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#324CEA] rounded-l-xl" />
-                  )}
+                  <item.icon className="w-4 h-4" /> <span>{item.label}</span>
                 </button>
               ))}
             </div>
           </div>
         </aside>
 
-        {/* --- MAIN CONTENT AREA --- */}
-        <main className="flex-1 space-y-16 md:space-y-24">
-          {/* 1. DISCLAIMER SECTION (LIGHT) */}
+        <main className="flex-1 space-y-24">
+          {/* 1. DISCLAIMER */}
           <section id="disclaimer" className="scroll-mt-32">
-            <div className="bg-white rounded-[2.5rem] p-8 md:p-12 shadow-sm border border-gray-100 relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-40 h-40 bg-amber-50 rounded-bl-full -mr-10 -mt-10 opacity-60 pointer-events-none" />
-
-              <div className="flex items-center gap-4 mb-8 relative z-10">
+            <div className="bg-white rounded-[2rem] p-8 md:p-12 shadow-sm border border-gray-100">
+              <div className="flex items-center gap-4 mb-8">
                 <div className="p-3 bg-amber-50 rounded-2xl border border-amber-100">
                   <FileWarning className="w-8 h-8 text-amber-500" />
                 </div>
@@ -182,114 +155,110 @@ export default function LegalPage() {
                   Disclaimer
                 </h2>
               </div>
-
-              <div className="space-y-8 relative z-10">
-                <div className="p-6 bg-amber-50/50 rounded-2xl border border-amber-100/50">
-                  <h3 className="text-lg font-bold text-[#111B22] mb-2 flex items-center gap-2">
-                    <AlertTriangle className="w-5 h-5 text-amber-600" />
-                    Important Disclosure
+              <div className="space-y-8 text-sm text-gray-600 leading-relaxed">
+                <div className="p-6 bg-red-50 rounded-2xl border border-red-100 text-red-900">
+                  <h3 className="font-bold flex items-center gap-2 mb-2 uppercase text-xs">
+                    {" "}
+                    <AlertTriangle className="w-4 h-4" /> SEBI & AMFI Caution
                   </h3>
-                  <p className="text-gray-600 leading-relaxed text-base">
-                    The information provided on{" "}
-                    <span className="font-bold text-[#111B22]">
-                      Simplus Wealth
-                    </span>{" "}
-                    is for educational and informational purposes only. We are
-                    an AMFI-registered Mutual Fund Distributor{" "}
-                    <strong>(ARN-115725)</strong> and do not provide investment
-                    advisory services or portfolio management services.
+                  <p>
+                    Mutual Fund investments are subject to market risks. Please
+                    read all scheme-related documents (SID/SAI/KIM) carefully
+                    before investing. Simplus Wealth is an{" "}
+                    <strong>
+                      AMFI-registered Mutual Fund Distributor (ARN-115725)
+                    </strong>
+                    . We provide an <strong>execution-only platform</strong> and
+                    do not offer investment advisory services as defined under
+                    SEBI Regulations.
                   </p>
                 </div>
-
-                <div className="prose prose-gray max-w-none text-gray-600">
-                  <h4 className="text-lg font-bold text-[#111B22] mb-2">
-                    No Warranties
-                  </h4>
-                  <p className="mb-6 leading-relaxed">
-                    While we strive to keep the information up to date and
-                    correct, we make no representations or warranties of any
-                    kind, express or implied, about the completeness, accuracy,
-                    reliability, suitability, or availability with respect to
-                    the website or the information.
-                  </p>
-
-                  <h4 className="text-lg font-bold text-[#111B22] mb-2">
-                    Market Risks
-                  </h4>
-                  <p className="leading-relaxed">
-                    Mutual Fund investments are subject to market risks. Please
-                    read all scheme-related documents carefully before
-                    investing. Past performance is not an indicator of future
-                    returns.
-                  </p>
+                <div className="grid md:grid-cols-2 gap-10">
+                  <div>
+                    <h4 className="font-bold text-[#111B22] mb-3">
+                      No Profit Guarantee
+                    </h4>
+                    <p>
+                      Past performance is not an indicator of future returns. We
+                      do not warrant the accuracy or completeness of data
+                      obtained from third-party Asset Management Companies
+                      (AMCs). Any investment decision you make is solely at your
+                      discretion and risk.
+                    </p>
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-[#111B22] mb-3">
+                      Remuneration Disclosure
+                    </h4>
+                    <p>
+                      In accordance with SEBI circulars, we disclose that we
+                      receive commissions from AMCs for investments routed
+                      through our platform. These commissions do not impact the
+                      Net Asset Value (NAV) of the schemes you invest in.
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
           </section>
 
-          {/* 2. PRIVACY POLICY SECTION (DARK) */}
+          {/* 2. PRIVACY POLICY */}
           <section id="privacy" className="scroll-mt-32">
-            <div className="bg-[#111B22] rounded-[2.5rem] p-8 md:p-12 text-white relative overflow-hidden shadow-2xl shadow-gray-200">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-purple-500/10 rounded-full blur-[80px] pointer-events-none" />
-              <div className="absolute bottom-0 left-0 w-64 h-64 bg-blue-500/10 rounded-full blur-[80px] pointer-events-none" />
-
+            <div className="bg-[#111B22] rounded-[2.5rem] p-8 md:p-12 text-white relative overflow-hidden">
               <div className="flex items-center gap-4 mb-10 relative z-10">
-                <div className="p-3 bg-white/10 rounded-2xl backdrop-blur-sm border border-white/10">
-                  <Lock className="w-8 h-8 text-purple-300" />
+                <div className="p-3 bg-white/10 rounded-2xl">
+                  <Lock className="w-8 h-8 text-[#324CEA]" />
                 </div>
                 <h2 className="text-3xl font-bold">Privacy Policy</h2>
               </div>
-
-              <div className="space-y-10 relative z-10">
-                <p className="text-lg text-gray-300 leading-relaxed">
-                  At Simplus Wealth, we value your trust. This policy outlines
-                  how we collect, use, and safeguard your personal data in
-                  compliance with Indian regulations.
-                </p>
-
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div className="p-6 bg-white/5 border border-white/10 rounded-3xl hover:bg-white/10 transition-colors duration-300">
-                    <div className="flex items-center gap-3 mb-4">
-                      <div className="p-2 bg-purple-500/20 rounded-lg">
-                        <Eye className="w-5 h-5 text-purple-300" />
-                      </div>
-                      <h3 className="font-bold text-white text-lg">
-                        Data Collection
-                      </h3>
-                    </div>
+              <div className="space-y-12 relative z-10">
+                <div className="grid md:grid-cols-2 gap-12">
+                  <div className="space-y-4">
+                    <h3 className="text-xl font-bold flex items-center gap-2">
+                      {" "}
+                      <Database className="w-5 h-5 text-[#324CEA]" />{" "}
+                      Information Collection
+                    </h3>
                     <p className="text-sm text-gray-400 leading-relaxed">
-                      We collect information you provide directly, such as name,
-                      email, phone, and financial information required for KYC
-                      compliance mandated by SEBI/AMFI.
+                      We collect Personal Information including Name, PAN,
+                      Aadhaar (via e-KYC), and Bank details to facilitate your
+                      account opening. Providing Aadhaar is voluntary but
+                      necessary for authenticated transactions under PMLA
+                      guidelines.
                     </p>
                   </div>
-
-                  <div className="p-6 bg-white/5 border border-white/10 rounded-3xl hover:bg-white/10 transition-colors duration-300">
-                    <div className="flex items-center gap-3 mb-4">
-                      <div className="p-2 bg-blue-500/20 rounded-lg">
-                        <ShieldCheck className="w-5 h-5 text-blue-300" />
-                      </div>
-                      <h3 className="font-bold text-white text-lg">
-                        Usage & Protection
-                      </h3>
-                    </div>
+                  <div className="space-y-4">
+                    <h3 className="text-xl font-bold flex items-center gap-2">
+                      {" "}
+                      <Fingerprint className="w-5 h-5 text-[#324CEA]" /> Data
+                      Usage
+                    </h3>
                     <p className="text-sm text-gray-400 leading-relaxed">
-                      We use data to process transactions and comply with
-                      regulations. We never sell your personal data to third
-                      parties for marketing purposes.
+                      We use your data solely to fulfill service requests,
+                      process transactions, and comply with regulatory mandates.
+                      We do not share your personal information with third
+                      parties for marketing purposes without your explicit
+                      consent.
                     </p>
                   </div>
+                </div>
+                <div className="p-8 bg-white/5 border border-white/10 rounded-3xl">
+                  <h4 className="font-bold mb-4">Linking Email Accounts</h4>
+                  <p className="text-sm text-gray-400">
+                    If you choose to connect your email account, we use that
+                    data solely to consolidate your investment details and
+                    history. This data is never used for serving ads or
+                    retargeting.
+                  </p>
                 </div>
               </div>
             </div>
           </section>
 
-          {/* 3. TERMS & CONDITIONS SECTION (LIGHT) */}
+          {/* 3. TERMS & CONDITIONS */}
           <section id="terms" className="scroll-mt-32">
-            <div className="bg-white rounded-[2.5rem] p-8 md:p-12 shadow-sm border border-gray-100 relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-blue-50 rounded-bl-full -mr-8 -mt-8 opacity-50 pointer-events-none" />
-
-              <div className="flex items-center gap-4 mb-8 relative z-10">
+            <div className="bg-white rounded-[2rem] p-8 md:p-12 shadow-sm border border-gray-100">
+              <div className="flex items-center gap-4 mb-8">
                 <div className="p-3 bg-blue-50 rounded-2xl border border-blue-100">
                   <ScrollText className="w-8 h-8 text-[#324CEA]" />
                 </div>
@@ -297,102 +266,148 @@ export default function LegalPage() {
                   Terms & Conditions
                 </h2>
               </div>
-
-              <div className="space-y-6 relative z-10">
-                <p className="text-sm text-gray-400 font-bold uppercase tracking-widest mb-4">
-                  Last Updated: January 2026
-                </p>
-
-                {[
-                  {
-                    title: "Acceptance of Terms",
-                    text: "By accessing and using the Simplus Wealth website and services, you accept and agree to be bound by the terms and provision of this agreement.",
-                  },
-                  {
-                    title: "Eligibility",
-                    text: "You must be at least 18 years of age to use our services. By using this site, you represent and warrant that you have the right, authority, and capacity to enter into this agreement.",
-                  },
-                  {
-                    title: "Investment Risks",
-                    text: "You acknowledge that all investments involve risk. Simplus Wealth does not guarantee any specific results from the use of our services. You are solely responsible for your investment decisions.",
-                  },
-                  {
-                    title: "Intellectual Property",
-                    text: "The content, organization, graphics, design, and other matters related to the Site are protected under applicable copyrights and other proprietary laws.",
-                  },
-                ].map((term, i) => (
-                  <div
-                    key={i}
-                    className="flex gap-5 group p-4 rounded-2xl hover:bg-gray-50 transition-colors border border-transparent hover:border-gray-100"
-                  >
-                    <span className="w-10 h-10 rounded-xl bg-[#324CEA]/10 text-[#324CEA] flex items-center justify-center text-sm font-bold shrink-0 mt-1 group-hover:bg-[#324CEA] group-hover:text-white transition-all duration-300 shadow-sm">
-                      0{i + 1}
-                    </span>
-                    <div>
-                      <h3 className="font-bold text-[#111B22] mb-2 text-lg">
-                        {term.title}
-                      </h3>
-                      <p className="text-gray-600 text-sm leading-relaxed">
-                        {term.text}
-                      </p>
-                    </div>
+              <div className="space-y-10 text-sm text-gray-600 leading-relaxed">
+                <div className="grid md:grid-cols-2 gap-12">
+                  <div className="space-y-4">
+                    <h4 className="font-bold text-[#111B22] text-lg">
+                      Platform Usage
+                    </h4>
+                    <p>
+                      By registering on Simplus Wealth, you agree that you are
+                      at least 18 years of age and capable of entering into a
+                      binding contract. You are granted a limited, non-exclusive
+                      license to use this platform for personal investment
+                      purposes only.
+                    </p>
                   </div>
-                ))}
+                  <div className="space-y-4">
+                    <h4 className="font-bold text-[#111B22] text-lg flex items-center gap-2">
+                      {" "}
+                      <Clock className="w-5 h-5 text-gray-400" /> Order
+                      Execution
+                    </h4>
+                    <p>
+                      Mutual Fund orders are subject to SEBI-defined cut-off
+                      timings. Orders placed before 2:30 PM (or the specific AMC
+                      cut-off) are usually processed at the same day's NAV.
+                      Simplus is not liable for transaction failures due to
+                      technical link issues beyond our control.
+                    </p>
+                  </div>
+                </div>
+                <div className="p-6 bg-gray-50 rounded-2xl border border-gray-200">
+                  <h4 className="font-bold text-[#111B22] mb-3">
+                    Termination Rights
+                  </h4>
+                  <p>
+                    We reserve the right to suspend or terminate your account if
+                    we determine you have violated these terms or acted in a
+                    fraudulent/unlawful manner. Termination does not extinguish
+                    your pending contractual obligations.
+                  </p>
+                </div>
               </div>
             </div>
           </section>
 
-          {/* 4. SECURITY SECTION (DARK) */}
+          {/* 4. SECURITY */}
           <section id="security" className="scroll-mt-32">
-            <div className="bg-[#111B22] rounded-[2.5rem] p-8 md:p-12 text-white relative overflow-hidden shadow-xl shadow-blue-900/20">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-[#324CEA]/20 rounded-full blur-[80px] pointer-events-none" />
-
-              <div className="relative z-10">
-                <div className="flex items-center gap-4 mb-8">
-                  <div className="p-3 bg-[#324CEA]/20 rounded-2xl backdrop-blur-sm border border-[#324CEA]/30">
-                    <Server className="w-8 h-8 text-[#324CEA]" />
-                  </div>
-                  <h2 className="text-3xl font-bold">Security</h2>
+            <div className="bg-[#111B22] rounded-[2.5rem] p-8 md:p-12 text-white relative overflow-hidden">
+              <div className="flex items-center gap-4 mb-10 relative z-10">
+                <div className="p-3 bg-white/10 rounded-2xl border border-white/10">
+                  <ShieldAlert className="w-8 h-8 text-[#324CEA]" />
                 </div>
-
-                <div className="grid md:grid-cols-2 gap-8 mb-10">
-                  <div className="bg-white/5 p-8 rounded-[2rem] border border-white/10 hover:bg-white/10 transition-colors duration-300">
-                    <h3 className="font-bold text-lg mb-3 text-white flex items-center gap-2">
-                      <Lock className="w-5 h-5 text-[#324CEA]" /> 256-bit
-                      Encryption
-                    </h3>
-                    <p className="text-gray-400 text-sm leading-relaxed">
-                      All sensitive data is encrypted using AES-256 standards
-                      during transmission and at rest.
-                    </p>
-                  </div>
-                  <div className="bg-white/5 p-8 rounded-[2rem] border border-white/10 hover:bg-white/10 transition-colors duration-300">
-                    <h3 className="font-bold text-lg mb-3 text-white flex items-center gap-2">
-                      <ShieldCheck className="w-5 h-5 text-[#324CEA]" /> Secure
-                      Infrastructure
-                    </h3>
-                    <p className="text-gray-400 text-sm leading-relaxed">
-                      Hosted in world-class data centers with 24/7 monitoring
-                      and redundant disaster recovery protocols.
-                    </p>
-                  </div>
+                <h2 className="text-3xl font-bold">Security Practices</h2>
+              </div>
+              <div className="grid md:grid-cols-2 gap-8 relative z-10">
+                <div className="p-8 bg-white/5 rounded-3xl border border-white/10">
+                  <h4 className="font-bold mb-3 text-lg">
+                    Cloud Infrastructure
+                  </h4>
+                  <p className="text-sm text-gray-400 leading-relaxed">
+                    Our infrastructure utilizes Virtual Private Cloud (VPC)
+                    environments on top-tier cloud platforms, ensuring strict
+                    network segmentation and isolated services.
+                  </p>
                 </div>
+                <div className="p-8 bg-white/5 rounded-3xl border border-white/10">
+                  <h4 className="font-bold mb-3 text-lg">Data Encryption</h4>
+                  <p className="text-sm text-gray-400 leading-relaxed">
+                    All critical information and payment data are protected by
+                    strong encryption mechanisms during rest and transit within
+                    our systems.
+                  </p>
+                </div>
+              </div>
+              <div className="mt-8 p-6 bg-[#324CEA]/10 border border-[#324CEA]/30 rounded-2xl relative z-10">
+                <h4 className="font-bold mb-2">Multi-Factor Authentication</h4>
+                <p className="text-sm text-gray-300">
+                  We enforce 2FA (PIN for every session) and 3FA (OTP for new
+                  devices/browsers) to protect your account integrity.
+                </p>
+              </div>
+            </div>
+          </section>
 
-                <div className="flex flex-col md:flex-row items-center justify-between gap-6 p-8 rounded-3xl bg-[#324CEA]/10 border border-[#324CEA]/30 relative overflow-hidden group">
-                  <div className="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                  <div className="relative z-10">
-                    <h4 className="font-bold text-white mb-1 text-lg">
-                      Found a Vulnerability?
+          {/* 5. HELP & SUPPORT */}
+          <section id="support" className="scroll-mt-32 pb-10">
+            <div className="bg-white rounded-[2rem] p-8 md:p-12 shadow-sm border border-gray-100">
+              <div className="flex items-center gap-4 mb-8">
+                <div className="p-3 bg-indigo-50 rounded-2xl border border-indigo-100">
+                  <LifeBuoy className="w-8 h-8 text-indigo-600" />
+                </div>
+                <h2 className="text-3xl font-bold text-[#111B22]">
+                  Help & Support
+                </h2>
+              </div>
+              <div className="space-y-10">
+                <div className="grid md:grid-cols-2 gap-10">
+                  <div className="space-y-4">
+                    <h4 className="font-bold text-[#111B22] text-lg">
+                      Grievance Officer
                     </h4>
-                    <p className="text-gray-400 text-sm">
-                      Help us keep our community safe.
+                    <p className="text-sm text-gray-600">
+                      For any grievances or concerns, please contact our
+                      designated Grievance Officer:
+                    </p>
+                    <div className="p-4 bg-gray-50 rounded-xl text-sm border border-gray-200">
+                      <p>
+                        <strong>Name:</strong> [Insert Name]
+                      </p>
+                      <p>
+                        <strong>Email:</strong> support@simpluswealth.com
+                      </p>
+                    </div>
+                  </div>
+                  <div className="space-y-4 text-sm text-gray-600">
+                    <h4 className="font-bold text-[#111B22] text-lg">
+                      Escalation Matrix
+                    </h4>
+                    <p>1. Contact Customer Support via email.</p>
+                    <p>
+                      2. Escalate to Grievance Officer if unresolved within 7
+                      days.
+                    </p>
+                    <p>3. Approach SEBI SCORES portal for final escalation.</p>
+                  </div>
+                </div>
+                <div className="p-8 bg-indigo-50/50 rounded-3xl border border-indigo-100 flex flex-col md:flex-row items-center justify-between gap-6">
+                  <div className="max-w-md">
+                    <h4 className="font-bold text-[#111B22] mb-1 text-lg flex items-center gap-2">
+                      {" "}
+                      <Scale className="w-5 h-5 text-indigo-600" /> SEBI SCORES
+                    </h4>
+                    <p className="text-sm text-gray-600">
+                      You can lodge a complaint with SEBI SCORES if your
+                      grievance is not resolved to your satisfaction.
                     </p>
                   </div>
                   <a
-                    href="mailto:contact@simpluswealth.com"
-                    className="relative z-10 px-8 py-3 bg-white text-[#111B22] rounded-full text-sm font-bold hover:bg-[#324CEA] hover:text-white transition-all shadow-lg shadow-white/10 hover:shadow-blue-500/50"
+                    href="https://scores.gov.in"
+                    target="_blank"
+                    className="px-8 py-3 bg-[#111B22] text-white rounded-full text-sm font-bold hover:bg-[#324CEA] transition-all"
                   >
-                    Report Issue
+                    Visit SCORES
                   </a>
                 </div>
               </div>

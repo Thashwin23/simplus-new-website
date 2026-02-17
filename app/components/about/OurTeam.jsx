@@ -352,8 +352,8 @@ export default function OurTeam() {
                           key={idx}
                           className="p-6 bg-white rounded-2xl border border-gray-100 shadow-sm flex flex-col items-center text-center"
                         >
-                          <div className="w-12 h-12 bg-emerald-50 rounded-full flex items-center justify-center mb-4">
-                            <m.icon size={24} className="text-emerald-600" />
+                          <div className="w-12 h-12 bg-emerald-70 rounded-full flex items-center justify-center mb-4">
+                            <m.icon size={24} className="text-[#324CEA] " />
                           </div>
                           {/* TEXT SIZE UPDATE: Huge Numbers */}
                           <h4 className="text-3xl md:text-4xl font-bold text-[#111B22] mb-1">

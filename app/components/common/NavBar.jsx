@@ -121,17 +121,19 @@ export default function NavBar() {
           })}
 
           <a
-            href="#login"
+            href="https://simplus-frontend-one.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
             className={`
-              px-7 py-2.5 rounded-full text-md font-bold tracking-wider transition-all duration-300 border
-              ${
-                isHomePage
-                  ? isScrolled
-                    ? "bg-white/10 text-white border-white/20 hover:bg-[#324CEA] hover:border-[#324CEA]"
-                    : "bg-white text-[#111B22] border-white hover:bg-[#324CEA] hover:text-white hover:border-[#324CEA]"
-                  : "bg-[#111B22] text-white border-[#111B22] hover:bg-[#324CEA] hover:border-[#324CEA]"
-              }
-            `}
+    px-7 py-2.5 rounded-full text-md font-bold tracking-wider transition-all duration-300 border
+    ${
+      isHomePage
+        ? isScrolled
+          ? "bg-white/10 text-white border-white/20 hover:bg-[#324CEA] hover:border-[#324CEA]"
+          : "bg-white text-[#111B22] border-white hover:bg-[#324CEA] hover:text-white hover:border-[#324CEA]"
+        : "bg-[#111B22] text-white border-[#111B22] hover:bg-[#324CEA] hover:border-[#324CEA]"
+    }
+  `}
           >
             Member Login
           </a>
