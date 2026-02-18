@@ -206,27 +206,48 @@ const Footer = () => {
           </footer>
 
           {/* --- BOTTOM DISCLAIMER BAR --- */}
+          {/* --- BOTTOM DISCLAIMER BAR --- */}
           <div className="bg-[#0D1419] text-gray-400 py-10 px-6 md:px-12 border-t border-gray-800">
-            <div className="md:px-6 max-w-[1400px] mx-auto text-sm leading-7 space-y-4">
-              <p className="font-semibold text-gray-300">
-                © 2026 Simplus Wealth Private Limited. All Rights Reserved.
-              </p>
-              <div className="h-px w-full bg-gray-800/50 my-4" />
-              <p>
-                We act as mutual fund distributors registered with AMFI
-                (ARN-115725). We do not provide portfolio management services or
-                fee-based investment advisory services. Mutual fund investments
-                are subject to market risks. Read all scheme-related documents
-                carefully before investing.
-              </p>
-              <p>
-                Past performance is not indicative of future results. The value
-                of your investments may go up or down, and you may receive back
-                less than you invest. Nothing on this website should be
-                construed as a promise, guarantee or assurance of any level of
-                return, or as a solicitation to buy or sell any specific
-                financial product.
-              </p>
+            <div className="md:px-6 max-w-[1400px] mx-auto text-sm leading-7">
+              <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+                <p className="font-semibold text-gray-300">
+                  © 2026 Simplus Wealth Private Limited. All Rights Reserved.
+                </p>
+
+                {/* --- NEW DESIGNED BY SECTION --- */}
+                <div className="group flex items-center gap-2 text-xs tracking-widest  font-semibold">
+                  <span className="text-gray-500">Designed by:</span>
+                  <a
+                    href="https://tikanga.in" // Replace with actual URL if needed
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#10B981] hover:text-[#324CEA] transition-all duration-500 relative"
+                  >
+                    Tikanga
+                    <span className="absolute -bottom-1 left-0 w-0 h-px bg-[#324CEA] transition-all duration-500 group-hover:w-full shadow-[0_0_8px_#324CEA]" />
+                  </a>
+                </div>
+              </div>
+
+              <div className="h-px w-full bg-gray-800/50 mb-6" />
+
+              <div className="space-y-4 opacity-80">
+                <p>
+                  We act as mutual fund distributors registered with AMFI
+                  (ARN-115725). We do not provide portfolio management services
+                  or fee-based investment advisory services. Mutual fund
+                  investments are subject to market risks. Read all
+                  scheme-related documents carefully before investing.
+                </p>
+                <p>
+                  Past performance is not indicative of future results. The
+                  value of your investments may go up or down, and you may
+                  receive back less than you invest. Nothing on this website
+                  should be construed as a promise, guarantee or assurance of
+                  any level of return, or as a solicitation to buy or sell any
+                  specific financial product.
+                </p>
+              </div>
             </div>
           </div>
         </>
