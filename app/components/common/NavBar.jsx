@@ -121,7 +121,7 @@ export default function NavBar() {
           })}
 
           <a
-            href="https://simplus-frontend-one.vercel.app"
+            href="https://app.simpluswealth.com/"
             target="_blank"
             rel="noopener noreferrer"
             className={`
@@ -251,7 +251,7 @@ export default function NavBar() {
                   className="mt-4"
                 >
                   <a
-                    href="#login"
+                    href="https://app.simpluswealth.com/"
                     onClick={() => setIsOpen(false)}
                     className="block"
                   >
