@@ -32,7 +32,7 @@ export default function Home() {
         <ProcessForMobile />
       </section>
 
-      <PartnerSlider />
+      {/* <PartnerSlider /> */}
     </div>
   );
 }
