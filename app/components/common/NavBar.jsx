@@ -18,7 +18,7 @@ export default function NavBar() {
   const navLinks = [
     { title: "About", href: "/about" },
     { title: "Philosophy", href: "/philosophy" },
-    { title: "Brokerage Structure", href: "/brokerage" },
+    { title: "Commission Structure", href: "/commission" },
     { title: "Disclosures", href: "/disclosures" },
   ];
 
