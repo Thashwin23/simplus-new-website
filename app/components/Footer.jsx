@@ -38,12 +38,21 @@ const Footer = () => {
                 <div className="lg:col-span-4 flex flex-col justify-between">
                   <div>
                     {/* Logo Area */}
-                    <div className="mb-6 inline-block">
+                    <div className=" inline-block">
                       <img
                         src="/assets/common/Logo2.png"
                         alt="Simplus Wealth"
                         className="w-48 h-auto object-contain brightness-110"
                       />
+                    </div>
+                    {/* --- HIGHLIGHTED QUOTE --- */}
+                    <div className="mb-6">
+                      <p className="text-xl md:text-2xl font-bold tracking-tight ">
+                        <span className="bg-gradient-to-r from-[#10B981] via-[#14c489] to-[#3e54e4] bg-clip-text text-transparent drop-shadow-[0_0_10px_rgba(16,185,129,0.3)]">
+                          Safety first, Return next
+                        </span>
+                      </p>
+                      {/* <div className="h-1 w-12 bg-[#10B981] rounded-full mt-1 opacity-60" /> */}
                     </div>
 
                     <p className="text-[#83898D] text-base leading-relaxed max-w-sm mb-8 font-medium">
@@ -130,7 +139,7 @@ const Footer = () => {
                           "Home",
                           "About Us",
                           "Our Philosophy",
-                          "Brokerage Structure",
+                          "Commission Structure",
                           "Disclosures",
                           "Member Login",
                         ].map((item, i) => {
@@ -143,8 +152,8 @@ const Footer = () => {
                             clickHandler = () => send("/about");
                           else if (item === "Our Philosophy")
                             clickHandler = () => send("/philosophy");
-                          else if (item === "Brokerage Structure")
-                            href = "/brokerage";
+                          else if (item === "Commission Structure")
+                            href = "/commission";
                           else if (item === "Disclosures")
                             href = "/disclosures";
                           else href = "#";

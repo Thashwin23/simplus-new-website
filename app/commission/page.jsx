@@ -38,7 +38,7 @@ const cardVariants = {
   },
 };
 
-export default function BrokeragePage() {
+export default function CommissionPage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
 
@@ -86,7 +86,7 @@ export default function BrokeragePage() {
 
       <div className="max-w-[1400px] mx-auto px-6 md:px-12 pt-24 md:pt-40 pb-16 md:pb-20 relative z-10">
         {/* Header */}
-        <div className="mb-12 md:mb-20 flex flex-col lg:flex-row lg:items-end justify-between gap-6 md:gap-10 border-b border-gray-200 pb-8 md:pb-10">
+        <div className="mb-12 md:mb-20 flex flex-col lg:flex-row lg:items-end justify-between gap-6 md:gap-8 border-b border-gray-200 pb-8 md:pb-10">
           <div className="relative pl-6 md:pl-8 border-l-[6px] border-[#324CEA]">
             <motion.div
               initial={{ opacity: 0, x: -20 }}
@@ -96,7 +96,7 @@ export default function BrokeragePage() {
                 Transparency First
               </span>
               <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold text-[#111B22] leading-[1] md:leading-[0.9] tracking-tighter">
-                Brokerage <br /> Structure.
+                Commission <br /> Structure.
               </h1>
             </motion.div>
           </div>
@@ -106,11 +106,8 @@ export default function BrokeragePage() {
             className="max-w-xl"
           >
             <p className="text-base md:text-2xl text-gray-500 font-light leading-relaxed">
-              Clear, upfront pricing with no hidden costs.{" "}
-              <span className="text-[#111B22] font-medium">
-                Detailed breakdowns
-              </span>{" "}
-              of charges and fees.
+              Detailed breakdown & clear disclosure of our Mutual Fund
+              Commission Structure with no hidden costs.
             </p>
           </motion.div>
         </div>
