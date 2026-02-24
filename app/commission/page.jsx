@@ -54,7 +54,7 @@ export default function CommissionPage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="absolute inset-0 bg-[#0a0f14]/60 backdrop-blur-sm"
+            className=" inset-0 bg-[#0a0f14]/60 backdrop-blur-sm"
             onClick={() => setIsModalOpen(false)}
           />
 

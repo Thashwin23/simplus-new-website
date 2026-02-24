@@ -27,7 +27,7 @@ import { createPortal } from "react-dom";
 const knowledgeAssociatesData = [
   {
     name: "Gerard Colaco",
-    role: "Mentor",
+    // role: "Mentor",
     // Special link
     specialLink: {
       label: "Partner - Colaco & Aranha",
@@ -38,7 +38,7 @@ const knowledgeAssociatesData = [
   },
   {
     name: "Reginald Aranha",
-    role: "Mentor",
+    // role: "Mentor",
     // ADDED LINK HERE
     specialLink: {
       label: "Partner - Colaco & Aranha",
@@ -53,7 +53,7 @@ const knowledgeAssociatesData = [
 const trainingAssociatesData = [
   {
     name: "Amit Trivedi",
-    role: "Author, Speaker & Trainer",
+    // role: "Author, Speaker & Trainer",
     image: "/assets/teams/Amit Trivedi - Mentor & Trainer.jpg",
     objectPosition: "center 40%",
     bio: "Author, Speaker and Trainer with more than 3 decades of experience.",
@@ -92,7 +92,7 @@ const trainingAssociatesData = [
     name: "Harish Rao",
     bio: "Co-Founder and Director at OSAT Knowledge with over 1700 training sessions.",
 
-    role: "Co-Founder & Director, OSAT Knowledge",
+    // role: "Co-Founder & D",
     image: "/assets/teams/Harish Rao - Mentor & Trainer.jpg",
     hasModal: true,
     // HARISH: Milestones Right, Prof Background Left
@@ -601,7 +601,9 @@ function TeamCard({ member, onSelect, variant = "zoom" }) {
   const isTechPartner = member.role === "Technology Partner";
   const isOverlay = variant === "overlay";
 
-  // Smaller Image Height: h-[280px]
+  // Logic to identify Gerard & Reginald (Knowledge Associates)
+  const isKnowledgeAssociate = member.specialLink && !member.hasModal;
+
   return (
     <motion.div
       variants={cardVariants}
@@ -617,7 +619,6 @@ function TeamCard({ member, onSelect, variant = "zoom" }) {
       >
         <motion.div
           className="w-full h-full"
-          // ZOOM ANIMATION: Applies to both variants
           animate={{ scale: isHovered ? 1.05 : 1 }}
           transition={{ duration: 0.5 }}
         >
@@ -630,38 +631,42 @@ function TeamCard({ member, onSelect, variant = "zoom" }) {
           />
         </motion.div>
 
-        {/* OVERLAY: Only render if variant is 'overlay' */}
         {isOverlay && (
           <motion.div
             initial={{ y: "100%" }}
             animate={{ y: isHovered ? 0 : "100%" }}
             transition={{ duration: 0.4, ease: "easeInOut" }}
-            // Full fade gradient
-            className="absolute inset-0 bg-linear-to-t from-black/95 via-[#111B22]/95 to-[#111B22]/90 p-6 flex flex-col justify-end text-center pb-20"
+            className="absolute inset-0 bg-linear-to-t from-black/95 via-[#111B22]/95 to-[#111B22]/90 p-6 flex flex-col justify-center items-center text-center"
           >
-            <p className="text-white text-sm leading-relaxed font-medium">
-              {member.bio}
-            </p>
-
-            {/* Modal Link (Trainers) */}
-            {member.hasModal && (
-              <span className=" mt-4 text-grey-300 text-xs font-bold uppercase tracking-widest hover:text-white hover:animate-pulse flex items-center justify-center gap-1">
-                Read Story <ArrowRight size={14} />
-              </span>
-            )}
-
-            {/* SPECIAL LINK (Gerald & Reginald) - INSIDE GRADIENT */}
-            {member.specialLink && (
+            {/* CONDITION: If it's Gerard/Reginald, only show the Name as a link.
+                Otherwise, show the standard Bio + Modal link.
+            */}
+            {isKnowledgeAssociate ? (
               <a
                 href={member.specialLink.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center gap-2 text-white hover:text-[#324CEA] text-xs font-bold tracking-wide uppercase group/link border border-white/20 px-3 py-2 rounded-full hover:bg-white transition-all"
+                className="text-white text-xl font-bold hover:text-[#324CEA] transition-colors flex items-center gap-2 group/link"
                 onClick={(e) => e.stopPropagation()}
               >
-                {member.specialLink.label}
-                <ExternalLink size={12} />
+                {member.name}
+                <ExternalLink
+                  size={18}
+                  className="opacity-50 group-hover/link:opacity-100"
+                />
               </a>
+            ) : (
+              <>
+                <p className="text-white text-sm leading-relaxed font-medium">
+                  {member.bio}
+                </p>
+
+                {member.hasModal && (
+                  <span className="mt-4 text-gray-300 text-xs font-bold uppercase tracking-widest hover:text-white flex items-center justify-center gap-1">
+                    Read Story <ArrowRight size={14} />
+                  </span>
+                )}
+              </>
             )}
           </motion.div>
         )}
@@ -671,11 +676,10 @@ function TeamCard({ member, onSelect, variant = "zoom" }) {
         <h4 className="text-lg font-bold text-[#111B22] mb-1 group-hover:text-[#324CEA] transition-colors">
           {member.name}
         </h4>
+        {/* The "Mentor" text remains on the base card, but is hidden in the overlay for these two */}
         <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">
           {member.role}
         </p>
-
-        {/* Note: Special Link removed from here for overlay variants */}
       </div>
     </motion.div>
   );

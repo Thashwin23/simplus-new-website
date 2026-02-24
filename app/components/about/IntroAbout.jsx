@@ -71,7 +71,7 @@ export default function IntroAbout() {
           <br className="hidden md:block" />
           {/* Added 'pb-2' to prevent clipping of descenders like 'g' */}
           <BlurText
-            text="financial management."
+            text="Investment."
             delayOffset={0.6}
             textClassName="text-transparent bg-clip-text bg-gradient-to-br from-[#111B22] via-[#111B22] to-[#324CEA] mb-3 pb-2"
           />
