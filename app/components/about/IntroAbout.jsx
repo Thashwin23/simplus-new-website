@@ -112,9 +112,8 @@ export default function IntroAbout() {
           </Link>
 
           {/* Secondary Button: Light Theme (Dark Text) */}
-          <a href="#team" onClick={handleScrollToTeam}>
+          {/* <a href="#team" onClick={handleScrollToTeam}>
             <button className="group relative px-8 py-3 md:px-10 md:py-4 bg-transparent border border-[#111B22] text-[#111B22] rounded-full font-bold transition-all shadow-[0_0_20px_rgba(0,0,0,0.05)] hover:shadow-[0_0_30px_rgba(50,76,234,0.2)] hover:-translate-y-1 overflow-hidden text-sm md:text-base">
-              {/* Glossy Sheen (Blue tint for light background) */}
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#324CEA]/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 ease-in-out" />
 
               <span className="relative z-10 flex items-center gap-2 group-hover:text-[#324CEA] transition-colors duration-300">
@@ -122,7 +121,7 @@ export default function IntroAbout() {
                 <ChevronDown className="w-4 h-4" />
               </span>
             </button>
-          </a>
+          </a> */}
         </motion.div>
       </div>
     </section>
