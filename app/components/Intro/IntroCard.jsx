@@ -31,7 +31,7 @@ export default function IntroCard() {
   useEffect(() => {
     const interval = setInterval(() => {
       setActiveData((prev) => (prev === Data.length - 1 ? 0 : prev + 1));
-    }, 12000);
+    }, 5000); // CHANGED: Reduced to 5000 for a faster 5-second interval
     return () => clearInterval(interval);
   }, [Data.length]);
 
@@ -144,7 +144,6 @@ export default function IntroCard() {
                     animate="animate"
                     exit="exit"
                     transition={{ delay: 0.1 }}
-                    // Added Margin Top (mt-6 md:mt-8)
                     className="mt-6 md:mt-8"
                   >
                     <p className="text-gray-400 text-lg md:text-xl font-medium leading-relaxed max-w-lg lg:mx-0 line-clamp-3 md:line-clamp-none">
